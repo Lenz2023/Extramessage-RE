@@ -1,0 +1,41 @@
+name: yishijie_comm
+description: "《异次元通讯》跨端高兼容重置与二创引擎"
+publish_to: 'none'
+version: 0.2.0+9
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.14.0
+  cupertino_icons: ^1.0.8
+  crypto: ^3.0.8
+  provider: ^6.1.2
+  shared_preferences: ^2.3.5
+  audioplayers: ^6.1.0
+  flutter_local_notifications: ^18.0.1
+  timezone: ^0.10.0
+  web: ^1.1.0
+  image_picker: ^1.1.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/pak/
+    - assets/chapter/
+    - assets/dictionary/
+    - assets/icon/
+    - assets/images/
+    - assets/music/
+    - assets/photo/
+  fonts:
+    - family: HarmonyOS
+      fonts:
+        - asset: assets/fonts/HarmonyOS_Sans_SC_Regular.ttf

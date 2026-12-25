@@ -1,0 +1,2471 @@
+{
+  "schemaVersion": "1.0",
+  "id": "extra_02",
+  "title": "番外二",
+  "subtitle": "令人羞耻的游戏惩罚",
+  "isExtra": true,
+  "entryNode": "n_0001",
+  "days": [],
+  "stats": {
+    "sourceRows": 350,
+    "nodes": 244,
+    "messages": 197,
+    "choices": 32,
+    "waits": 6,
+    "media": 2,
+    "voices": 0,
+    "moments": 3,
+    "dictionaries": 4,
+    "beEndings": 0,
+    "days": 0,
+    "reachableNodes": 244,
+    "unreachableNodes": 0,
+    "terminals": 1
+  },
+  "nodes": {
+    "n_0001": {
+      "type": "message",
+      "side": "system",
+      "speaker": "system",
+      "speakerDisplay": "",
+      "text": "对方已上线",
+      "next": "n_0002",
+      "sourceLine": 1
+    },
+    "n_0002": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "哈喽！",
+      "next": "n_0003",
+      "sourceLine": 2
+    },
+    "n_0003": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "还活着吗？",
+      "next": "n_0004",
+      "sourceLine": 3
+    },
+    "n_0004": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "喂喂！",
+      "next": "n_0006",
+      "sourceLine": 4
+    },
+    "n_0006": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "活着啊...",
+          "next": "n_0009",
+          "legacyBranch": 18
+        },
+        {
+          "text": "终于肯回我了",
+          "next": "n_0009",
+          "legacyBranch": 18
+        }
+      ],
+      "sourceLine": 6
+    },
+    "n_0009": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "对了，你猜猜我现在在干嘛",
+      "next": "n_0011",
+      "sourceLine": 9,
+      "legacyBranch": 18
+    },
+    "n_0011": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "玩呗，还能干嘛",
+          "next": "n_0014",
+          "legacyBranch": 20
+        },
+        {
+          "text": "猜不到",
+          "next": "n_0014",
+          "legacyBranch": 20
+        }
+      ],
+      "sourceLine": 11
+    },
+    "n_0014": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "当然是玩，还能最后玩几天了",
+      "next": "n_0015",
+      "sourceLine": 14,
+      "legacyBranch": 20
+    },
+    "n_0015": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "不过你肯定猜不到我在玩什么",
+      "next": "n_0016",
+      "sourceLine": 15
+    },
+    "n_0016": {
+      "type": "moment",
+      "speaker": "miko",
+      "text": "全部是漂亮的小姐姐啊",
+      "imageId": "E2-01",
+      "asset": "assets/photo/E2-01.webp",
+      "next": "n_0017",
+      "sourceLine": 16
+    },
+    "n_0017": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "你看看我动态就知道了！",
+      "next": "n_0018",
+      "sourceLine": 17
+    },
+    "n_0018": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我带小艾姐姐来lo娘茶会啦！",
+      "next": "n_0019",
+      "sourceLine": 18
+    },
+    "n_0019": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "莱恩旧梦这里的lo娘茶会要办好几天呢",
+      "next": "n_0020",
+      "sourceLine": 19
+    },
+    "n_0020": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我想小艾姐真是好人，又那么喜欢lo裙，那我就带她一起来玩啦",
+      "next": "n_0022",
+      "sourceLine": 20
+    },
+    "n_0022": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "太好了",
+          "next": "n_0025",
+          "legacyBranch": 30
+        },
+        {
+          "text": "真漂亮",
+          "next": "n_0025",
+          "legacyBranch": 30
+        }
+      ],
+      "sourceLine": 22
+    },
+    "n_0025": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "不过你知道吗，今天才有空跟小艾姐好好聊聊，觉得她好厉害",
+      "next": "n_0026",
+      "sourceLine": 25,
+      "legacyBranch": 30
+    },
+    "n_0026": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "她上学的时候就一直在外面各种打工实习，经历不少事情了，社会经验比我丰富多了",
+      "next": "n_0027",
+      "sourceLine": 26
+    },
+    "n_0027": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "而且她现在虽然还是大四实习，但是已经跟会计师事务所签约了呢，毕业就会去工作了",
+      "next": "n_0028",
+      "sourceLine": 27
+    },
+    "n_0028": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "会计师，数学，想想我都崩溃了",
+      "next": "n_0029",
+      "sourceLine": 28
+    },
+    "n_0029": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "真是好厉害，想不到这么漂亮的小姐姐居然数学这么厉害...",
+      "next": "n_0031",
+      "sourceLine": 29
+    },
+    "n_0031": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "我数学也一般般，就经常考个140左右",
+          "next": "n_0034",
+          "legacyBranch": 36
+        },
+        {
+          "text": "我一看公式就头疼",
+          "next": "n_0043",
+          "legacyBranch": 43
+        }
+      ],
+      "sourceLine": 31
+    },
+    "n_0034": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我不跟你计较！",
+      "next": "n_0035",
+      "sourceLine": 34,
+      "legacyBranch": 36
+    },
+    "n_0035": {
+      "type": "message",
+      "side": "right",
+      "speaker": "player",
+      "speakerDisplay": "",
+      "text": "不会真的有人数学不及格吧",
+      "next": "n_0036",
+      "sourceLine": 35
+    },
+    "n_0036": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "你闭嘴，别凡尔赛了",
+      "next": "n_0037",
+      "sourceLine": 36
+    },
+    "n_0037": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "数学差并不是我的错，是学校不对！ 就根本不应该让不适合的人学数学嘛",
+      "next": "n_0038",
+      "sourceLine": 37
+    },
+    "n_0038": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "小艾姐这样数学天才就应该在数学上发挥才能，而我就应该在...",
+      "next": "n_0039",
+      "sourceLine": 38
+    },
+    "n_0039": {
+      "type": "message",
+      "side": "right",
+      "speaker": "player",
+      "speakerDisplay": "",
+      "text": "继续说啊",
+      "next": "n_0040",
+      "sourceLine": 39
+    },
+    "n_0040": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "混蛋！",
+      "next": "n_0041",
+      "sourceLine": 40
+    },
+    "n_0041": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "不要拿数学来戳我！",
+      "next": "n_0053",
+      "sourceLine": 41
+    },
+    "n_0043": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "是吧！",
+      "next": "n_0044",
+      "sourceLine": 43,
+      "legacyBranch": 43
+    },
+    "n_0044": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我也是，同病相怜啊",
+      "next": "n_0045",
+      "sourceLine": 44
+    },
+    "n_0045": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "有的人就是不适合学数学嘛，天生对数字就不敏感",
+      "next": "n_0047",
+      "sourceLine": 45
+    },
+    "n_0047": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "对啊，密码猜不出来就随便按按",
+          "next": "n_0050",
+          "legacyBranch": 46
+        },
+        {
+          "text": "按错密码反正也不会爆炸对不对",
+          "next": "n_0050",
+          "legacyBranch": 46
+        }
+      ],
+      "sourceLine": 47
+    },
+    "n_0050": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "喂！",
+      "next": "n_0051",
+      "sourceLine": 50,
+      "legacyBranch": 46
+    },
+    "n_0051": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "你又来了！",
+      "next": "n_0053",
+      "sourceLine": 51
+    },
+    "n_0053": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "不跟你扯了！",
+      "next": "n_0054",
+      "sourceLine": 53,
+      "legacyBranch": 49
+    },
+    "n_0054": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我跟你说，我跟小艾姐聊天我才知道",
+      "next": "n_0055",
+      "sourceLine": 54
+    },
+    "n_0055": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "她的英文名字念起来虽然也跟爱丽丝差不多，但并不是alice，而是Iris",
+      "next": "n_0056",
+      "sourceLine": 55
+    },
+    "n_0056": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "是鸢尾花，拉丁语的鸢尾花",
+      "next": "n_0057",
+      "sourceLine": 56
+    },
+    "n_0057": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "想起来，那个大叔说喜欢那餐厅的名字，也包括了喜欢她的名字吧",
+      "next": "n_0058",
+      "sourceLine": 57
+    },
+    "n_0058": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "哎，你说说，这么多细节，要是我再仔细一点，不是早就明白了嘛",
+      "next": "n_0059",
+      "sourceLine": 58
+    },
+    "n_0059": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我也真是笨",
+      "next": "n_0061",
+      "sourceLine": 59
+    },
+    "n_0061": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "确实",
+          "next": "n_0064",
+          "legacyBranch": 57
+        },
+        {
+          "text": "至少你还有自知之明",
+          "next": "n_0064",
+          "legacyBranch": 57
+        }
+      ],
+      "sourceLine": 61
+    },
+    "n_0064": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "你再骂？",
+      "next": "n_0065",
+      "sourceLine": 64,
+      "legacyBranch": 57
+    },
+    "n_0065": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "啊，小艾姐叫我去打牌，他们在玩uno，叫我一起去",
+      "next": "n_0066",
+      "sourceLine": 65
+    },
+    "n_0066": {
+      "type": "dictionary",
+      "term": "uno",
+      "next": "n_0067",
+      "sourceLine": 66
+    },
+    "n_0067": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "说起来小艾姐还真是亲和力强啊，这么快就凑上牌搭子了",
+      "next": "n_0068",
+      "sourceLine": 67
+    },
+    "n_0068": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我先去啦！ 等会再聊",
+      "next": "n_0069",
+      "sourceLine": 68
+    },
+    "n_0069": {
+      "type": "message",
+      "side": "system",
+      "speaker": "system",
+      "speakerDisplay": "",
+      "text": "对方已下线",
+      "next": "n_0070",
+      "sourceLine": 69
+    },
+    "n_0070": {
+      "type": "wait",
+      "durationSec": 600,
+      "label": "预计10分钟",
+      "next": "n_0071",
+      "sourceLine": 70
+    },
+    "n_0071": {
+      "type": "message",
+      "side": "system",
+      "speaker": "system",
+      "speakerDisplay": "",
+      "text": "对方已上线",
+      "next": "n_0072",
+      "sourceLine": 71
+    },
+    "n_0072": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我觉得我上了他们的圈套了...",
+      "next": "n_0073",
+      "sourceLine": 72
+    },
+    "n_0073": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "一直输啊",
+      "next": "n_0074",
+      "sourceLine": 73
+    },
+    "n_0074": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "一会被禁止，一会被罚二，眼看要到我了，结果又翻转了",
+      "next": "n_0075",
+      "sourceLine": 74
+    },
+    "n_0075": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "要死了",
+      "next": "n_0077",
+      "sourceLine": 75
+    },
+    "n_0077": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "这个Miko就是逊啦",
+          "next": "n_0085",
+          "legacyBranch": 68
+        },
+        {
+          "text": "我可完全不懂uno啊",
+          "next": "n_0080",
+          "legacyBranch": 77
+        }
+      ],
+      "sourceLine": 77
+    },
+    "n_0080": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "哎呀，不管怎样你也要帮我出出主意嘛",
+      "next": "n_0082",
+      "sourceLine": 80,
+      "legacyBranch": 77
+    },
+    "n_0082": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "好好好，输了别怪我哦",
+          "next": "n_0123",
+          "legacyBranch": 76
+        },
+        {
+          "text": "我真的一点都不会嘛",
+          "next": "n_0123",
+          "legacyBranch": 76
+        }
+      ],
+      "sourceLine": 82
+    },
+    "n_0085": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "哟，这么说你很懂哦",
+      "next": "n_0086",
+      "sourceLine": 85,
+      "legacyBranch": 68
+    },
+    "n_0086": {
+      "type": "message",
+      "side": "right",
+      "speaker": "player",
+      "speakerDisplay": "",
+      "text": "开玩笑，我超懂的，超会玩",
+      "next": "n_0087",
+      "sourceLine": 86
+    },
+    "n_0087": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "那你说说怎么办",
+      "next": "n_0089",
+      "sourceLine": 87
+    },
+    "n_0089": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "待会听我指挥，但...",
+          "next": "n_0092",
+          "legacyBranch": 70
+        },
+        {
+          "text": "求人办事不得意思一下",
+          "next": "n_0092",
+          "legacyBranch": 70
+        }
+      ],
+      "sourceLine": 89
+    },
+    "n_0092": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "什么意思？",
+      "next": "n_0093",
+      "sourceLine": 92,
+      "legacyBranch": 70
+    },
+    "n_0093": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "那你想要什么",
+      "next": "n_0094",
+      "sourceLine": 93
+    },
+    "n_0094": {
+      "type": "message",
+      "side": "right",
+      "speaker": "player",
+      "speakerDisplay": "",
+      "text": "你今天不是穿了lo装嘛，我要张自拍不过分吧",
+      "next": "n_0095",
+      "sourceLine": 94
+    },
+    "n_0095": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "咦，变态",
+      "next": "n_0096",
+      "sourceLine": 95
+    },
+    "n_0096": {
+      "type": "message",
+      "side": "right",
+      "speaker": "player",
+      "speakerDisplay": "",
+      "text": "就算我不说，你平时不也会自己发的吗",
+      "next": "n_0097",
+      "sourceLine": 96
+    },
+    "n_0097": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "可是从你的嘴里说出来就很变态",
+      "next": "n_0099",
+      "sourceLine": 97
+    },
+    "n_0099": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "但如果我是女孩子呢",
+          "next": "n_0102",
+          "legacyBranch": 71
+        },
+        {
+          "text": "我不是变态，我是lsp",
+          "next": "n_0104",
+          "legacyBranch": 72
+        }
+      ],
+      "sourceLine": 99
+    },
+    "n_0102": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "那当然可以啦",
+      "next": "n_0105",
+      "sourceLine": 102,
+      "legacyBranch": 71
+    },
+    "n_0104": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "爬爬爬",
+      "next": "n_0106",
+      "sourceLine": 104,
+      "legacyBranch": 72
+    },
+    "n_0105": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "先说好，我赢了才发给你，要是输了你也别想逃，一起接受惩罚，哼",
+      "next": "n_0106",
+      "sourceLine": 105,
+      "legacyBranch": 73
+    },
+    "n_0106": {
+      "type": "message",
+      "side": "right",
+      "speaker": "player",
+      "speakerDisplay": "",
+      "text": "还有惩罚？",
+      "next": "n_0107",
+      "sourceLine": 106
+    },
+    "n_0107": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "还有",
+      "next": "n_0108",
+      "sourceLine": 107
+    },
+    "n_0108": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "输了就要穿dirndl裙子为大家端茶送水",
+      "next": "n_0110",
+      "sourceLine": 108
+    },
+    "n_0110": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "还有这种好事？！",
+          "next": "n_0113",
+          "legacyBranch": 74
+        },
+        {
+          "text": "忽然不想让你赢了",
+          "next": "n_0113",
+          "legacyBranch": 74
+        }
+      ],
+      "sourceLine": 110
+    },
+    "n_0113": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "嗯？？？",
+      "next": "n_0114",
+      "sourceLine": 113,
+      "legacyBranch": 74
+    },
+    "n_0114": {
+      "type": "message",
+      "side": "right",
+      "speaker": "player",
+      "speakerDisplay": "",
+      "text": "Miko放心，我一定保你输，不是，赢的",
+      "next": "n_0115",
+      "sourceLine": 114
+    },
+    "n_0115": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "你再这样信不信我不理你了",
+      "next": "n_0117",
+      "sourceLine": 115
+    },
+    "n_0117": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "我会帮你赢的，听话",
+          "next": "n_0120",
+          "legacyBranch": 75
+        },
+        {
+          "text": "好好，不闹了",
+          "next": "n_0120",
+          "legacyBranch": 75
+        }
+      ],
+      "sourceLine": 117
+    },
+    "n_0120": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "那就信你一回",
+      "next": "n_0121",
+      "sourceLine": 120,
+      "legacyBranch": 75
+    },
+    "n_0121": {
+      "type": "message",
+      "side": "right",
+      "speaker": "player",
+      "speakerDisplay": "",
+      "text": "好像也不止一回了",
+      "next": "n_0122",
+      "sourceLine": 121
+    },
+    "n_0122": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "别废话了！",
+      "next": "n_0124",
+      "sourceLine": 122
+    },
+    "n_0123": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我现在正在紧要关头！",
+      "next": "n_0124",
+      "sourceLine": 123,
+      "legacyBranch": 76
+    },
+    "n_0124": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "uno我玩过几把，可是不太想得清楚，记牌就更记不住",
+      "next": "n_0125",
+      "sourceLine": 124
+    },
+    "n_0125": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "小艾姐在我上家，老是压我",
+      "next": "n_0126",
+      "sourceLine": 125
+    },
+    "n_0126": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我觉得我这把牌还不错，有两张万能牌呢，是不是要先打出去",
+      "next": "n_0127",
+      "sourceLine": 126
+    },
+    "n_0127": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我听他们说，占先手什么的",
+      "next": "n_0129",
+      "sourceLine": 127
+    },
+    "n_0129": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "好啊，先压住他们",
+          "next": "n_0132",
+          "legacyBranch": 94
+        },
+        {
+          "text": "先等一等",
+          "next": "n_0139",
+          "legacyBranch": 102
+        }
+      ],
+      "sourceLine": 129
+    },
+    "n_0132": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "真的么？",
+      "next": "n_0134",
+      "sourceLine": 132,
+      "legacyBranch": 94
+    },
+    "n_0133": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我怎么觉得不太对呢",
+      "next": "n_0134",
+      "sourceLine": 133,
+      "legacyBranch": 95
+    },
+    "n_0134": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "难道因为我太笨了？",
+      "next": "n_0135",
+      "sourceLine": 134
+    },
+    "n_0135": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "不过，我还是听你的吧",
+      "next": "n_0136",
+      "sourceLine": 135
+    },
+    "n_0136": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "毕竟一直都是你在给我出主意，相信你！",
+      "next": "n_0137",
+      "sourceLine": 136
+    },
+    "n_0137": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "那就按照你说的去做！ 相信你！",
+      "next": "n_0269",
+      "sourceLine": 137
+    },
+    "n_0139": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "为什么啊？",
+      "next": "n_0140",
+      "sourceLine": 139,
+      "legacyBranch": 102
+    },
+    "n_0140": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我有了好牌就忍不住...",
+      "next": "n_0142",
+      "sourceLine": 140
+    },
+    "n_0142": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "好牌要在最重要的时候出",
+          "next": "n_0145",
+          "legacyBranch": 105
+        },
+        {
+          "text": "要先走烂牌再走好牌",
+          "next": "n_0145",
+          "legacyBranch": 105
+        }
+      ],
+      "sourceLine": 142
+    },
+    "n_0145": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "好像有道理",
+      "next": "n_0146",
+      "sourceLine": 145,
+      "legacyBranch": 105
+    },
+    "n_0146": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "就是说拿到好牌，要先规划以后的出牌策略",
+      "next": "n_0147",
+      "sourceLine": 146
+    },
+    "n_0147": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "把烂牌先走掉，把好牌留到最关键的时候",
+      "next": "n_0148",
+      "sourceLine": 147
+    },
+    "n_0148": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "让这些牌发挥出最大的价值，是这个意思吧？",
+      "next": "n_0150",
+      "sourceLine": 148
+    },
+    "n_0150": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "真聪明",
+          "next": "n_0153",
+          "legacyBranch": 110
+        },
+        {
+          "text": "对！",
+          "next": "n_0153",
+          "legacyBranch": 110
+        }
+      ],
+      "sourceLine": 150
+    },
+    "n_0153": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "哼，我聪明吧！",
+      "next": "n_0154",
+      "sourceLine": 153,
+      "legacyBranch": 110
+    },
+    "n_0154": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "那如果拿到弱牌呢？",
+      "next": "n_0156",
+      "sourceLine": 154
+    },
+    "n_0156": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "拿到弱牌就靠偷袭了",
+          "next": "n_0159",
+          "legacyBranch": 113
+        },
+        {
+          "text": "那反而要轻松些了",
+          "next": "n_0159",
+          "legacyBranch": 113
+        }
+      ],
+      "sourceLine": 156
+    },
+    "n_0159": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "嗯",
+      "next": "n_0160",
+      "sourceLine": 159,
+      "legacyBranch": 113
+    },
+    "n_0160": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "拿到弱牌，反而没有多大变化了，这个我是懂的",
+      "next": "n_0161",
+      "sourceLine": 160
+    },
+    "n_0161": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "那就只好装死耍赖，看机会能不能翻盘喽",
+      "next": "n_0163",
+      "sourceLine": 161
+    },
+    "n_0163": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "装死你一整套啊",
+          "next": "n_0166",
+          "legacyBranch": 117
+        },
+        {
+          "text": "耍赖你最行",
+          "next": "n_0166",
+          "legacyBranch": 117
+        }
+      ],
+      "sourceLine": 163
+    },
+    "n_0166": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "这是策略好吗！",
+      "next": "n_0167",
+      "sourceLine": 166,
+      "legacyBranch": 117
+    },
+    "n_0167": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "傻傻向前冲那才是笨！",
+      "next": "n_0168",
+      "sourceLine": 167
+    },
+    "n_0168": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "喂！ 你是不是觉得我是这样的啊？！",
+      "next": "n_0169",
+      "sourceLine": 168
+    },
+    "n_0169": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我跟你讲，我虽然有时候说话很冲动，但实际上我很冷静哦",
+      "next": "n_0170",
+      "sourceLine": 169
+    },
+    "n_0170": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "不知道为什么给你们造成这样的印象...",
+      "next": "n_0171",
+      "sourceLine": 170
+    },
+    "n_0171": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "真是的...",
+      "next": "n_0172",
+      "sourceLine": 171
+    },
+    "n_0172": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "啊...小艾姐姐放弃跟牌了",
+      "next": "n_0173",
+      "sourceLine": 172
+    },
+    "n_0173": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "她之前打得很猛的哦，好像手里牌源源不断的样子",
+      "next": "n_0174",
+      "sourceLine": 173
+    },
+    "n_0174": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "现在怎么不跟了？",
+      "next": "n_0176",
+      "sourceLine": 174
+    },
+    "n_0176": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "她没有同色牌了",
+          "next": "n_0179",
+          "legacyBranch": 127
+        },
+        {
+          "text": "有可能是她在藏牌",
+          "next": "n_0181",
+          "legacyBranch": 129
+        }
+      ],
+      "sourceLine": 176
+    },
+    "n_0179": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "嗯，我也觉得可能性比较大",
+      "next": "n_0189",
+      "sourceLine": 179,
+      "legacyBranch": 127
+    },
+    "n_0181": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "藏牌的话，目的是什么呢？",
+      "next": "n_0182",
+      "sourceLine": 181,
+      "legacyBranch": 129
+    },
+    "n_0182": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "难道她要保留功能牌，来为以后自己的色牌铺路？",
+      "next": "n_0183",
+      "sourceLine": 182
+    },
+    "n_0183": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "嗯，我想想",
+      "next": "n_0184",
+      "sourceLine": 183
+    },
+    "n_0184": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我觉得这个可能性比较小",
+      "next": "n_0186",
+      "sourceLine": 184
+    },
+    "n_0186": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "你说的对",
+          "next": "n_0189",
+          "legacyBranch": 134
+        },
+        {
+          "text": "我觉得不是这样",
+          "next": "n_0239",
+          "legacyBranch": 94
+        }
+      ],
+      "sourceLine": 186
+    },
+    "n_0189": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "虽然说她可能还有变色牌留着，但是她之前已经打过一张变色了，还有的可能性很小了对不对？",
+      "next": "n_0190",
+      "sourceLine": 189,
+      "legacyBranch": 134
+    },
+    "n_0190": {
+      "type": "dictionary",
+      "term": "变色牌",
+      "next": "n_0191",
+      "sourceLine": 190
+    },
+    "n_0191": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "就算她还有，那她捏着不放，为此憋死自己手上的色牌，这也不太可能",
+      "next": "n_0192",
+      "sourceLine": 191
+    },
+    "n_0192": {
+      "type": "dictionary",
+      "term": "色牌",
+      "next": "n_0193",
+      "sourceLine": 192
+    },
+    "n_0193": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "你说我分析得对不对？",
+      "next": "n_0195",
+      "sourceLine": 193
+    },
+    "n_0195": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "对的，是这个道理",
+          "next": "n_0198",
+          "legacyBranch": 138
+        },
+        {
+          "text": "是的，获取颜色信息第一大渠道是放弃跟牌",
+          "next": "n_0198",
+          "legacyBranch": 138
+        }
+      ],
+      "sourceLine": 195
+    },
+    "n_0198": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "搜集信息果然是这样啊",
+      "next": "n_0199",
+      "sourceLine": 198,
+      "legacyBranch": 138
+    },
+    "n_0199": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "就是在对方的反应中获得对方的信息",
+      "next": "n_0200",
+      "sourceLine": 199
+    },
+    "n_0200": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "看起来我在这方面还需要加强啊",
+      "next": "n_0201",
+      "sourceLine": 200
+    },
+    "n_0201": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "有时候人家说什么，我都不太在意，都是在后来想起来才想起来哦哦哦原来是这样",
+      "next": "n_0202",
+      "sourceLine": 201
+    },
+    "n_0202": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "就像我这几次遇到事情，各种细节我都注意不过来，都是到最后，才恍然大悟",
+      "next": "n_0203",
+      "sourceLine": 202
+    },
+    "n_0203": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "不过也多亏有你，还是要多谢你！",
+      "next": "n_0205",
+      "sourceLine": 203
+    },
+    "n_0205": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "客气啥",
+          "next": "n_0208",
+          "legacyBranch": 145
+        },
+        {
+          "text": "不用谢啦，我们什么关系嘛",
+          "next": "n_0208",
+          "legacyBranch": 145
+        }
+      ],
+      "sourceLine": 205
+    },
+    "n_0208": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "那是",
+      "next": "n_0209",
+      "sourceLine": 208,
+      "legacyBranch": 145
+    },
+    "n_0209": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "快说下面怎么出！ 不说揍你哦！",
+      "next": "n_0211",
+      "sourceLine": 209
+    },
+    "n_0211": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "你主动变色，把小艾姐压住",
+          "next": "n_0214",
+          "legacyBranch": 146
+        },
+        {
+          "text": "现在局势怎么样",
+          "next": "n_0219",
+          "legacyBranch": 148
+        }
+      ],
+      "sourceLine": 211
+    },
+    "n_0214": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "现在大家的牌还有多少",
+      "next": "n_0215",
+      "sourceLine": 214,
+      "legacyBranch": 146
+    },
+    "n_0215": {
+      "type": "message",
+      "side": "right",
+      "speaker": "player",
+      "speakerDisplay": "",
+      "text": "还挺多的",
+      "next": "n_0216",
+      "sourceLine": 215
+    },
+    "n_0216": {
+      "type": "message",
+      "side": "right",
+      "speaker": "player",
+      "speakerDisplay": "",
+      "text": "那就照我说的做",
+      "next": "n_0217",
+      "sourceLine": 216
+    },
+    "n_0217": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "好",
+      "next": "n_0240",
+      "sourceLine": 217
+    },
+    "n_0219": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我觉得吧...",
+      "next": "n_0220",
+      "sourceLine": 219,
+      "legacyBranch": 148
+    },
+    "n_0220": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "如果小艾姐之前不是故意为了防守，那她主动出万能牌变色，就是为了她的色牌，更加说明了她当时颜色很缺牌",
+      "next": "n_0221",
+      "sourceLine": 220
+    },
+    "n_0221": {
+      "type": "dictionary",
+      "term": "万能牌",
+      "next": "n_0222",
+      "sourceLine": 221
+    },
+    "n_0222": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "而且她现在手上剩的牌应该不多了，但她还没有喊uno",
+      "next": "n_0223",
+      "sourceLine": 222
+    },
+    "n_0223": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "哎哎，她把手牌捏得好紧，一点都不露给我看到",
+      "next": "n_0224",
+      "sourceLine": 223
+    },
+    "n_0224": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "抢都抢不过来...",
+      "next": "n_0225",
+      "sourceLine": 224
+    },
+    "n_0225": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "坏人！",
+      "next": "n_0227",
+      "sourceLine": 225
+    },
+    "n_0227": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "你还抢人家牌看啊",
+          "next": "n_0230",
+          "legacyBranch": 155
+        },
+        {
+          "text": "你才是坏人吧...",
+          "next": "n_0230",
+          "legacyBranch": 155
+        }
+      ],
+      "sourceLine": 227
+    },
+    "n_0230": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "哼",
+      "next": "n_0231",
+      "sourceLine": 230,
+      "legacyBranch": 155
+    },
+    "n_0231": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "这样说来，我应该主动变色，把出牌色序改过来",
+      "next": "n_0232",
+      "sourceLine": 231
+    },
+    "n_0232": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "让大家都改换出牌，把小艾姐压住",
+      "next": "n_0233",
+      "sourceLine": 232
+    },
+    "n_0233": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "毕竟我们大家牌都比较多，多出几张没关系，要是走到小艾姐的轨道上就比较麻烦了",
+      "next": "n_0234",
+      "sourceLine": 233
+    },
+    "n_0234": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "你说呢？",
+      "next": "n_0236",
+      "sourceLine": 234
+    },
+    "n_0236": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "其实可以再等等",
+          "next": "n_0239",
+          "legacyBranch": 94
+        },
+        {
+          "text": "说得对！",
+          "next": "n_0240",
+          "legacyBranch": 161
+        }
+      ],
+      "sourceLine": 236
+    },
+    "n_0239": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "真的么？",
+      "next": "n_0133",
+      "sourceLine": 239,
+      "legacyBranch": 94
+    },
+    "n_0240": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "就这么办！",
+      "next": "n_0241",
+      "sourceLine": 240,
+      "legacyBranch": 161
+    },
+    "n_0241": {
+      "type": "message",
+      "side": "system",
+      "speaker": "system",
+      "speakerDisplay": "",
+      "text": "对方已下线",
+      "next": "n_0242",
+      "sourceLine": 241
+    },
+    "n_0242": {
+      "type": "wait",
+      "durationSec": 240,
+      "label": "预计4分钟",
+      "next": "n_0243",
+      "sourceLine": 242
+    },
+    "n_0243": {
+      "type": "message",
+      "side": "system",
+      "speaker": "system",
+      "speakerDisplay": "",
+      "text": "对方已上线",
+      "next": "n_0244",
+      "sourceLine": 243
+    },
+    "n_0244": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "哈哈哈",
+      "next": "n_0245",
+      "sourceLine": 244
+    },
+    "n_0245": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "看来是有效的！",
+      "next": "n_0246",
+      "sourceLine": 245
+    },
+    "n_0246": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我们都出了好几轮了，小艾姐还憋着呢",
+      "next": "n_0247",
+      "sourceLine": 246
+    },
+    "n_0247": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "她的眼神不太对了",
+      "next": "n_0248",
+      "sourceLine": 247
+    },
+    "n_0248": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "是不是我要赢了啊",
+      "next": "n_0250",
+      "sourceLine": 248
+    },
+    "n_0250": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "冷静！ 最后一搏更要冷静！",
+          "next": "n_0253",
+          "legacyBranch": 170
+        },
+        {
+          "text": "最后要更加耐心了！",
+          "next": "n_0253",
+          "legacyBranch": 170
+        }
+      ],
+      "sourceLine": 250
+    },
+    "n_0253": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "嗯！ 我知道！",
+      "next": "n_0254",
+      "sourceLine": 253,
+      "legacyBranch": 170
+    },
+    "n_0254": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "不过我真的有点忍不住了，看着她的表情",
+      "next": "n_0255",
+      "sourceLine": 254
+    },
+    "n_0255": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "哈哈哈",
+      "next": "n_0256",
+      "sourceLine": 255
+    },
+    "n_0256": {
+      "type": "message",
+      "side": "system",
+      "speaker": "system",
+      "speakerDisplay": "",
+      "text": "对方已下线",
+      "next": "n_0257",
+      "sourceLine": 256
+    },
+    "n_0257": {
+      "type": "wait",
+      "durationSec": 180,
+      "label": "预计3分钟",
+      "next": "n_0258",
+      "sourceLine": 257
+    },
+    "n_0258": {
+      "type": "message",
+      "side": "system",
+      "speaker": "system",
+      "speakerDisplay": "",
+      "text": "对方已上线",
+      "next": "n_0259",
+      "sourceLine": 258
+    },
+    "n_0259": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我！",
+      "next": "n_0260",
+      "sourceLine": 259
+    },
+    "n_0260": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "赢！",
+      "next": "n_0261",
+      "sourceLine": 260
+    },
+    "n_0261": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "了！",
+      "next": "n_0262",
+      "sourceLine": 261
+    },
+    "n_0262": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "hhh",
+      "next": "n_0263",
+      "sourceLine": 262
+    },
+    "n_0263": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "等等",
+      "next": "n_0264",
+      "sourceLine": 263
+    },
+    "n_0264": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "闹起来了",
+      "next": "n_0265",
+      "sourceLine": 264
+    },
+    "n_0265": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "小艾姐要耍赖，她要耍赖了！",
+      "next": "n_0266",
+      "sourceLine": 265
+    },
+    "n_0266": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "这种事情有我在哪里由得她！",
+      "next": "n_0267",
+      "sourceLine": 266
+    },
+    "n_0267": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "就让我来帮她完成惩罚！",
+      "next": "n_0292",
+      "sourceLine": 267
+    },
+    "n_0269": {
+      "type": "message",
+      "side": "system",
+      "speaker": "system",
+      "speakerDisplay": "",
+      "text": "对方已下线",
+      "next": "n_0270",
+      "sourceLine": 269,
+      "legacyBranch": 189
+    },
+    "n_0270": {
+      "type": "wait",
+      "durationSec": 600,
+      "label": "预计10分钟",
+      "next": "n_0271",
+      "sourceLine": 270
+    },
+    "n_0271": {
+      "type": "message",
+      "side": "system",
+      "speaker": "system",
+      "speakerDisplay": "",
+      "text": "对方已上线",
+      "next": "n_0272",
+      "sourceLine": 271
+    },
+    "n_0272": {
+      "type": "moment",
+      "speaker": "miko",
+      "text": "她们都在笑我...无语了...某些人总该为此负责的！",
+      "imageId": "E2-03",
+      "asset": "assets/photo/E2-03.webp",
+      "next": "n_0273",
+      "sourceLine": 272
+    },
+    "n_0273": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "你说！ 你该怎么做！",
+      "next": "n_0274",
+      "sourceLine": 273
+    },
+    "n_0274": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "听了你的建议，就这样了！",
+      "next": "n_0275",
+      "sourceLine": 274
+    },
+    "n_0275": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "输了！",
+      "next": "n_0277",
+      "sourceLine": 275
+    },
+    "n_0277": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "对不起...",
+          "next": "n_0280",
+          "legacyBranch": 194
+        },
+        {
+          "text": "我也没想到...",
+          "next": "n_0280",
+          "legacyBranch": 194
+        }
+      ],
+      "sourceLine": 277
+    },
+    "n_0280": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "哼哼",
+      "next": "n_0281",
+      "sourceLine": 280,
+      "legacyBranch": 194
+    },
+    "n_0281": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "好啦，也不是怪你",
+      "next": "n_0282",
+      "sourceLine": 281
+    },
+    "n_0282": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "跟你闹着玩呢，其实我觉得这个小裙子还挺好看",
+      "next": "n_0283",
+      "sourceLine": 282
+    },
+    "n_0283": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "就是输了，太可惜了，还被强迫发动态...",
+      "next": "n_0284",
+      "sourceLine": 283
+    },
+    "n_0284": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "哎，今天玩得真开心，不知不觉一天就结束了呢",
+      "next": "n_0285",
+      "sourceLine": 284
+    },
+    "n_0285": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我这边也要回家啦，有机会下次再聊啦",
+      "next": "n_0286",
+      "sourceLine": 285
+    },
+    "n_0286": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "小艾姐姐还说下次带我去海洋馆玩，想想都很期待呢",
+      "next": "n_0287",
+      "sourceLine": 286
+    },
+    "n_0287": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "你要不要一起去啊？",
+      "next": "n_0289",
+      "sourceLine": 287
+    },
+    "n_0289": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "要要要！",
+          "next": "n_0345",
+          "legacyBranch": 233
+        },
+        {
+          "text": "说个时间我准时到！",
+          "next": "n_0345",
+          "legacyBranch": 233
+        }
+      ],
+      "sourceLine": 289
+    },
+    "n_0292": {
+      "type": "message",
+      "side": "system",
+      "speaker": "system",
+      "speakerDisplay": "",
+      "text": "对方已下线",
+      "next": "n_0293",
+      "sourceLine": 292,
+      "legacyBranch": 203
+    },
+    "n_0293": {
+      "type": "wait",
+      "durationSec": 540,
+      "label": "预计9分钟",
+      "next": "n_0294",
+      "sourceLine": 293
+    },
+    "n_0294": {
+      "type": "message",
+      "side": "system",
+      "speaker": "system",
+      "speakerDisplay": "",
+      "text": "对方已上线",
+      "next": "n_0295",
+      "sourceLine": 294
+    },
+    "n_0295": {
+      "type": "moment",
+      "speaker": "miko",
+      "text": "虽然是受惩罚，可是Iris这样子还蛮好看的咧hhh",
+      "imageId": "E2-02",
+      "asset": "assets/photo/E2-02.webp",
+      "next": "n_0296",
+      "sourceLine": 295
+    },
+    "n_0296": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "快快快，快看我动态！",
+      "next": "n_0298",
+      "sourceLine": 296
+    },
+    "n_0298": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "看到了...",
+          "next": "n_0301",
+          "legacyBranch": 206
+        },
+        {
+          "text": "Iris真不错啊",
+          "next": "n_0305",
+          "legacyBranch": 210
+        }
+      ],
+      "sourceLine": 298
+    },
+    "n_0301": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "哈哈哈",
+      "next": "n_0302",
+      "sourceLine": 301,
+      "legacyBranch": 206
+    },
+    "n_0302": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "真开心！",
+      "next": "n_0303",
+      "sourceLine": 302
+    },
+    "n_0303": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "多谢多谢，Miko谢谢你啦",
+      "next": "n_0313",
+      "sourceLine": 303
+    },
+    "n_0305": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "是不错，不过你这话听上去不对劲啊",
+      "next": "n_0306",
+      "sourceLine": 305,
+      "legacyBranch": 210
+    },
+    "n_0306": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "你赶紧说点好听的给我，来抵消这个debuff",
+      "next": "n_0308",
+      "sourceLine": 306
+    },
+    "n_0308": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "那Miko当然是最好的",
+          "next": "n_0311",
+          "legacyBranch": 213
+        },
+        {
+          "text": "但还是比不上Miko",
+          "next": "n_0311",
+          "legacyBranch": 213
+        }
+      ],
+      "sourceLine": 308
+    },
+    "n_0311": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "嗯，这话我爱听",
+      "next": "n_0313",
+      "sourceLine": 311,
+      "legacyBranch": 213
+    },
+    "n_0313": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我感觉玩牌跟冒险一样的啊",
+      "next": "n_0314",
+      "sourceLine": 313,
+      "legacyBranch": 215
+    },
+    "n_0314": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "心态一定得端正，你不是为了出牌而出牌，而是为了最终的结局而去规划",
+      "next": "n_0315",
+      "sourceLine": 314
+    },
+    "n_0315": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "这个过程中，各种细节，各种对方的反应，都是留给你的线索啊",
+      "next": "n_0316",
+      "sourceLine": 315
+    },
+    "n_0316": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "只要知道自己的道路在哪里，一路走下去，路上采集来的各种信息，最终都会成为帮助走下去的动力和线索啊",
+      "next": "n_0317",
+      "sourceLine": 316
+    },
+    "n_0317": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "嗯！",
+      "next": "n_0318",
+      "sourceLine": 317
+    },
+    "n_0318": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我明白了！",
+      "next": "n_0319",
+      "sourceLine": 318
+    },
+    "n_0319": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "走在未知的道路上，不许停也不能回头！",
+      "next": "n_0321",
+      "sourceLine": 319
+    },
+    "n_0321": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "领我摆脱困境的...",
+          "next": "n_0324",
+          "legacyBranch": 223
+        },
+        {
+          "text": "领我摆脱困境的...",
+          "next": "n_0324",
+          "legacyBranch": 223
+        }
+      ],
+      "sourceLine": 321
+    },
+    "n_0324": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "是你？",
+      "next": "n_0325",
+      "sourceLine": 324,
+      "legacyBranch": 223
+    },
+    "n_0325": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "还是根本只有我自己？",
+      "next": "n_0326",
+      "sourceLine": 325
+    },
+    "n_0326": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "是你！",
+      "next": "n_0327",
+      "sourceLine": 326
+    },
+    "n_0327": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "也是我们一起！",
+      "next": "n_0328",
+      "sourceLine": 327
+    },
+    "n_0328": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "哎，真高兴...",
+      "next": "n_0329",
+      "sourceLine": 328
+    },
+    "n_0329": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我这边继续玩啦，小艾姐还说下次带我去海洋馆一起玩呢，先不聊了哈",
+      "next": "n_0330",
+      "sourceLine": 329
+    },
+    "n_0330": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "谢谢你陪我！谢谢你给我那么多好的建议！",
+      "next": "n_0331",
+      "sourceLine": 330
+    },
+    "n_0331": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "你要一直在哦！",
+      "next": "n_0333",
+      "sourceLine": 331
+    },
+    "n_0333": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "我一直在的",
+          "next": "n_0336",
+          "legacyBranch": 232
+        },
+        {
+          "text": "诶，你是不是忘了什么",
+          "next": "n_0336",
+          "legacyBranch": 232
+        }
+      ],
+      "sourceLine": 333
+    },
+    "n_0336": {
+      "type": "message",
+      "side": "system",
+      "speaker": "system",
+      "speakerDisplay": "",
+      "text": "对方已下线",
+      "next": "n_0337",
+      "sourceLine": 336,
+      "legacyBranch": 232
+    },
+    "n_0337": {
+      "type": "wait",
+      "durationSec": 1200,
+      "label": "预计20分钟",
+      "next": "n_0338",
+      "sourceLine": 337
+    },
+    "n_0338": {
+      "type": "message",
+      "side": "system",
+      "speaker": "system",
+      "speakerDisplay": "",
+      "text": "对方已上线",
+      "next": "n_0339",
+      "sourceLine": 338
+    },
+    "n_0339": {
+      "type": "media",
+      "mediaType": "image",
+      "imageId": "E2-04",
+      "asset": "assets/photo/E2-04.webp",
+      "showInChat": true,
+      "unlockGallery": true,
+      "next": "n_0340",
+      "sourceLine": 339
+    },
+    "n_0340": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "呐，答应你的报酬",
+      "next": "n_0342",
+      "sourceLine": 340
+    },
+    "n_0342": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "Miko真漂亮",
+          "next": "n_0345",
+          "legacyBranch": 233
+        },
+        {
+          "text": "好可爱，awsl",
+          "next": "n_0346",
+          "legacyBranch": 234
+        }
+      ],
+      "sourceLine": 342
+    },
+    "n_0345": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "哼，我勉强接受你的夸奖",
+      "next": "n_0347",
+      "sourceLine": 345,
+      "legacyBranch": 233
+    },
+    "n_0346": {
+      "type": "message",
+      "side": "system",
+      "speaker": "system",
+      "speakerDisplay": "",
+      "text": "对方已下线",
+      "next": "n_0347",
+      "sourceLine": 346,
+      "legacyBranch": 234
+    },
+    "n_0347": {
+      "type": "message",
+      "side": "system",
+      "speaker": "system",
+      "speakerDisplay": "",
+      "text": "通关成功",
+      "next": "n_0348",
+      "sourceLine": 347
+    },
+    "n_0348": {
+      "type": "media",
+      "mediaType": "image",
+      "imageId": "W1-04",
+      "asset": "assets/photo/W1-04.webp",
+      "showInChat": false,
+      "unlockGallery": true,
+      "next": "n_0349",
+      "sourceLine": 348
+    },
+    "n_0349": {
+      "type": "message",
+      "side": "system",
+      "speaker": "system",
+      "speakerDisplay": "",
+      "text": "本次冒险结束，选择章节开始新的征程",
+      "next": null,
+      "sourceLine": 349
+    }
+  }
+}

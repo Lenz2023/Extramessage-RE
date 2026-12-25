@@ -1,0 +1,370 @@
+{
+  "schemaVersion": "1.0",
+  "count": 57,
+  "entries": [
+    {
+      "id": "S1-01",
+      "category": "story",
+      "chapterId": "chapter_01",
+      "asset": "assets/photo/S1-01.webp",
+      "exists": true
+    },
+    {
+      "id": "S1-02",
+      "category": "story",
+      "chapterId": "chapter_01",
+      "asset": "assets/photo/S1-02.webp",
+      "exists": true
+    },
+    {
+      "id": "S1-03",
+      "category": "story",
+      "chapterId": "chapter_01",
+      "asset": "assets/photo/S1-03.webp",
+      "exists": true
+    },
+    {
+      "id": "S1-04",
+      "category": "story",
+      "chapterId": "chapter_01",
+      "asset": "assets/photo/S1-04.webp",
+      "exists": true
+    },
+    {
+      "id": "S1-05",
+      "category": "story",
+      "chapterId": "chapter_01",
+      "asset": "assets/photo/S1-05.webp",
+      "exists": true
+    },
+    {
+      "id": "E1-01",
+      "category": "extra",
+      "chapterId": "extra_01",
+      "asset": "assets/photo/E1-01.webp",
+      "exists": true
+    },
+    {
+      "id": "E1-02",
+      "category": "extra",
+      "chapterId": "extra_01",
+      "asset": "assets/photo/E1-02.webp",
+      "exists": true
+    },
+    {
+      "id": "S2-01",
+      "category": "story",
+      "chapterId": "chapter_02",
+      "asset": "assets/photo/S2-01.webp",
+      "exists": true
+    },
+    {
+      "id": "S2-02",
+      "category": "story",
+      "chapterId": "chapter_02",
+      "asset": "assets/photo/S2-02.webp",
+      "exists": true
+    },
+    {
+      "id": "S2-03",
+      "category": "story",
+      "chapterId": "chapter_02",
+      "asset": "assets/photo/S2-03.webp",
+      "exists": true
+    },
+    {
+      "id": "S2-04",
+      "category": "story",
+      "chapterId": "chapter_02",
+      "asset": "assets/photo/S2-04.webp",
+      "exists": true
+    },
+    {
+      "id": "S2-05",
+      "category": "story",
+      "chapterId": "chapter_02",
+      "asset": "assets/photo/S2-05.webp",
+      "exists": true
+    },
+    {
+      "id": "S2-06",
+      "category": "story",
+      "chapterId": "chapter_02",
+      "asset": "assets/photo/S2-06.webp",
+      "exists": true
+    },
+    {
+      "id": "S2-07",
+      "category": "story",
+      "chapterId": "chapter_02",
+      "asset": "assets/photo/S2-07.webp",
+      "exists": true
+    },
+    {
+      "id": "S2-08",
+      "category": "story",
+      "chapterId": "chapter_02",
+      "asset": "assets/photo/S2-08.webp",
+      "exists": true
+    },
+    {
+      "id": "E2-01",
+      "category": "extra",
+      "chapterId": "extra_02",
+      "asset": "assets/photo/E2-01.webp",
+      "exists": true
+    },
+    {
+      "id": "E2-02",
+      "category": "extra",
+      "chapterId": "extra_02",
+      "asset": "assets/photo/E2-02.webp",
+      "exists": true
+    },
+    {
+      "id": "E2-03",
+      "category": "extra",
+      "chapterId": "extra_02",
+      "asset": "assets/photo/E2-03.webp",
+      "exists": true
+    },
+    {
+      "id": "E2-04",
+      "category": "extra",
+      "chapterId": "extra_02",
+      "asset": "assets/photo/E2-04.webp",
+      "exists": true
+    },
+    {
+      "id": "S3-01",
+      "category": "story",
+      "chapterId": "chapter_03",
+      "asset": "assets/photo/S3-01.webp",
+      "exists": true
+    },
+    {
+      "id": "S3-02",
+      "category": "story",
+      "chapterId": "chapter_03",
+      "asset": "assets/photo/S3-02.webp",
+      "exists": true
+    },
+    {
+      "id": "S3-03",
+      "category": "story",
+      "chapterId": "chapter_03",
+      "asset": "assets/photo/S3-03.webp",
+      "exists": true
+    },
+    {
+      "id": "S3-04",
+      "category": "story",
+      "chapterId": "chapter_03",
+      "asset": "assets/photo/S3-04.webp",
+      "exists": true
+    },
+    {
+      "id": "S4-01",
+      "category": "story",
+      "chapterId": "chapter_04",
+      "asset": "assets/photo/S4-01.webp",
+      "exists": true
+    },
+    {
+      "id": "S4-02",
+      "category": "story",
+      "chapterId": "chapter_04",
+      "asset": "assets/photo/S4-02.webp",
+      "exists": true
+    },
+    {
+      "id": "S4-03",
+      "category": "story",
+      "chapterId": "chapter_04",
+      "asset": "assets/photo/S4-03.webp",
+      "exists": true
+    },
+    {
+      "id": "S4-04",
+      "category": "story",
+      "chapterId": "chapter_04",
+      "asset": "assets/photo/S4-04.webp",
+      "exists": true
+    },
+    {
+      "id": "S4-05",
+      "category": "story",
+      "chapterId": "chapter_04",
+      "asset": "assets/photo/S4-05.webp",
+      "exists": true
+    },
+    {
+      "id": "S4-06",
+      "category": "story",
+      "chapterId": "chapter_04",
+      "asset": "assets/photo/S4-06.webp",
+      "exists": true
+    },
+    {
+      "id": "S5-01",
+      "category": "story",
+      "chapterId": "chapter_05",
+      "asset": "assets/photo/S5-01.webp",
+      "exists": true
+    },
+    {
+      "id": "S5-02",
+      "category": "story",
+      "chapterId": "chapter_05",
+      "asset": "assets/photo/S5-02.webp",
+      "exists": true
+    },
+    {
+      "id": "S5-03",
+      "category": "story",
+      "chapterId": "chapter_05",
+      "asset": "assets/photo/S5-03.webp",
+      "exists": true
+    },
+    {
+      "id": "S5-04",
+      "category": "story",
+      "chapterId": "chapter_05",
+      "asset": "assets/photo/S5-04.webp",
+      "exists": true
+    },
+    {
+      "id": "S5-05",
+      "category": "story",
+      "chapterId": "chapter_05",
+      "asset": "assets/photo/S5-05.webp",
+      "exists": true
+    },
+    {
+      "id": "S5-06",
+      "category": "story",
+      "chapterId": "chapter_05",
+      "asset": "assets/photo/S5-06.webp",
+      "exists": true
+    },
+    {
+      "id": "S6-01",
+      "category": "story",
+      "chapterId": "chapter_06",
+      "asset": "assets/photo/S6-01.webp",
+      "exists": true
+    },
+    {
+      "id": "S6-02",
+      "category": "story",
+      "chapterId": "chapter_06",
+      "asset": "assets/photo/S6-02.webp",
+      "exists": true
+    },
+    {
+      "id": "S6-03",
+      "category": "story",
+      "chapterId": "chapter_06",
+      "asset": "assets/photo/S6-03.webp",
+      "exists": true
+    },
+    {
+      "id": "S6-04",
+      "category": "story",
+      "chapterId": "chapter_06",
+      "asset": "assets/photo/S6-04.webp",
+      "exists": true
+    },
+    {
+      "id": "S6-05",
+      "category": "story",
+      "chapterId": "chapter_06",
+      "asset": "assets/photo/S6-05.webp",
+      "exists": true
+    },
+    {
+      "id": "S6-06",
+      "category": "story",
+      "chapterId": "chapter_06",
+      "asset": "assets/photo/S6-06.webp",
+      "exists": true
+    },
+    {
+      "id": "S6-07",
+      "category": "story",
+      "chapterId": "chapter_06",
+      "asset": "assets/photo/S6-07.webp",
+      "exists": true
+    },
+    {
+      "id": "W1-01",
+      "category": "wallpaper",
+      "chapterId": null,
+      "asset": "assets/photo/W1-01.webp",
+      "exists": true
+    },
+    {
+      "id": "W1-02",
+      "category": "wallpaper",
+      "chapterId": null,
+      "asset": "assets/photo/W1-02.webp",
+      "exists": true
+    },
+    {
+      "id": "W1-03",
+      "category": "wallpaper",
+      "chapterId": null,
+      "asset": "assets/photo/W1-03.webp",
+      "exists": true
+    },
+    {
+      "id": "W1-04",
+      "category": "wallpaper",
+      "chapterId": null,
+      "asset": "assets/photo/W1-04.webp",
+      "exists": true
+    },
+    {
+      "id": "W1-05",
+      "category": "wallpaper",
+      "chapterId": null,
+      "asset": "assets/photo/W1-05.webp",
+      "exists": true
+    },
+    {
+      "id": "W1-06",
+      "category": "wallpaper",
+      "chapterId": null,
+      "asset": "assets/photo/W1-06.webp",
+      "exists": true
+    },
+    {
+      "id": "W1-07",
+      "category": "wallpaper",
+      "chapterId": null,
+      "asset": "assets/photo/W1-07.webp",
+      "exists": true
+    },
+    {
+      "id": "W1-08",
+      "category": "wallpaper",
+      "chapterId": null,
+      "asset": "assets/photo/W1-08.webp",
+      "exists": true
+    },
+    {
+      "id": "W1-09",
+      "category": "wallpaper",
+      "chapterId": null,
+      "asset": "assets/photo/W1-09.webp",
+      "exists": true
+    },
+    {
+      "id": "W1-10",
+      "category": "wallpaper",
+      "chapterId": null,
+      "asset": "assets/photo/W1-10.webp",
+      "exists": true
+    }
+  ]
+}

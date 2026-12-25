@@ -1,0 +1,2216 @@
+{
+  "schemaVersion": "1.0",
+  "id": "extra_01",
+  "title": "番外一",
+  "subtitle": "你来我家吃蛋糕吗",
+  "isExtra": true,
+  "entryNode": "n_0001",
+  "days": [],
+  "stats": {
+    "sourceRows": 311,
+    "nodes": 219,
+    "messages": 177,
+    "choices": 27,
+    "waits": 8,
+    "media": 3,
+    "voices": 1,
+    "moments": 2,
+    "dictionaries": 1,
+    "beEndings": 0,
+    "days": 0,
+    "reachableNodes": 214,
+    "unreachableNodes": 5,
+    "terminals": 1
+  },
+  "nodes": {
+    "n_0001": {
+      "type": "message",
+      "side": "system",
+      "speaker": "system",
+      "speakerDisplay": "",
+      "text": "对方已上线",
+      "next": "n_0002",
+      "sourceLine": 1
+    },
+    "n_0002": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "莫西莫西～",
+      "next": "n_0003",
+      "sourceLine": 2
+    },
+    "n_0003": {
+      "type": "dictionary",
+      "term": "莫西莫西",
+      "next": "n_0004",
+      "sourceLine": 3
+    },
+    "n_0004": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "在干嘛？！",
+      "next": "n_0005",
+      "sourceLine": 4
+    },
+    "n_0005": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "喂！",
+      "next": "n_0007",
+      "sourceLine": 5
+    },
+    "n_0007": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "在的",
+          "next": "n_0010",
+          "legacyBranch": 7
+        },
+        {
+          "text": "你谁？",
+          "next": "n_0012",
+          "legacyBranch": 10
+        }
+      ],
+      "sourceLine": 7
+    },
+    "n_0010": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "好呀！",
+      "next": "n_0014",
+      "sourceLine": 10,
+      "legacyBranch": 7
+    },
+    "n_0012": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我谁？！",
+      "next": "n_0019",
+      "sourceLine": 12,
+      "legacyBranch": 10
+    },
+    "n_0014": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "怎么样？今天有没有好一点？昨天的事情没有给你带来麻烦吧",
+      "next": "n_0016",
+      "sourceLine": 14,
+      "legacyBranch": 8
+    },
+    "n_0016": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "没有呢",
+          "next": "n_0041",
+          "legacyBranch": 24
+        },
+        {
+          "text": "你没事就最好啦",
+          "next": "n_0042",
+          "legacyBranch": 26
+        }
+      ],
+      "sourceLine": 16
+    },
+    "n_0019": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "你这么快就不记得我了？？",
+      "next": "n_0020",
+      "sourceLine": 19,
+      "legacyBranch": 11
+    },
+    "n_0020": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "你去死！",
+      "next": "n_0021",
+      "sourceLine": 20
+    },
+    "n_0021": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "再见！",
+      "next": "n_0022",
+      "sourceLine": 21
+    },
+    "n_0022": {
+      "type": "message",
+      "side": "system",
+      "speaker": "system",
+      "speakerDisplay": "",
+      "text": "对方已下线",
+      "next": "n_0023",
+      "sourceLine": 22
+    },
+    "n_0023": {
+      "type": "wait",
+      "durationSec": 300,
+      "label": "预计5分钟",
+      "next": "n_0024",
+      "sourceLine": 23
+    },
+    "n_0024": {
+      "type": "message",
+      "side": "system",
+      "speaker": "system",
+      "speakerDisplay": "",
+      "text": "对方已上线",
+      "next": "n_0025",
+      "sourceLine": 24
+    },
+    "n_0025": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "混蛋！",
+      "next": "n_0027",
+      "sourceLine": 25
+    },
+    "n_0027": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "好啦，跟你开玩笑嘛",
+          "next": "n_0030",
+          "legacyBranch": 19
+        },
+        {
+          "text": "你也太冲动了",
+          "next": "n_0030",
+          "legacyBranch": 19
+        }
+      ],
+      "sourceLine": 27
+    },
+    "n_0030": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "哼哼～",
+      "next": "n_0031",
+      "sourceLine": 30,
+      "legacyBranch": 19
+    },
+    "n_0031": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "怎么说我们也是一起出生入死的，你以后再开这种玩笑，我就揍你",
+      "next": "n_0033",
+      "sourceLine": 31
+    },
+    "n_0033": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "好好好",
+          "next": "n_0036",
+          "legacyBranch": 22
+        },
+        {
+          "text": "不会了不会了",
+          "next": "n_0036",
+          "legacyBranch": 22
+        }
+      ],
+      "sourceLine": 33
+    },
+    "n_0036": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "哼～",
+      "next": "n_0038",
+      "sourceLine": 36,
+      "legacyBranch": 22
+    },
+    "n_0038": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "你那边情况怎样？",
+          "next": "n_0042",
+          "legacyBranch": 26
+        },
+        {
+          "text": "正想问你现在怎样呢",
+          "next": "n_0042",
+          "legacyBranch": 26
+        }
+      ],
+      "sourceLine": 38
+    },
+    "n_0041": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "那就好",
+      "next": "n_0043",
+      "sourceLine": 41,
+      "legacyBranch": 24
+    },
+    "n_0042": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我这边没事啦",
+      "next": "n_0043",
+      "sourceLine": 42,
+      "legacyBranch": 26
+    },
+    "n_0043": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "警察那边又找了我爸去了解情况，好像那公司也开始被调查了，听说美术馆都封起来了呢",
+      "next": "n_0044",
+      "sourceLine": 43
+    },
+    "n_0044": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "现在想想，还有点后怕呢，你说我当时怎么就那么冲动呢",
+      "next": "n_0045",
+      "sourceLine": 44
+    },
+    "n_0045": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "说起来，你也不拦着我！？ 一个美少女冲到坏人巢穴去，难道你就不担心出什么事情吗？！",
+      "next": "n_0047",
+      "sourceLine": 45
+    },
+    "n_0047": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "咦？这也怪我？",
+          "next": "n_0050",
+          "legacyBranch": 31
+        },
+        {
+          "text": "我怎么拦得住...",
+          "next": "n_0050",
+          "legacyBranch": 31
+        }
+      ],
+      "sourceLine": 47
+    },
+    "n_0050": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "好啦好啦，不管怎样，事情总算结束了",
+      "next": "n_0051",
+      "sourceLine": 50,
+      "legacyBranch": 31
+    },
+    "n_0051": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "希望以后这种事情不要再让我碰上了，真是少活几年...",
+      "next": "n_0053",
+      "sourceLine": 51
+    },
+    "n_0053": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "但愿吧...",
+          "next": "n_0056",
+          "legacyBranch": 34
+        },
+        {
+          "text": "你又在树 flag",
+          "next": "n_0056",
+          "legacyBranch": 34
+        }
+      ],
+      "sourceLine": 53
+    },
+    "n_0056": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "哎，我跟你讲，我今天想干一件事情",
+      "next": "n_0057",
+      "sourceLine": 56,
+      "legacyBranch": 34
+    },
+    "n_0057": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "你猜",
+      "next": "n_0059",
+      "sourceLine": 57
+    },
+    "n_0059": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "我偏不猜",
+          "next": "n_0062",
+          "legacyBranch": 37
+        },
+        {
+          "text": "吃、睡、躺着",
+          "next": "n_0062",
+          "legacyBranch": 37
+        }
+      ],
+      "sourceLine": 59
+    },
+    "n_0062": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "猪！",
+      "next": "n_0063",
+      "sourceLine": 62,
+      "legacyBranch": 37
+    },
+    "n_0063": {
+      "type": "moment",
+      "speaker": "miko",
+      "text": "决定了！今天要做一件大事！",
+      "imageId": "E1-01",
+      "asset": "assets/photo/E1-01.webp",
+      "next": "n_0064",
+      "sourceLine": 63
+    },
+    "n_0064": {
+      "type": "media",
+      "mediaType": "image",
+      "imageId": "E1-01",
+      "asset": "assets/photo/E1-01.webp",
+      "showInChat": false,
+      "unlockGallery": true,
+      "next": "n_0065",
+      "sourceLine": 64
+    },
+    "n_0065": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "看我动态！(●｀∀´●)╯",
+      "next": "n_0067",
+      "sourceLine": 65
+    },
+    "n_0067": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "这是？",
+          "next": "n_0071",
+          "legacyBranch": 42
+        },
+        {
+          "text": "做菜？",
+          "next": "n_0070",
+          "legacyBranch": 40
+        }
+      ],
+      "sourceLine": 67
+    },
+    "n_0070": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "差不多吧",
+      "next": "n_0073",
+      "sourceLine": 70,
+      "legacyBranch": 40
+    },
+    "n_0071": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我打算做蛋糕！红丝绒蛋糕！",
+      "next": "n_0073",
+      "sourceLine": 71,
+      "legacyBranch": 42
+    },
+    "n_0073": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "你昨天说请我吃蛋糕呢？",
+          "next": "n_0076",
+          "legacyBranch": 44
+        },
+        {
+          "text": "你自己做？",
+          "next": "n_0113",
+          "legacyBranch": 67
+        }
+      ],
+      "sourceLine": 73
+    },
+    "n_0076": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "哎呀，昨天的蛋糕你没来吃么？",
+      "next": "n_0078",
+      "sourceLine": 76,
+      "legacyBranch": 44
+    },
+    "n_0078": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "你你你...",
+          "next": "n_0081",
+          "legacyBranch": 46
+        },
+        {
+          "text": "吃了啊",
+          "next": "n_0096",
+          "legacyBranch": 56
+        }
+      ],
+      "sourceLine": 78
+    },
+    "n_0081": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我我我...",
+      "next": "n_0082",
+      "sourceLine": 81,
+      "legacyBranch": 46
+    },
+    "n_0082": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我说了请你来吃蛋糕啊，你自己不来，怪谁？！",
+      "next": "n_0083",
+      "sourceLine": 82
+    },
+    "n_0083": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "好啦，我现在亲自做蛋糕请你吃，好不好",
+      "next": "n_0085",
+      "sourceLine": 83
+    },
+    "n_0085": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "好！",
+          "next": "n_0108",
+          "legacyBranch": 65
+        },
+        {
+          "text": "我不吃！",
+          "next": "n_0088",
+          "legacyBranch": 50
+        }
+      ],
+      "sourceLine": 85
+    },
+    "n_0088": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "脾气很大嘛...",
+      "next": "n_0089",
+      "sourceLine": 88,
+      "legacyBranch": 50
+    },
+    "n_0089": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "比我还大...",
+      "next": "n_0090",
+      "sourceLine": 89
+    },
+    "n_0090": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "求求你，求你吃我做的蛋糕好不好？",
+      "next": "n_0091",
+      "sourceLine": 90
+    },
+    "n_0091": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "QwQ",
+      "next": "n_0093",
+      "sourceLine": 91
+    },
+    "n_0093": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "好吧...",
+          "next": "n_0106",
+          "legacyBranch": 63
+        },
+        {
+          "text": "算了不跟你计较",
+          "next": "n_0106",
+          "legacyBranch": 63
+        }
+      ],
+      "sourceLine": 93
+    },
+    "n_0096": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "吃了？",
+      "next": "n_0097",
+      "sourceLine": 96,
+      "legacyBranch": 56
+    },
+    "n_0097": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "好吧...",
+      "next": "n_0098",
+      "sourceLine": 97
+    },
+    "n_0098": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "那么肯定不好吃",
+      "next": "n_0099",
+      "sourceLine": 98
+    },
+    "n_0099": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "因为那是买来的，而我现在要自己做，我自己做的蛋糕最好吃了",
+      "next": "n_0100",
+      "sourceLine": 99
+    },
+    "n_0100": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "对不对？",
+      "next": "n_0101",
+      "sourceLine": 100
+    },
+    "n_0101": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "说对！",
+      "next": "n_0103",
+      "sourceLine": 101
+    },
+    "n_0103": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "对！",
+          "next": "n_0106",
+          "legacyBranch": 63
+        },
+        {
+          "text": "对...",
+          "next": "n_0106",
+          "legacyBranch": 63
+        }
+      ],
+      "sourceLine": 103
+    },
+    "n_0106": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "哈哈哈，开心",
+      "next": "n_0120",
+      "sourceLine": 106,
+      "legacyBranch": 63
+    },
+    "n_0108": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "那么我开始了！等会就有好吃的蛋糕新鲜出炉啦",
+      "next": "n_0110",
+      "sourceLine": 108,
+      "legacyBranch": 65
+    },
+    "n_0110": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "你会做？",
+          "next": "n_0113",
+          "legacyBranch": 67
+        },
+        {
+          "text": "你确定能吃？",
+          "next": "n_0113",
+          "legacyBranch": 67
+        }
+      ],
+      "sourceLine": 110
+    },
+    "n_0113": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "什么啊！小看我是不是！好歹我也是蓝带学院的",
+      "next": "n_0115",
+      "sourceLine": 113,
+      "legacyBranch": 67
+    },
+    "n_0115": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "可是你退学了",
+          "next": "n_0118",
+          "legacyBranch": 69
+        },
+        {
+          "text": "然而并没有毕业",
+          "next": "n_0118",
+          "legacyBranch": 69
+        }
+      ],
+      "sourceLine": 115
+    },
+    "n_0118": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "闭嘴！",
+      "next": "n_0119",
+      "sourceLine": 118,
+      "legacyBranch": 69
+    },
+    "n_0119": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "好好看看！做好你的参谋这份有前途的职业吧！",
+      "next": "n_0121",
+      "sourceLine": 119
+    },
+    "n_0120": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "那么我开始了！",
+      "next": "n_0121",
+      "sourceLine": 120,
+      "legacyBranch": 72
+    },
+    "n_0121": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "首先...",
+      "next": "n_0122",
+      "sourceLine": 121
+    },
+    "n_0122": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "首先要干什么？",
+      "next": "n_0123",
+      "sourceLine": 122
+    },
+    "n_0123": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "额... 你等一下，我去查一查",
+      "next": "n_0124",
+      "sourceLine": 123
+    },
+    "n_0124": {
+      "type": "message",
+      "side": "system",
+      "speaker": "system",
+      "speakerDisplay": "",
+      "text": "对方已下线",
+      "next": "n_0125",
+      "sourceLine": 124
+    },
+    "n_0125": {
+      "type": "wait",
+      "durationSec": 300,
+      "label": "预计5分钟",
+      "next": "n_0126",
+      "sourceLine": 125
+    },
+    "n_0126": {
+      "type": "message",
+      "side": "system",
+      "speaker": "system",
+      "speakerDisplay": "",
+      "text": "对方已上线",
+      "next": "n_0127",
+      "sourceLine": 126
+    },
+    "n_0127": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "嗯！明白了！",
+      "next": "n_0128",
+      "sourceLine": 127
+    },
+    "n_0128": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "低粉，可可粉，红曲粉，黄油，糖，鸡蛋，香草精，酪乳，小苏打，好啦，材料都有了",
+      "next": "n_0129",
+      "sourceLine": 128
+    },
+    "n_0129": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "先把粉类过筛混合...",
+      "next": "n_0130",
+      "sourceLine": 129
+    },
+    "n_0130": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "然后是...",
+      "next": "n_0131",
+      "sourceLine": 130
+    },
+    "n_0131": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "把黄油加糖，融化打发",
+      "next": "n_0132",
+      "sourceLine": 131
+    },
+    "n_0132": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "加入鸡蛋，加入香草精",
+      "next": "n_0133",
+      "sourceLine": 132
+    },
+    "n_0133": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "你等等我哈",
+      "next": "n_0134",
+      "sourceLine": 133
+    },
+    "n_0134": {
+      "type": "message",
+      "side": "system",
+      "speaker": "system",
+      "speakerDisplay": "",
+      "text": "对方已下线",
+      "next": "n_0135",
+      "sourceLine": 134
+    },
+    "n_0135": {
+      "type": "wait",
+      "durationSec": 600,
+      "label": "预计10分钟",
+      "next": "n_0136",
+      "sourceLine": 135
+    },
+    "n_0136": {
+      "type": "message",
+      "side": "system",
+      "speaker": "system",
+      "speakerDisplay": "",
+      "text": "对方已上线",
+      "next": "n_0137",
+      "sourceLine": 136
+    },
+    "n_0137": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "嗯嗯，这个东西看上去还不错，现在要加粉了",
+      "next": "n_0138",
+      "sourceLine": 137
+    },
+    "n_0138": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "面粉、红曲粉、可可粉，一起倒下去拌匀就可以了",
+      "next": "n_0139",
+      "sourceLine": 138
+    },
+    "n_0139": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "就这样没错吧？没差什么吧？",
+      "next": "n_0141",
+      "sourceLine": 139
+    },
+    "n_0141": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "感觉不对呢",
+          "next": "n_0145",
+          "legacyBranch": 93
+        },
+        {
+          "text": "就这样没错！Miko 真厉害！",
+          "next": "n_0144",
+          "legacyBranch": 94
+        }
+      ],
+      "sourceLine": 141
+    },
+    "n_0144": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "不对",
+      "next": "n_0147",
+      "sourceLine": 144,
+      "legacyBranch": 94
+    },
+    "n_0145": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "哪里不对？",
+      "next": "n_0146",
+      "sourceLine": 145,
+      "legacyBranch": 93
+    },
+    "n_0146": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我想想...",
+      "next": "n_0148",
+      "sourceLine": 146
+    },
+    "n_0147": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "好像是要分步骤搅拌呢",
+      "next": "n_0148",
+      "sourceLine": 147,
+      "legacyBranch": 95
+    },
+    "n_0148": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "先加三分之一粉类，再加三分之一酪乳拌匀...",
+      "next": "n_0149",
+      "sourceLine": 148
+    },
+    "n_0149": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "哎呀，差点忘了酪乳这个东西了",
+      "next": "n_0150",
+      "sourceLine": 149
+    },
+    "n_0150": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "好险",
+      "next": "n_0151",
+      "sourceLine": 150
+    },
+    "n_0151": {
+      "type": "message",
+      "side": "system",
+      "speaker": "system",
+      "speakerDisplay": "",
+      "text": "对方已下线",
+      "next": "n_0152",
+      "sourceLine": 151
+    },
+    "n_0152": {
+      "type": "wait",
+      "durationSec": 600,
+      "label": "预计10分钟",
+      "next": "n_0153",
+      "sourceLine": 152
+    },
+    "n_0153": {
+      "type": "message",
+      "side": "system",
+      "speaker": "system",
+      "speakerDisplay": "",
+      "text": "对方已上线",
+      "next": "n_0154",
+      "sourceLine": 153
+    },
+    "n_0154": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "嗯，好了，三分三分地拌匀，现在看上去不错",
+      "next": "n_0155",
+      "sourceLine": 154
+    },
+    "n_0155": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "搞定啦",
+      "next": "n_0156",
+      "sourceLine": 155
+    },
+    "n_0156": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "小苏打也混进去拌匀了，这个面糊看上去就是我的手笔！",
+      "next": "n_0157",
+      "sourceLine": 156
+    },
+    "n_0157": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "把面糊倒进模具，震动它...",
+      "next": "n_0158",
+      "sourceLine": 157
+    },
+    "n_0158": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "震动？哦，明白了，是除去气泡...",
+      "next": "n_0159",
+      "sourceLine": 158
+    },
+    "n_0159": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "然后要烤了...",
+      "next": "n_0160",
+      "sourceLine": 159
+    },
+    "n_0160": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "嗯，170 度，30 分钟",
+      "next": "n_0161",
+      "sourceLine": 160
+    },
+    "n_0161": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "咦，不对，到底多少来的？我怎么又忘了",
+      "next": "n_0162",
+      "sourceLine": 161
+    },
+    "n_0162": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "220 度，40 分钟？",
+      "next": "n_0164",
+      "sourceLine": 162
+    },
+    "n_0164": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "170 度，30 分钟",
+          "next": "n_0167",
+          "legacyBranch": 113
+        },
+        {
+          "text": "220 度，40 分钟",
+          "next": "n_0167",
+          "legacyBranch": 113
+        }
+      ],
+      "sourceLine": 164
+    },
+    "n_0167": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "好！幸亏你知道！想不到你也会烤蛋糕么",
+      "next": "n_0168",
+      "sourceLine": 167,
+      "legacyBranch": 113
+    },
+    "n_0168": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "嗯，那现在开始烤了，放进去，调好时间",
+      "next": "n_0169",
+      "sourceLine": 168
+    },
+    "n_0169": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "唔... 现在干什么呢",
+      "next": "n_0170",
+      "sourceLine": 169
+    },
+    "n_0170": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "现在来做奶酪乳霜，就是蛋糕上最好吃的部分哈哈哈",
+      "next": "n_0171",
+      "sourceLine": 170
+    },
+    "n_0171": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "再拿黄油、酪乳，加糖粉、加淡奶油，再打发，没毛病吧？",
+      "next": "n_0173",
+      "sourceLine": 171
+    },
+    "n_0173": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "打发是有技巧的哦",
+          "next": "n_0176",
+          "legacyBranch": 119
+        },
+        {
+          "text": "没毛病老铁！",
+          "next": "n_0176",
+          "legacyBranch": 119
+        }
+      ],
+      "sourceLine": 173
+    },
+    "n_0176": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "对了，要隔水融化，这个我还是没有忘的",
+      "next": "n_0177",
+      "sourceLine": 176,
+      "legacyBranch": 119
+    },
+    "n_0177": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "而且打发时间和速度很重要，不然要么不成型要么过头了",
+      "next": "n_0178",
+      "sourceLine": 177
+    },
+    "n_0178": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "这是基本功啦",
+      "next": "n_0179",
+      "sourceLine": 178
+    },
+    "n_0179": {
+      "type": "message",
+      "side": "system",
+      "speaker": "system",
+      "speakerDisplay": "",
+      "text": "对方已下线",
+      "next": "n_0180",
+      "sourceLine": 179
+    },
+    "n_0180": {
+      "type": "wait",
+      "durationSec": 480,
+      "label": "预计8分钟",
+      "next": "n_0187",
+      "sourceLine": 180
+    },
+    "n_0182": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "是吧！",
+      "next": "n_0183",
+      "sourceLine": 182,
+      "legacyBranch": 124
+    },
+    "n_0183": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我的手艺嘛！",
+      "next": "n_0184",
+      "sourceLine": 183
+    },
+    "n_0184": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "这是基本功啦",
+      "next": "n_0185",
+      "sourceLine": 184
+    },
+    "n_0185": {
+      "type": "wait",
+      "durationSec": 480,
+      "label": "预计8分钟",
+      "next": "n_0187",
+      "sourceLine": 185
+    },
+    "n_0187": {
+      "type": "message",
+      "side": "system",
+      "speaker": "system",
+      "speakerDisplay": "",
+      "text": "对方已上线",
+      "next": "n_0189",
+      "sourceLine": 187,
+      "legacyBranch": 129
+    },
+    "n_0188": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "恩恩，感觉已经完成得很好了",
+      "next": "n_0189",
+      "sourceLine": 188,
+      "legacyBranch": 131
+    },
+    "n_0189": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "乳霜也搞定啦，现在就是等蛋糕烤好了，然后再裱花了",
+      "next": "n_0190",
+      "sourceLine": 189
+    },
+    "n_0190": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "这段时间干点什么好呢",
+      "next": "n_0191",
+      "sourceLine": 190
+    },
+    "n_0191": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "要不我去打游戏？还是陪你聊一会天？",
+      "next": "n_0193",
+      "sourceLine": 191
+    },
+    "n_0193": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "你去打游戏吧，我也要去打游戏了",
+          "next": "n_0196",
+          "legacyBranch": 136
+        },
+        {
+          "text": "我们聊天吧",
+          "next": "n_0201",
+          "legacyBranch": 140
+        }
+      ],
+      "sourceLine": 193
+    },
+    "n_0196": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "好吧...",
+      "next": "n_0197",
+      "sourceLine": 196,
+      "legacyBranch": 136
+    },
+    "n_0197": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "那我去了...",
+      "next": "n_0198",
+      "sourceLine": 197
+    },
+    "n_0198": {
+      "type": "message",
+      "side": "system",
+      "speaker": "system",
+      "speakerDisplay": "",
+      "text": "对方已下线",
+      "next": "n_0199",
+      "sourceLine": 198
+    },
+    "n_0199": {
+      "type": "wait",
+      "durationSec": 1800,
+      "label": "预计30分钟",
+      "next": "n_0292",
+      "sourceLine": 199
+    },
+    "n_0201": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "好啊好啊！",
+      "next": "n_0202",
+      "sourceLine": 201,
+      "legacyBranch": 140
+    },
+    "n_0202": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "其实说起来，我很少跟人聊天哦",
+      "next": "n_0203",
+      "sourceLine": 202
+    },
+    "n_0203": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "在学校的时候也很少跟人说话，总觉得很烦啊",
+      "next": "n_0204",
+      "sourceLine": 203
+    },
+    "n_0204": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "不对，也不是烦，就是觉得要费心去说别人能理解的话，又要担心自己说的别人会不会感兴趣，很累",
+      "next": "n_0205",
+      "sourceLine": 204
+    },
+    "n_0205": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "后来也就不怎么说话了，有什么事情就放在心里好了，其实又真有什么事情值得分享呢",
+      "next": "n_0206",
+      "sourceLine": 205
+    },
+    "n_0206": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "沉默可能是一种自我保护吧，看着那些人情与世事都没什么感动的",
+      "next": "n_0207",
+      "sourceLine": 206
+    },
+    "n_0207": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "就突然觉得，我的孤独与他人无关",
+      "next": "n_0208",
+      "sourceLine": 207
+    },
+    "n_0208": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "不对，其实我也没有孤独啊",
+      "next": "n_0209",
+      "sourceLine": 208
+    },
+    "n_0209": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "反正就懒得去猜别人的心思，也懒得让别人来猜我的心思",
+      "next": "n_0211",
+      "sourceLine": 209
+    },
+    "n_0211": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "社交恐惧症？",
+          "next": "n_0214",
+          "legacyBranch": 150
+        },
+        {
+          "text": "你是不是遇到什么事情啊",
+          "next": "n_0219",
+          "legacyBranch": 155
+        }
+      ],
+      "sourceLine": 211
+    },
+    "n_0214": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "可能算是吧...",
+      "next": "n_0215",
+      "sourceLine": 214,
+      "legacyBranch": 150
+    },
+    "n_0215": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "可是现在的人，都有点懒得跟人交流的样子吧",
+      "next": "n_0216",
+      "sourceLine": 215
+    },
+    "n_0216": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "还是做做自己喜欢的事情最好",
+      "next": "n_0217",
+      "sourceLine": 216
+    },
+    "n_0217": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "再说了...",
+      "next": "n_0235",
+      "sourceLine": 217
+    },
+    "n_0219": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "嗯，我没跟人说过这些，不知道该怎么说... 我家里就我和爸爸",
+      "next": "n_0220",
+      "sourceLine": 219,
+      "legacyBranch": 155
+    },
+    "n_0220": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "他每天很忙，我也是习惯一个人了",
+      "next": "n_0222",
+      "sourceLine": 220
+    },
+    "n_0222": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "你还是应该多交些朋友",
+          "next": "n_0235",
+          "legacyBranch": 165
+        },
+        {
+          "text": "你母亲呢？",
+          "next": "n_0225",
+          "legacyBranch": 158
+        }
+      ],
+      "sourceLine": 222
+    },
+    "n_0225": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "嗯...",
+      "next": "n_0226",
+      "sourceLine": 225,
+      "legacyBranch": 158
+    },
+    "n_0226": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "还是不说了吧...",
+      "next": "n_0227",
+      "sourceLine": 226
+    },
+    "n_0227": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "总之，两年前她离开我们了",
+      "next": "n_0228",
+      "sourceLine": 227
+    },
+    "n_0228": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "永远",
+      "next": "n_0230",
+      "sourceLine": 228
+    },
+    "n_0230": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "别伤心",
+          "next": "n_0233",
+          "legacyBranch": 163
+        },
+        {
+          "text": "对不起，我不该问这些",
+          "next": "n_0233",
+          "legacyBranch": 163
+        }
+      ],
+      "sourceLine": 230
+    },
+    "n_0233": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "没事没事，我现在挺好的",
+      "next": "n_0242",
+      "sourceLine": 233,
+      "legacyBranch": 163
+    },
+    "n_0235": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "这不是有你么？",
+      "next": "n_0236",
+      "sourceLine": 235,
+      "legacyBranch": 165
+    },
+    "n_0236": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "突然觉得好像就是你还比较谈得来",
+      "next": "n_0237",
+      "sourceLine": 236
+    },
+    "n_0237": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "其实我也不是脾气坏啦，之前他们都说我挺随和的",
+      "next": "n_0238",
+      "sourceLine": 237
+    },
+    "n_0238": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "可是两年前，妈妈出事...",
+      "next": "n_0239",
+      "sourceLine": 238
+    },
+    "n_0239": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "反正之后我就看谁都不顺眼",
+      "next": "n_0240",
+      "sourceLine": 239
+    },
+    "n_0240": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "唉...",
+      "next": "n_0242",
+      "sourceLine": 240
+    },
+    "n_0242": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "想想两年前的那个时刻，还真是难熬",
+      "next": "n_0243",
+      "sourceLine": 242,
+      "legacyBranch": 172
+    },
+    "n_0243": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "之后的一段时间，我和爸爸闹得挺厉害，互相都看不顺眼，吵得很厉害",
+      "next": "n_0244",
+      "sourceLine": 243
+    },
+    "n_0244": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "现在想想，应该是我俩都找不到平复情绪的办法，却不由自主在互相伤害",
+      "next": "n_0245",
+      "sourceLine": 244
+    },
+    "n_0245": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "其实我这个人就是，你不能顺着我来，你越顺着我，我就觉得你讨厌",
+      "next": "n_0246",
+      "sourceLine": 245
+    },
+    "n_0246": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "你应该一针见血地指出我的毛病，我反而就服你（当然啦，你态度要好～～",
+      "next": "n_0247",
+      "sourceLine": 246
+    },
+    "n_0247": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我爸就是搞不明白这个啊",
+      "next": "n_0248",
+      "sourceLine": 247
+    },
+    "n_0248": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "后来他就把我送去法国了，估计也是眼不见为净...",
+      "next": "n_0249",
+      "sourceLine": 248
+    },
+    "n_0249": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我在那边又搞出事情来，结果回来了，这下他更看不顺眼我了...",
+      "next": "n_0250",
+      "sourceLine": 249
+    },
+    "n_0250": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "他可能也是为了不再有那些不好的情绪，所以这两年天天把自己埋在工作里",
+      "next": "n_0251",
+      "sourceLine": 250
+    },
+    "n_0251": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "虽然我有时候很讨厌他唧唧歪歪",
+      "next": "n_0252",
+      "sourceLine": 251
+    },
+    "n_0252": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "不过这次事情之后，我能理解我和他的关系了",
+      "next": "n_0253",
+      "sourceLine": 252
+    },
+    "n_0253": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "不管怎么说，我和他都感觉到彼此是最重要的人，我们是最关心对方的",
+      "next": "n_0254",
+      "sourceLine": 253
+    },
+    "n_0254": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "可能我们的方式不一样...",
+      "next": "n_0255",
+      "sourceLine": 254
+    },
+    "n_0255": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "想想也真可怕，做父母好难啊，我以后才不要当父母",
+      "next": "n_0257",
+      "sourceLine": 255
+    },
+    "n_0257": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "想得太远了...",
+          "next": "n_0260",
+          "legacyBranch": 187
+        },
+        {
+          "text": "你爸是什么样的人啊",
+          "next": "n_0262",
+          "legacyBranch": 189
+        }
+      ],
+      "sourceLine": 257
+    },
+    "n_0260": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "哈哈哈随便说说嘛",
+      "next": "n_0262",
+      "sourceLine": 260,
+      "legacyBranch": 187
+    },
+    "n_0262": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我爸就是一个严谨的科学家，可怕...",
+      "next": "n_0263",
+      "sourceLine": 262,
+      "legacyBranch": 189
+    },
+    "n_0263": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "成天就要求我这，看不惯我那的",
+      "next": "n_0264",
+      "sourceLine": 263
+    },
+    "n_0264": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "衣服不许乱扔！为什么不穿鞋在家里跑！你的东西我怎么知道在哪儿！看看你的电脑桌面都乱成什么样了！要是我一把全部给你删了！",
+      "next": "n_0265",
+      "sourceLine": 264
+    },
+    "n_0265": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "所有东西都应该有它唯一的位置！",
+      "next": "n_0266",
+      "sourceLine": 265
+    },
+    "n_0266": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "blahblahblah...",
+      "next": "n_0267",
+      "sourceLine": 266
+    },
+    "n_0267": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "不过我要什么他都给我，买小裙子呀什么的不管多贵也从来不拒绝，他就是烦我那些习惯",
+      "next": "n_0268",
+      "sourceLine": 267
+    },
+    "n_0268": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "当然，我也烦他...",
+      "next": "n_0269",
+      "sourceLine": 268
+    },
+    "n_0269": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "以前他不忙的时候，他还经常带我出去玩",
+      "next": "n_0270",
+      "sourceLine": 269
+    },
+    "n_0270": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "不过他就经常带我去图书馆，要么就带我去他公司玩，搞笑吧？",
+      "next": "n_0271",
+      "sourceLine": 270
+    },
+    "n_0271": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "他公司有什么好玩的，都是科学仪器，都是些不会笑的人穿着白大褂戴着防护眼镜走来走去",
+      "next": "n_0272",
+      "sourceLine": 271
+    },
+    "n_0272": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "那些什么叔叔伯伯之类的跟我打招呼，我都不知道他们长什么样",
+      "next": "n_0273",
+      "sourceLine": 272
+    },
+    "n_0273": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "图书馆虽然还行，不过哪儿有带女儿去图书馆玩的啊，玩什么？不是应该带女孩子去海洋馆之类的吗？",
+      "next": "n_0274",
+      "sourceLine": 273
+    },
+    "n_0274": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "他说图书馆是最有意思的地方，是迷宫，也是最有序的地方，是聚集知识的地方，也是隐藏秘密的地方",
+      "next": "n_0275",
+      "sourceLine": 274
+    },
+    "n_0275": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "有一次他为了哄我去图书馆，给我讲图书馆的故事，妈呀，最后居然是凶杀案",
+      "next": "n_0276",
+      "sourceLine": 275
+    },
+    "n_0276": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "这种故事亏他也讲得出来哦",
+      "next": "n_0278",
+      "sourceLine": 276
+    },
+    "n_0278": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "哄女儿讲恐怖故事？",
+          "next": "n_0281",
+          "legacyBranch": 205
+        },
+        {
+          "text": "这种老爸也是...",
+          "next": "n_0281",
+          "legacyBranch": 205
+        }
+      ],
+      "sourceLine": 278
+    },
+    "n_0281": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "是啊是啊",
+      "next": "n_0282",
+      "sourceLine": 281,
+      "legacyBranch": 205
+    },
+    "n_0282": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "他说是一个著名的哲学家写的小说",
+      "next": "n_0283",
+      "sourceLine": 282
+    },
+    "n_0283": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "你说哲学家干点什么不好，写凶杀案小说",
+      "next": "n_0284",
+      "sourceLine": 283
+    },
+    "n_0284": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "真是的...",
+      "next": "n_0285",
+      "sourceLine": 284
+    },
+    "n_0285": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "有时候觉得我爸也是搞笑...",
+      "next": "n_0286",
+      "sourceLine": 285
+    },
+    "n_0286": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "不过也因为他这样，所以我也被逼着看了不少书，好像有些还是蛮有意思的",
+      "next": "n_0287",
+      "sourceLine": 286
+    },
+    "n_0287": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "管他的，看得懂看不懂，我就看着玩也算学到一点算一点吧",
+      "next": "n_0288",
+      "sourceLine": 287
+    },
+    "n_0288": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "哎呀，蛋糕应该好了吧，都聊得忘了时间了",
+      "next": "n_0289",
+      "sourceLine": 288
+    },
+    "n_0289": {
+      "type": "message",
+      "side": "system",
+      "speaker": "system",
+      "speakerDisplay": "",
+      "text": "对方已下线",
+      "next": "n_0290",
+      "sourceLine": 289
+    },
+    "n_0290": {
+      "type": "wait",
+      "durationSec": 300,
+      "label": "预计5分钟",
+      "next": "n_0291",
+      "sourceLine": 290
+    },
+    "n_0291": {
+      "type": "message",
+      "side": "system",
+      "speaker": "system",
+      "speakerDisplay": "",
+      "text": "对方已上线",
+      "next": "n_0293",
+      "sourceLine": 291
+    },
+    "n_0292": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "来了",
+      "next": "n_0293",
+      "sourceLine": 292,
+      "legacyBranch": 206
+    },
+    "n_0293": {
+      "type": "moment",
+      "speaker": "miko",
+      "text": "红丝绒蛋糕出炉！",
+      "imageId": "E1-02",
+      "asset": "assets/photo/E1-02.webp",
+      "next": "n_0294",
+      "sourceLine": 293
+    },
+    "n_0294": {
+      "type": "media",
+      "mediaType": "image",
+      "imageId": "E1-02",
+      "asset": "assets/photo/E1-02.webp",
+      "showInChat": false,
+      "unlockGallery": true,
+      "next": "n_0295",
+      "sourceLine": 294
+    },
+    "n_0295": {
+      "type": "voice",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "哈哈哈，我是天才",
+      "asset": "assets/music/哈哈哈，我是天才.ogg",
+      "next": "n_0296",
+      "sourceLine": 295
+    },
+    "n_0296": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我就问你怎么样!!!",
+      "next": "n_0297",
+      "sourceLine": 296
+    },
+    "n_0297": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "Miko出品！",
+      "next": "n_0299",
+      "sourceLine": 297
+    },
+    "n_0299": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "我擦，这真是刚才我们做的那个吗？！",
+          "next": "n_0302",
+          "legacyBranch": 232
+        },
+        {
+          "text": "太赞了！",
+          "next": "n_0303",
+          "legacyBranch": 233
+        }
+      ],
+      "sourceLine": 299
+    },
+    "n_0302": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "可不就是 “我们” 刚才做的那个嘛！",
+      "next": "n_0305",
+      "sourceLine": 302,
+      "legacyBranch": 232
+    },
+    "n_0303": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "好啦，这么好的蛋糕，这次如果你再吃不上，那就不要怪我喽",
+      "next": "n_0305",
+      "sourceLine": 303,
+      "legacyBranch": 233
+    },
+    "n_0305": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "这次我真的要来了！",
+          "next": "n_0308",
+          "legacyBranch": 233
+        },
+        {
+          "text": "马上就到！你等着！",
+          "next": "n_0308",
+          "legacyBranch": 233
+        }
+      ],
+      "sourceLine": 305
+    },
+    "n_0308": {
+      "type": "message",
+      "side": "system",
+      "speaker": "system",
+      "speakerDisplay": "",
+      "text": "通关成功",
+      "next": "n_0309",
+      "sourceLine": 308,
+      "legacyBranch": 233
+    },
+    "n_0309": {
+      "type": "media",
+      "mediaType": "image",
+      "imageId": "W1-02",
+      "asset": "assets/photo/W1-02.webp",
+      "showInChat": false,
+      "unlockGallery": true,
+      "next": "n_0310",
+      "sourceLine": 309
+    },
+    "n_0310": {
+      "type": "message",
+      "side": "system",
+      "speaker": "system",
+      "speakerDisplay": "",
+      "text": "本次冒险结束，选择章节开始新的征程",
+      "next": null,
+      "sourceLine": 310
+    }
+  }
+}

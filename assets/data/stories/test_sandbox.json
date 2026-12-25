@@ -1,0 +1,204 @@
+{
+  "id": "test_sandbox",
+  "title": "全场景测试章",
+  "subtitle": "2分钟全功能回归沙盒",
+  "isExtra": true,
+  "entryNode": "t_01",
+  "days": [
+    {
+      "day": 1,
+      "label": "沙盒测试",
+      "nodeId": "t_01"
+    }
+  ],
+  "nodes": {
+    "t_01": {
+      "type": "day_marker",
+      "day": 1,
+      "label": "全场景回归测试 · 开始",
+      "next": "t_02",
+      "sourceLine": 1
+    },
+    "t_02": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "测试连线成功！这章会在 2 分钟内依次测试：变量、信号档案、CG、动态、BGM、12秒后台推送、追逐限时选项和 BE 掉信号。",
+      "next": "t_03",
+      "sourceLine": 2
+    },
+    "t_03": {
+      "type": "trace",
+      "traceId": "clue_sandbox_tattoo",
+      "traceTitle": "异常标记 · 测试线索",
+      "traceCategory": "clue",
+      "traceMode": "record",
+      "text": "首次发现方正色块标记（阶段 1：埋下伏笔，稍后将演示跨章照应）。",
+      "asset": "assets/photo/S1-01.webp",
+      "varName": "global.sandbox_clue_found",
+      "varValue": true,
+      "next": "t_04",
+      "sourceLine": 3
+    },
+    "t_04": {
+      "type": "choice",
+      "timeoutSec": 0,
+      "options": [
+        {
+          "text": "记住红丝绒蛋糕约定（写全局变量）",
+          "next": "t_05a"
+        },
+        {
+          "text": "跳过约定直接继续",
+          "next": "t_05b"
+        }
+      ],
+      "sourceLine": 4
+    },
+    "t_05a": {
+      "type": "set_var",
+      "varName": "global.cake_promise",
+      "varOp": "set",
+      "varValue": true,
+      "next": "t_06",
+      "sourceLine": 5
+    },
+    "t_05b": {
+      "type": "set_var",
+      "varName": "global.cake_promise",
+      "varOp": "set",
+      "varValue": false,
+      "next": "t_06",
+      "sourceLine": 6
+    },
+    "t_06": {
+      "type": "media",
+      "imageId": "S1-01",
+      "asset": "assets/photo/S1-01.webp",
+      "showInChat": true,
+      "unlockGallery": true,
+      "next": "t_07",
+      "sourceLine": 7
+    },
+    "t_07": {
+      "type": "moment",
+      "speaker": "miko",
+      "text": "【沙盒测试动态】如果你看到动态页红点，说明动态推送正常～",
+      "imageId": "S1-02",
+      "asset": "assets/photo/S1-02.webp",
+      "next": "t_08",
+      "sourceLine": 8
+    },
+    "t_08": {
+      "type": "audio",
+      "actionType": "bgm_play",
+      "actionParam": "oldBgm",
+      "next": "t_09",
+      "sourceLine": 9
+    },
+    "t_09": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "接下来我会下线 12 秒，你可以现在切到桌面/锁屏测试闹钟级离线推送！",
+      "next": "t_10",
+      "sourceLine": 10
+    },
+    "t_10": {
+      "type": "wait",
+      "durationSec": 12,
+      "label": "测试离线等待 12 秒",
+      "next": "t_11",
+      "sourceLine": 11
+    },
+    "t_11": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我重新上线啦！如果你刚在后台收到了这条通知，说明离线推送完全正常。",
+      "next": "t_12",
+      "sourceLine": 12
+    },
+    "t_12": {
+      "type": "trace",
+      "traceId": "clue_sandbox_tattoo",
+      "traceTitle": "异常标记 · 测试线索",
+      "traceCategory": "clue",
+      "traceMode": "echo",
+      "text": "【照应演进】再次检测到同一异常标记，档案已自动升级为「跨章已照应」状态！",
+      "asset": "assets/photo/S1-03.webp",
+      "next": "t_13",
+      "sourceLine": 13
+    },
+    "t_13": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "警告！下面测试 10 秒追逐限时选项：选「立刻隐蔽」进入变量条件分支，选「测试 BE」或超时不选将触发掉信号结局。",
+      "next": "t_14",
+      "sourceLine": 14
+    },
+    "t_14": {
+      "type": "choice",
+      "timeoutSec": 10,
+      "timeoutNext": "t_be",
+      "options": [
+        {
+          "text": "立刻隐蔽（继续测试全局变量分支）",
+          "next": "t_cond"
+        },
+        {
+          "text": "触发 BE 掉信号演出",
+          "next": "t_be"
+        }
+      ],
+      "sourceLine": 15
+    },
+    "t_cond": {
+      "type": "condition",
+      "varName": "global.cake_promise",
+      "varOp": "==",
+      "varValue": true,
+      "trueNext": "t_true",
+      "falseNext": "t_false",
+      "sourceLine": 16
+    },
+    "t_true": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "全局变量读取成功！你刚刚记住了红丝绒蛋糕约定～（去「我的 → 信号档案」就能看到跨章照应记录）",
+      "next": "t_sys",
+      "sourceLine": 17
+    },
+    "t_false": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "全局变量读取成功（你选择了跳过蛋糕约定）。去「我的 → 信号档案」即可查看刚归档的跨章照应记录。",
+      "next": "t_sys",
+      "sourceLine": 18
+    },
+    "t_sys": {
+      "type": "system_action",
+      "actionType": "vibrate",
+      "actionParam": "全场景回归测试全部通过！",
+      "text": "系统反馈：震动与全部节点链路验证通过",
+      "next": null,
+      "sourceLine": 19
+    },
+    "t_be": {
+      "type": "ending",
+      "endingType": "BE",
+      "title": "沙盒测试 · 信号中断 (BE)",
+      "next": null,
+      "sourceLine": 20
+    }
+  }
+}
