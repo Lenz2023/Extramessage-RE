@@ -117,4 +117,37 @@ void main() {
     expect(landSize.width, greaterThan(landSize.height));
     expect(portSize.height, greaterThan(portSize.width));
   });
+
+  testWidgets('PhotoViewerPage.gallery supports smooth horizontal swipe between images', (
+    tester,
+  ) async {
+    final landUri = await tester.runAsync(() => _makePngDataUri(160, 90));
+    final portUri = await tester.runAsync(() => _makePngDataUri(90, 120));
+    tester.view.physicalSize = const Size(400, 800);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: PhotoViewerPage.gallery(
+          items: [
+            PhotoViewerItem(asset: landUri!, title: 'S2-NEW-01'),
+            PhotoViewerItem(asset: portUri!, title: 'S2-06'),
+          ],
+          initialIndex: 0,
+        ),
+      ),
+    );
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    await tester.pump();
+
+    expect(find.text('S2-NEW-01'), findsOneWidget);
+    expect(find.text('1 / 2'), findsOneWidget);
+
+    await tester.fling(find.byType(PageView), const Offset(-260, 0), 1200);
+    await tester.pumpAndSettle();
+
+    expect(find.text('S2-06'), findsOneWidget);
+    expect(find.text('2 / 2'), findsOneWidget);
+  });
 }

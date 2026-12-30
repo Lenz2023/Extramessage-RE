@@ -9,6 +9,52 @@ class ChaptersPage extends StatelessWidget {
 
   const ChaptersPage({super.key, required this.onChapterSelected});
 
+  Future<bool> _confirmRestart(
+    BuildContext context, {
+    required String chapterTitle,
+    required bool isCleared,
+    required int msgCount,
+  }) async {
+    final actionLabel = isCleared ? '重温回忆' : '重新连线';
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: const Color(0xFF18181A),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(color: Colors.white.withValues(alpha: 0.08)),
+        ),
+        title: Text(
+          '确认$actionLabel？',
+          style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w600),
+        ),
+        content: Text(
+          '将清空「$chapterTitle」当前的 $msgCount 条通讯记录并从本章开头重新开始。\n\n已解锁的词典、相册、动态及其他章节进度不会受到影响。',
+          style: const TextStyle(
+            fontSize: 13.5,
+            height: 1.5,
+            color: AppTheme.textSecondary,
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('取消'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: AppTheme.dangerRed,
+              foregroundColor: Colors.white,
+            ),
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text('确认$actionLabel'),
+          ),
+        ],
+      ),
+    );
+    return confirmed == true;
+  }
+
   @override
   Widget build(BuildContext context) {
     final game = context.watch<GameController>();
@@ -222,7 +268,15 @@ class ChaptersPage extends StatelessWidget {
                           if (isUnlocked && msgCount > 0)
                             TextButton(
                               onPressed: () async {
+                                final ok = await _confirmRestart(
+                                  context,
+                                  chapterTitle: ch.fullTitle,
+                                  isCleared: isCleared,
+                                  msgCount: msgCount,
+                                );
+                                if (!ok || !context.mounted) return;
                                 await game.openChapter(ch.id, restart: true);
+                                if (!context.mounted) return;
                                 onChapterSelected();
                               },
                               child: Text(isCleared ? '重温回忆' : '重新连线',

@@ -27,10 +27,23 @@ class MessagesListPage extends StatefulWidget {
 
 class _MessagesListPageState extends State<MessagesListPage> {
   final TextEditingController _searchCtrl = TextEditingController();
+  final FocusNode _searchFocus = FocusNode();
   String _query = '';
+  bool _searchFocused = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _searchFocus.addListener(() {
+      if (mounted && _searchFocused != _searchFocus.hasFocus) {
+        setState(() => _searchFocused = _searchFocus.hasFocus);
+      }
+    });
+  }
 
   @override
   void dispose() {
+    _searchFocus.dispose();
     _searchCtrl.dispose();
     super.dispose();
   }
@@ -96,79 +109,41 @@ class _MessagesListPageState extends State<MessagesListPage> {
         ? _formatClock(game.messages.last.timestampMs)
         : '';
 
-    final contactItem = _MessageListItem(
-      title: game.activeContactName,
-      subtitle: _lastPreviewText(game),
-      subtitleHighlight: game.isTyping || game.pendingChoice != null,
-      time: lastTime,
-      unreadCount: game.unreadChatCount,
-      isPrimaryContact: true,
-      avatarWidget: GestureDetector(
-        onTap: () => openCharacter(
-          context,
-          game.activeContactName,
-          _contactAvatar(game),
-          () => _openLiveChat(context),
-        ),
-        child: Stack(
-          clipBehavior: Clip.none,
-          children: [
-            Container(
-              padding: const EdgeInsets.all(1.5),
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(
-                  color: game.isSignalLocked
-                      ? AppTheme.dangerRed.withValues(alpha: 0.65)
-                      : Colors.white.withValues(alpha: 0.22),
-                  width: 1.2,
-                ),
-              ),
-              child: ClipOval(
-                child: SmartAssetImage(
-                  _contactAvatar(game),
-                  width: 48,
-                  height: 48,
-                  fit: BoxFit.cover,
-                ),
-              ),
+    final contactAvatarPath = _contactAvatar(game);
+    final allItems = <_MessageListItem>[
+      _MessageListItem(
+        title: game.activeContactName,
+        subtitle: _lastPreviewText(game),
+        subtitleHighlight: game.isTyping || game.pendingChoice != null,
+        time: lastTime,
+        unreadCount: game.unreadChatCount,
+        avatarWidget: GestureDetector(
+          onTap: () => openCharacter(
+            context,
+            game.activeContactName,
+            contactAvatarPath,
+            () => _openLiveChat(context),
+          ),
+          child: ClipOval(
+            child: SmartAssetImage(
+              contactAvatarPath,
+              width: 50,
+              height: 50,
+              fit: BoxFit.cover,
             ),
-            Positioned(
-              right: 0,
-              bottom: 0,
-              child: Container(
-                width: 12,
-                height: 12,
-                decoration: BoxDecoration(
-                  color: game.isSignalLocked
-                      ? AppTheme.dangerRed
-                      : (game.isWaiting
-                            ? const Color(0xFF6B7280)
-                            : AppTheme.onlineGreen),
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: const Color(0xFF141519),
-                    width: 2,
-                  ),
-                ),
-              ),
-            ),
-          ],
+          ),
         ),
+        onTap: () => _openLiveChat(context),
       ),
-      onTap: () => _openLiveChat(context),
-    );
-
-    final utilityItems = <_MessageListItem>[
       _MessageListItem(
         title: '通讯回忆',
         subtitle: game.completedChapters.isEmpty
             ? '当前连线：${game.activeChapter?.fullTitle ?? '第一章'}'
             : '当前连线：${game.activeChapter?.fullTitle ?? '第一章'} · ${game.completedChapters.length} 段回忆',
         time: '',
-        avatarWidget: const _SquircleIconBadge(
+        avatarWidget: const _QqServiceCircle(
+          color: Color(0xFF2989FF),
           icon: Icons.forum_rounded,
-          accent: Color(0xFF3B82F6),
         ),
         onTap: () {
           Navigator.of(context).push(
@@ -189,9 +164,9 @@ class _MessagesListPageState extends State<MessagesListPage> {
             ? '对话中出现蓝色词条时自动记录'
             : '已记录 ${game.unlockedDict.length} 条 · 最近：${game.unlockedDict.last}',
         time: '',
-        avatarWidget: const _SquircleIconBadge(
+        avatarWidget: const _QqServiceCircle(
+          color: Color(0xFF18A88C),
           icon: Icons.menu_book_rounded,
-          accent: Color(0xFF10B981),
         ),
         onTap: () {
           Navigator.of(context).push(
@@ -205,9 +180,9 @@ class _MessagesListPageState extends State<MessagesListPage> {
             ? '暂未收到影像'
             : '已保存 ${game.unlockedGallery.length} 张影像',
         time: '',
-        avatarWidget: const _SquircleIconBadge(
+        avatarWidget: const _QqServiceCircle(
+          color: Color(0xFFF5A623),
           icon: Icons.photo_library_rounded,
-          accent: Color(0xFFF59E0B),
         ),
         onTap: () {
           Navigator.of(
@@ -217,10 +192,9 @@ class _MessagesListPageState extends State<MessagesListPage> {
       ),
     ];
 
-    final allItems = <_MessageListItem>[contactItem, ...utilityItems];
     final q = _query.trim().toLowerCase();
-    final filteredItems = q.isEmpty
-        ? null
+    final items = q.isEmpty
+        ? allItems
         : allItems
               .where(
                 (it) =>
@@ -230,9 +204,11 @@ class _MessagesListPageState extends State<MessagesListPage> {
               .toList(growable: false);
 
     final hasBg = game.isOriginalThemeUnlocked;
-    final cardColor = hasBg
-        ? const Color(0xCC14151A)
-        : const Color(0xFF18181A);
+    final headerName = (game.playerName != null && game.playerName!.trim().isNotEmpty)
+        ? game.playerName!.trim()
+        : '异次元终端';
+    final onlineCount = (game.isSignalLocked || game.isWaiting) ? 0 : 1;
+    final showCenteredHint = !_searchFocused && _query.isEmpty;
 
     return Scaffold(
       backgroundColor: const Color(0xFF000000),
@@ -247,19 +223,19 @@ class _MessagesListPageState extends State<MessagesListPage> {
                   fit: StackFit.expand,
                   children: [
                     Image.asset('assets/images/菜单背景.webp', fit: BoxFit.cover),
-                    // Top-heavier scrim keeps header & cards crisp while letting
-                    // Miko's corridor silhouette shine cleanly below.
+                    // Pure black across the top QQ header & chat rows, fading
+                    // smoothly into the library corridor below.
                     const DecoratedBox(
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
-                          stops: [0.0, 0.36, 0.68, 1.0],
+                          stops: [0.0, 0.44, 0.70, 1.0],
                           colors: [
-                            Color(0xDA000000),
-                            Color(0xA6000000),
-                            Color(0x42000000),
-                            Color(0x99000000),
+                            Color(0xF5000000),
+                            Color(0xDC000000),
+                            Color(0x52000000),
+                            Color(0x9E000000),
                           ],
                         ),
                       ),
@@ -272,37 +248,38 @@ class _MessagesListPageState extends State<MessagesListPage> {
           SafeArea(
             child: Column(
               children: [
-                // Top Header: Avatar + Name + Signal Pill + "+"
+                // QQ-style Top Header: Avatar + Nickname + "在线 - WiFi | [mini avatar] 1人在线" + bare "+"
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 10, 12, 10),
+                  padding: const EdgeInsets.fromLTRB(16, 8, 8, 10),
                   child: Row(
                     children: [
-                      const PlayerAvatar(40),
-                      const SizedBox(width: 12),
+                      const PlayerAvatar(42),
+                      const SizedBox(width: 11),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text(
-                              '异次元终端',
-                              style: TextStyle(
-                                fontSize: 17,
-                                fontWeight: FontWeight.w600,
-                                letterSpacing: 0.2,
-                                color: AppTheme.textPrimary,
+                            Text(
+                              headerName,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 17.5,
+                                fontWeight: FontWeight.w500,
+                                color: Colors.white,
+                                height: 1.15,
                               ),
                             ),
-                            const SizedBox(height: 3),
+                            const SizedBox(height: 3.5),
                             Row(
-                              mainAxisSize: MainAxisSize.min,
                               children: [
                                 Container(
-                                  width: 6.5,
-                                  height: 6.5,
+                                  width: 8,
+                                  height: 8,
                                   decoration: BoxDecoration(
                                     color: game.isSignalLocked
                                         ? AppTheme.dangerRed
-                                        : AppTheme.onlineGreen,
+                                        : const Color(0xFF4ADE80),
                                     shape: BoxShape.circle,
                                   ),
                                 ),
@@ -315,13 +292,51 @@ class _MessagesListPageState extends State<MessagesListPage> {
                                     fontSize: 11.5,
                                     color: game.isSignalLocked
                                         ? AppTheme.dangerRed
-                                        : const Color(0xFFB4B8C2),
+                                        : const Color(0xFFB4B7C0),
                                   ),
                                 ),
-                                const SizedBox(width: 7),
+                                const SizedBox(width: 6),
+                                Container(
+                                  width: 0.7,
+                                  height: 10,
+                                  color: Colors.white.withValues(alpha: 0.24),
+                                ),
+                                const SizedBox(width: 6),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 6,
+                                    vertical: 1.5,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white.withValues(alpha: 0.08),
+                                    borderRadius: BorderRadius.circular(999),
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      ClipOval(
+                                        child: SmartAssetImage(
+                                          contactAvatarPath,
+                                          width: 13,
+                                          height: 13,
+                                          fit: BoxFit.cover,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 4),
+                                      Text(
+                                        '$onlineCount人在线',
+                                        style: const TextStyle(
+                                          fontSize: 10.5,
+                                          color: Color(0xFFD1D4DC),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                const SizedBox(width: 6),
                                 SignalBarsIcon(
                                   bars: game.signalBars,
-                                  height: 11,
+                                  height: 10,
                                   interference: game.signalInterference,
                                 ),
                               ],
@@ -329,229 +344,231 @@ class _MessagesListPageState extends State<MessagesListPage> {
                           ],
                         ),
                       ),
-                      Container(
-                        width: 36,
-                        height: 36,
-                        decoration: BoxDecoration(
-                          color: hasBg
-                              ? const Color(0xB31C1C22)
-                              : const Color(0xFF1C1C1F),
-                          shape: BoxShape.circle,
-                          border: Border.all(
+                      PopupMenuButton<String>(
+                        icon: const Icon(
+                          Icons.add_rounded,
+                          size: 29,
+                          color: Colors.white,
+                        ),
+                        color: const Color(0xFF1E1F24),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                          side: BorderSide(
                             color: Colors.white.withValues(alpha: 0.08),
-                            width: 0.6,
                           ),
                         ),
-                        child: PopupMenuButton<String>(
-                          padding: EdgeInsets.zero,
-                          icon: const Icon(
-                            Icons.add_rounded,
-                            size: 22,
-                            color: AppTheme.textPrimary,
-                          ),
-                          color: const Color(0xFF1E1F24),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            side: BorderSide(
-                              color: Colors.white.withValues(alpha: 0.08),
-                            ),
-                          ),
-                          onSelected: (v) {
-                            if (v == 'settings') {
-                              Navigator.of(context).push(
-                                MaterialPageRoute<void>(
-                                  builder: (_) => const SettingsPage(),
-                                ),
-                              );
-                            } else if (v == 'chapters') {
-                              Navigator.of(context).push(
-                                MaterialPageRoute<void>(
-                                  builder: (ctx) => ChaptersPage(
-                                    onChapterSelected: () {
-                                      Navigator.of(ctx).pop();
-                                      _openLiveChat(context);
-                                    },
-                                  ),
-                                ),
-                              );
-                            }
-                          },
-                          itemBuilder: (_) => const [
-                            PopupMenuItem(
-                              value: 'chapters',
-                              child: Row(
-                                children: [
-                                  Icon(
-                                    Icons.folder_special_outlined,
-                                    size: 18,
-                                    color: Color(0xFFE5E7EB),
-                                  ),
-                                  SizedBox(width: 10),
-                                  Text('通讯档案（章节）'),
-                                ],
+                        onSelected: (v) {
+                          if (v == 'settings') {
+                            Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => const SettingsPage(),
                               ),
-                            ),
-                            PopupMenuItem(
-                              value: 'settings',
-                              child: Row(
-                                children: [
-                                  Icon(
-                                    Icons.settings_outlined,
-                                    size: 18,
-                                    color: Color(0xFFE5E7EB),
-                                  ),
-                                  SizedBox(width: 10),
-                                  Text('聊天设置'),
-                                ],
+                            );
+                          } else if (v == 'chapters') {
+                            Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (ctx) => ChaptersPage(
+                                  onChapterSelected: () {
+                                    Navigator.of(ctx).pop();
+                                    _openLiveChat(context);
+                                  },
+                                ),
                               ),
+                            );
+                          }
+                        },
+                        itemBuilder: (_) => const [
+                          PopupMenuItem(
+                            value: 'chapters',
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.folder_special_outlined,
+                                  size: 18,
+                                  color: Color(0xFFE5E7EB),
+                                ),
+                                SizedBox(width: 10),
+                                Text('通讯档案（章节）'),
+                              ],
                             ),
-                          ],
-                        ),
+                          ),
+                          PopupMenuItem(
+                            value: 'settings',
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.settings_outlined,
+                                  size: 18,
+                                  color: Color(0xFFE5E7EB),
+                                ),
+                                SizedBox(width: 10),
+                                Text('聊天设置'),
+                              ],
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
                 ),
-                // Rounded Search Pill (aligned with SettingsPage)
+                // QQ-style centered Search Bar
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                  padding: const EdgeInsets.fromLTRB(16, 2, 16, 6),
                   child: Container(
-                    height: 38,
+                    height: 36,
                     decoration: BoxDecoration(
-                      color: hasBg
-                          ? const Color(0xCC1B1C22)
-                          : const Color(0xFF1C1C1F),
-                      borderRadius: BorderRadius.circular(19),
-                      border: Border.all(
-                        color: Colors.white.withValues(alpha: 0.07),
-                        width: 0.6,
-                      ),
+                      color: const Color(0xFF1B1C20),
+                      borderRadius: BorderRadius.circular(10),
                     ),
-                    child: TextField(
-                      controller: _searchCtrl,
-                      onChanged: (v) => setState(() => _query = v),
-                      textAlignVertical: TextAlignVertical.center,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        color: AppTheme.textPrimary,
-                      ),
-                      decoration: InputDecoration(
-                        hintText: '搜索会话或档案',
-                        hintStyle: const TextStyle(
-                          fontSize: 14,
-                          color: Color(0xFF848790),
-                        ),
-                        prefixIcon: const Icon(
-                          Icons.search_rounded,
-                          size: 18,
-                          color: Color(0xFF848790),
-                        ),
-                        suffixIcon: _query.isNotEmpty
-                            ? IconButton(
-                                icon: const Icon(
-                                  Icons.close_rounded,
-                                  size: 16,
-                                  color: Color(0xFF848790),
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        if (showCenteredHint)
+                          const IgnorePointer(
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Icons.search_rounded,
+                                  size: 18,
+                                  color: Color(0xFF7A7D85),
                                 ),
-                                onPressed: () {
-                                  _searchCtrl.clear();
-                                  setState(() => _query = '');
-                                },
-                              )
-                            : null,
-                        border: InputBorder.none,
-                        contentPadding: const EdgeInsets.only(right: 12),
-                      ),
-                    ),
-                  ),
-                ),
-                // Grouped translucent conversation cards
-                Expanded(
-                  child: ListView(
-                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
-                    children: [
-                      if (filteredItems != null) ...[
-                        if (filteredItems.isEmpty)
-                          Container(
-                            padding: const EdgeInsets.symmetric(vertical: 28),
-                            decoration: BoxDecoration(
-                              color: cardColor,
-                              borderRadius: BorderRadius.circular(16),
-                              border: Border.all(
-                                color: Colors.white.withValues(alpha: 0.07),
-                                width: 0.6,
-                              ),
-                            ),
-                            child: const Center(
-                              child: Text(
-                                '未找到相关会话或档案',
-                                style: TextStyle(
-                                  fontSize: 13.5,
-                                  color: Color(0xFF848790),
-                                ),
-                              ),
-                            ),
-                          )
-                        else
-                          _FrostedListCard(
-                            color: cardColor,
-                            children: [
-                              for (int i = 0; i < filteredItems.length; i++) ...[
-                                if (i > 0)
-                                  const Divider(
-                                    height: 0.5,
-                                    thickness: 0.5,
-                                    indent: 72,
-                                    endIndent: 16,
-                                    color: Color(0x16FFFFFF),
+                                SizedBox(width: 5),
+                                Text(
+                                  '搜索',
+                                  style: TextStyle(
+                                    fontSize: 14.5,
+                                    color: Color(0xFF7A7D85),
                                   ),
-                                _ConversationRow(
-                                  item: filteredItems[i],
-                                  signalBars: game.signalBars,
                                 ),
                               ],
-                            ],
-                          ),
-                      ] else ...[
-                        // Pinned primary live contact card
-                        _FrostedListCard(
-                          color: hasBg
-                              ? const Color(0xD8151821)
-                              : const Color(0xFF18181A),
-                          borderColor:
-                              (game.isTyping || game.pendingChoice != null)
-                              ? AppTheme.accentBlue.withValues(alpha: 0.28)
-                              : Colors.white.withValues(alpha: 0.09),
-                          children: [
-                            _ConversationRow(
-                              item: contactItem,
-                              signalBars: game.signalBars,
                             ),
-                          ],
-                        ),
-                        const SizedBox(height: 10),
-                        // Grouped utility entries card
-                        _FrostedListCard(
-                          color: cardColor,
-                          children: [
-                            for (int i = 0; i < utilityItems.length; i++) ...[
-                              if (i > 0)
-                                const Divider(
-                                  height: 0.5,
-                                  thickness: 0.5,
-                                  indent: 70,
-                                  endIndent: 16,
-                                  color: Color(0x14FFFFFF),
-                                ),
-                              _ConversationRow(
-                                item: utilityItems[i],
-                                signalBars: game.signalBars,
-                              ),
-                            ],
-                          ],
+                          ),
+                        TextField(
+                          controller: _searchCtrl,
+                          focusNode: _searchFocus,
+                          onChanged: (v) => setState(() => _query = v),
+                          textAlignVertical: TextAlignVertical.center,
+                          style: const TextStyle(
+                            fontSize: 14.5,
+                            color: Colors.white,
+                          ),
+                          decoration: InputDecoration(
+                            isDense: true,
+                            border: InputBorder.none,
+                            prefixIcon: showCenteredHint
+                                ? null
+                                : const Icon(
+                                    Icons.search_rounded,
+                                    size: 18,
+                                    color: Color(0xFF7A7D85),
+                                  ),
+                            suffixIcon: _query.isNotEmpty
+                                ? IconButton(
+                                    icon: const Icon(
+                                      Icons.close_rounded,
+                                      size: 16,
+                                      color: Color(0xFF7A7D85),
+                                    ),
+                                    onPressed: () {
+                                      _searchCtrl.clear();
+                                      setState(() => _query = '');
+                                    },
+                                  )
+                                : null,
+                            contentPadding: EdgeInsets.symmetric(
+                              horizontal: showCenteredHint ? 14 : 4,
+                              vertical: 8,
+                            ),
+                          ),
                         ),
                       ],
-                    ],
+                    ),
                   ),
+                ),
+                // QQ-style compact status strip ("已连线 · 章节名 >")
+                if (_query.isEmpty)
+                  InkWell(
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (ctx) => ChaptersPage(
+                            onChapterSelected: () {
+                              Navigator.of(ctx).pop();
+                              _openLiveChat(context);
+                            },
+                          ),
+                        ),
+                      );
+                    },
+                    splashColor: Colors.white.withValues(alpha: 0.04),
+                    highlightColor: Colors.white.withValues(alpha: 0.04),
+                    child: Container(
+                      padding: const EdgeInsets.fromLTRB(22, 11, 16, 11),
+                      decoration: const BoxDecoration(
+                        border: Border(
+                          bottom: BorderSide(
+                            color: Color(0x12FFFFFF),
+                            width: 0.5,
+                          ),
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            game.isSignalLocked
+                                ? Icons.signal_wifi_off_rounded
+                                : Icons.sensors_rounded,
+                            size: 19,
+                            color: game.isSignalLocked
+                                ? AppTheme.dangerRed
+                                : const Color(0xFF8C8F98),
+                          ),
+                          const SizedBox(width: 16),
+                          Expanded(
+                            child: Text(
+                              game.isSignalLocked
+                                  ? '跨次元信道已封锁'
+                                  : '已连线  ${game.activeChapter?.fullTitle ?? '第一章'}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 13.5,
+                                color: game.isSignalLocked
+                                    ? AppTheme.dangerRed
+                                    : const Color(0xFF8C8F98),
+                              ),
+                            ),
+                          ),
+                          const Icon(
+                            Icons.chevron_right_rounded,
+                            size: 19,
+                            color: Color(0xFF63666F),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                // Full-width flat QQ conversation rows (no card boxes or row chevrons)
+                Expanded(
+                  child: items.isEmpty
+                      ? const Center(
+                          child: Text(
+                            '未找到相关会话',
+                            style: TextStyle(
+                              fontSize: 13.5,
+                              color: Color(0xFF7A7D85),
+                            ),
+                          ),
+                        )
+                      : ListView.builder(
+                          padding: const EdgeInsets.only(top: 2, bottom: 16),
+                          itemCount: items.length,
+                          itemBuilder: (context, index) => _QqConversationRow(
+                            item: items[index],
+                            signalBars: game.signalBars,
+                          ),
+                        ),
                 ),
               ],
             ),
@@ -562,63 +579,28 @@ class _MessagesListPageState extends State<MessagesListPage> {
   }
 }
 
-class _FrostedListCard extends StatelessWidget {
+class _QqServiceCircle extends StatelessWidget {
   final Color color;
-  final Color? borderColor;
-  final List<Widget> children;
-
-  const _FrostedListCard({
-    required this.color,
-    this.borderColor,
-    required this.children,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: borderColor ?? Colors.white.withValues(alpha: 0.07),
-          width: 0.6,
-        ),
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: Column(mainAxisSize: MainAxisSize.min, children: children),
-      ),
-    );
-  }
-}
-
-class _SquircleIconBadge extends StatelessWidget {
   final IconData icon;
-  final Color accent;
 
-  const _SquircleIconBadge({required this.icon, required this.accent});
+  const _QqServiceCircle({required this.color, required this.icon});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 44,
-      height: 44,
-      decoration: BoxDecoration(
-        color: accent.withValues(alpha: 0.16),
-        borderRadius: BorderRadius.circular(13),
-        border: Border.all(color: accent.withValues(alpha: 0.28), width: 0.7),
-      ),
-      child: Icon(icon, color: accent, size: 22),
+      width: 50,
+      height: 50,
+      decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+      child: Icon(icon, color: Colors.white, size: 25),
     );
   }
 }
 
-class _ConversationRow extends StatelessWidget {
+class _QqConversationRow extends StatelessWidget {
   final _MessageListItem item;
   final int signalBars;
 
-  const _ConversationRow({required this.item, required this.signalBars});
+  const _QqConversationRow({required this.item, required this.signalBars});
 
   @override
   Widget build(BuildContext context) {
@@ -627,19 +609,17 @@ class _ConversationRow extends StatelessWidget {
       splashColor: Colors.white.withValues(alpha: 0.05),
       highlightColor: Colors.white.withValues(alpha: 0.04),
       child: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: 14,
-          vertical: item.isPrimaryContact ? 13 : 11,
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11.5),
         child: Row(
           children: [
             item.avatarWidget,
-            const SizedBox(width: 13),
+            const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Expanded(
                         child: GlitchableText(
@@ -647,26 +627,26 @@ class _ConversationRow extends StatelessWidget {
                           signalBars: signalBars,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: item.isPrimaryContact ? 16.5 : 15.5,
-                            fontWeight: item.isPrimaryContact
-                                ? FontWeight.w600
-                                : FontWeight.w500,
-                            color: AppTheme.textPrimary,
+                          style: const TextStyle(
+                            fontSize: 16.5,
+                            fontWeight: FontWeight.w400,
+                            color: Color(0xFFF3F4F6),
                           ),
                         ),
                       ),
-                      if (item.time.isNotEmpty)
+                      if (item.time.isNotEmpty) ...[
+                        const SizedBox(width: 8),
                         Text(
                           item.time,
                           style: const TextStyle(
                             fontSize: 11.5,
-                            color: Color(0xFF8C909A),
+                            color: Color(0xFF6B6E76),
                           ),
                         ),
+                      ],
                     ],
                   ),
-                  const SizedBox(height: 3.5),
+                  const SizedBox(height: 4),
                   Row(
                     children: [
                       Expanded(
@@ -675,23 +655,22 @@ class _ConversationRow extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: 13,
+                            fontSize: 13.5,
                             color: item.subtitleHighlight
-                                ? const Color(0xFF60A5FA)
-                                : const Color(0xFF9CA1AC),
-                            fontWeight: item.subtitleHighlight
-                                ? FontWeight.w500
-                                : FontWeight.w400,
+                                ? const Color(0xFF4B9BFF)
+                                : const Color(0xFF7D8088),
                           ),
                         ),
                       ),
                       if (item.unreadCount > 0) ...[
                         const SizedBox(width: 8),
                         Container(
+                          constraints: const BoxConstraints(minWidth: 18),
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 6.5,
-                            vertical: 2,
+                            horizontal: 5.5,
+                            vertical: 1.5,
                           ),
+                          alignment: Alignment.center,
                           decoration: BoxDecoration(
                             color: AppTheme.dangerRed,
                             borderRadius: BorderRadius.circular(10),
@@ -701,18 +680,11 @@ class _ConversationRow extends StatelessWidget {
                                 ? '99+'
                                 : '${item.unreadCount}',
                             style: const TextStyle(
-                              fontSize: 11,
+                              fontSize: 10.5,
                               fontWeight: FontWeight.w600,
                               color: Colors.white,
                             ),
                           ),
-                        ),
-                      ] else if (!item.isPrimaryContact) ...[
-                        const SizedBox(width: 6),
-                        const Icon(
-                          Icons.chevron_right_rounded,
-                          size: 18,
-                          color: Color(0xFF63666F),
                         ),
                       ],
                     ],
@@ -733,7 +705,6 @@ class _MessageListItem {
   final bool subtitleHighlight;
   final String time;
   final int unreadCount;
-  final bool isPrimaryContact;
   final Widget avatarWidget;
   final VoidCallback onTap;
 
@@ -743,7 +714,6 @@ class _MessageListItem {
     this.subtitleHighlight = false,
     required this.time,
     this.unreadCount = 0,
-    this.isPrimaryContact = false,
     required this.avatarWidget,
     required this.onTap,
   });

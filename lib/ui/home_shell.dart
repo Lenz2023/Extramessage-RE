@@ -317,10 +317,18 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
     final unreadChat = game.unreadChatCount;
 
     final content = Scaffold(
-      body: ContactTabPages(index: _tabIndex, pages: pages),
+      body: ContactTabPages(
+        index: _tabIndex,
+        pages: pages,
+        onPageChanged: (i) {
+          if (i != _tabIndex) {
+            _switchTab(i, game);
+          }
+        },
+      ),
       bottomNavigationBar: Container(
         decoration: const BoxDecoration(
-          color: Color(0xFF0A0A0C),
+          color: Color(0xFF000000),
           border: Border(
             top: BorderSide(color: Color(0x16FFFFFF), width: 0.5),
           ),
@@ -342,12 +350,12 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
             currentIndex: _tabIndex,
             onTap: (i) => _switchTab(i, game),
             type: BottomNavigationBarType.fixed,
-            backgroundColor: const Color(0xFF0A0A0C),
-            selectedItemColor: AppTheme.bubbleRight,
-            unselectedItemColor: const Color(0xFF7D8088),
-            selectedFontSize: 11,
-            unselectedFontSize: 11,
-            selectedLabelStyle: const TextStyle(fontWeight: FontWeight.w600),
+            backgroundColor: const Color(0xFF000000),
+            selectedItemColor: const Color(0xFF0099FF),
+            unselectedItemColor: const Color(0xFF8C8F98),
+            selectedFontSize: 10.5,
+            unselectedFontSize: 10.5,
+            selectedLabelStyle: const TextStyle(fontWeight: FontWeight.w500),
             elevation: 0,
             items: [
               BottomNavigationBarItem(
@@ -370,7 +378,10 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
                     '$unreadChat',
                     style: const TextStyle(fontSize: 10),
                   ),
-                  child: const Icon(Icons.chat_bubble_rounded, size: 22),
+                  child: const Icon(
+                    Icons.chat_bubble_outline_rounded,
+                    size: 22,
+                  ),
                 ),
                 label: '消息',
               ),
@@ -384,7 +395,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
                   ),
                   child: const Icon(Icons.star_outline_rounded, size: 23),
                 ),
-                activeIcon: const Icon(Icons.star_rounded, size: 23),
+                activeIcon: const Icon(Icons.star_outline_rounded, size: 23),
                 label: '动态',
               ),
               BottomNavigationBarItem(
@@ -398,7 +409,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
                   isLabelVisible: game.hasUnreadSignalTraces,
                   backgroundColor: AppTheme.accentCyan,
                   smallSize: 7,
-                  child: const Icon(Icons.person_rounded, size: 23),
+                  child: const Icon(Icons.person_outline_rounded, size: 23),
                 ),
                 label: '我的',
               ),
@@ -482,42 +493,103 @@ class SlidingTabBar extends StatelessWidget {
   );
 }
 
-class ContactTabPages extends StatelessWidget {
-  const ContactTabPages({super.key, required this.index, required this.pages});
+class ContactTabPages extends StatefulWidget {
+  const ContactTabPages({
+    super.key,
+    required this.index,
+    required this.pages,
+    this.onPageChanged,
+  });
+
   final int index;
   final List<Widget> pages;
+  final ValueChanged<int>? onPageChanged;
+
+  @override
+  State<ContactTabPages> createState() => _ContactTabPagesState();
+}
+
+class _ContactTabPagesState extends State<ContactTabPages> {
+  late final PageController _pageController;
+  int? _animatingTarget;
+
+  @override
+  void initState() {
+    super.initState();
+    _pageController = PageController(initialPage: widget.index);
+  }
+
+  @override
+  void didUpdateWidget(covariant ContactTabPages oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.index != widget.index && _pageController.hasClients) {
+      final current = _pageController.page?.round();
+      if (current != widget.index) {
+        final disableAnim = MediaQuery.disableAnimationsOf(context);
+        if (disableAnim || (widget.index - (current ?? widget.index)).abs() > 2) {
+          _animatingTarget = null;
+          _pageController.jumpToPage(widget.index);
+        } else {
+          final target = widget.index;
+          _animatingTarget = target;
+          _pageController
+              .animateToPage(
+                target,
+                duration: const Duration(milliseconds: 240),
+                curve: Curves.easeOutCubic,
+              )
+              .whenComplete(() {
+                if (_animatingTarget == target) {
+                  _animatingTarget = null;
+                }
+              });
+        }
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    final duration = MediaQuery.disableAnimationsOf(context)
-        ? Duration.zero
-        : const Duration(milliseconds: 180);
-    return ClipRect(
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          for (int i = 0; i < pages.length; i++)
-            IgnorePointer(
-              ignoring: i != index,
-              child: ExcludeSemantics(
-                excluding: i != index,
-                child: ExcludeFocus(
-                  excluding: i != index,
-                  child: AnimatedSlide(
-                    offset: Offset((i - index).sign * .055, 0),
-                    duration: duration,
-                    curve: Curves.easeOutCubic,
-                    child: AnimatedOpacity(
-                      opacity: i == index ? 1 : 0,
-                      duration: duration,
-                      curve: Curves.easeOutCubic,
-                      child: TickerMode(enabled: i == index, child: pages[i]),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-        ],
+    return PageView.builder(
+      controller: _pageController,
+      physics: const BouncingScrollPhysics(
+        parent: AlwaysScrollableScrollPhysics(),
       ),
+      itemCount: widget.pages.length,
+      onPageChanged: (i) {
+        if (_animatingTarget != null && i != _animatingTarget) {
+          return;
+        }
+        _animatingTarget = null;
+        widget.onPageChanged?.call(i);
+      },
+      itemBuilder: (_, i) => _KeepAliveTabPage(child: widget.pages[i]),
     );
+  }
+}
+
+class _KeepAliveTabPage extends StatefulWidget {
+  final Widget child;
+  const _KeepAliveTabPage({required this.child});
+
+  @override
+  State<_KeepAliveTabPage> createState() => _KeepAliveTabPageState();
+}
+
+class _KeepAliveTabPageState extends State<_KeepAliveTabPage>
+    with AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => true;
+
+  @override
+  Widget build(BuildContext context) {
+    super.build(context);
+    return widget.child;
   }
 }

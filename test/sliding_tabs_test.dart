@@ -15,14 +15,15 @@ void main() {
             return Scaffold(
               body: ContactTabPages(
                 index: current,
+                onPageChanged: select,
                 pages: [
                   ListView.builder(
                     controller: controller,
                     itemCount: 80,
                     itemBuilder: (_, i) => Text('row $i'),
                   ),
-                  const Text('posts'),
-                  const Text('profile'),
+                  const Center(child: Text('posts')),
+                  const Center(child: Text('profile')),
                 ],
               ),
               bottomNavigationBar: SlidingTabBar(
@@ -66,5 +67,14 @@ void main() {
     await t.tap(find.text('我的'));
     await t.pumpAndSettle();
     expect(current, 2);
+
+    // Horizontal swipe on page body smoothly navigates back to tab 1 -> tab 0
+    await t.fling(find.byType(PageView), const Offset(350, 0), 1200);
+    await t.pumpAndSettle();
+    expect(current, 1);
+    await t.fling(find.byType(PageView), const Offset(350, 0), 1200);
+    await t.pumpAndSettle();
+    expect(current, 0);
+    expect(controller.offset, 250);
   });
 }

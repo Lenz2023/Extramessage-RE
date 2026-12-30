@@ -378,11 +378,33 @@ class MomentsPage extends StatelessWidget {
                         Padding(
                           padding: const EdgeInsets.fromLTRB(14, 11, 14, 0),
                           child: GestureDetector(
-                            onTap: () => openPhotoViewer(
-                              context,
-                              game.resolveImageSource(m.asset),
-                              m.imageId,
-                            ),
+                            onTap: () {
+                              final photoMoments = moments
+                                  .where((p) => p.asset.isNotEmpty)
+                                  .toList(growable: false);
+                              final idx = photoMoments.indexWhere(
+                                (p) => p.id == m.id,
+                              );
+                              if (photoMoments.isEmpty || idx < 0) {
+                                openPhotoViewer(
+                                  context,
+                                  game.resolveImageSource(m.asset),
+                                  m.imageId,
+                                );
+                                return;
+                              }
+                              openPhotoGalleryViewer(
+                                context,
+                                items: [
+                                  for (final pm in photoMoments)
+                                    PhotoViewerItem(
+                                      asset: game.resolveImageSource(pm.asset),
+                                      title: pm.imageId,
+                                    ),
+                                ],
+                                initialIndex: idx,
+                              );
+                            },
                             child: Stack(
                               children: [
                                 Container(

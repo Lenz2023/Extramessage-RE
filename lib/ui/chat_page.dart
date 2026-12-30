@@ -973,11 +973,38 @@ class _ChatPageState extends State<ChatPage> {
                         )
                       : AdaptiveChatPhoto(
                           source: game.resolveImageSource(msg.asset),
-                          onTap: () => openPhotoViewer(
-                            context,
-                            game.resolveImageSource(msg.asset),
-                            msg.imageId,
-                          ),
+                          onTap: () {
+                            final photoMsgs = game.messages
+                                .where(
+                                  (m) =>
+                                      m.kind == ChatMessageKind.image &&
+                                      m.mediaType != 'sticker' &&
+                                      m.asset.isNotEmpty,
+                                )
+                                .toList(growable: false);
+                            final idx = photoMsgs.indexWhere(
+                              (m) => m.id == msg.id,
+                            );
+                            if (photoMsgs.isEmpty || idx < 0) {
+                              openPhotoViewer(
+                                context,
+                                game.resolveImageSource(msg.asset),
+                                msg.imageId,
+                              );
+                              return;
+                            }
+                            openPhotoGalleryViewer(
+                              context,
+                              items: [
+                                for (final pm in photoMsgs)
+                                  PhotoViewerItem(
+                                    asset: game.resolveImageSource(pm.asset),
+                                    title: pm.imageId,
+                                  ),
+                              ],
+                              initialIndex: idx,
+                            );
+                          },
                         )
                 else if (msg.kind == ChatMessageKind.voice)
                   InkWell(
