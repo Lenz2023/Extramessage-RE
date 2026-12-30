@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'package:flutter/services.dart'
+    show MethodChannel, MissingPluginException, PlatformException;
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
@@ -6,6 +8,7 @@ import 'package:flutter/foundation.dart';
 import '../effects/device_feedback.dart';
 import '../story/capabilities/story_effects.dart';
 import '../models/chat_models.dart';
+import '../models/library_catalog.dart';
 import '../models/custom_content_models.dart';
 import '../models/signal_trace_models.dart';
 import '../models/story_models.dart';
@@ -50,6 +53,8 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
   bool get isDraftPlaytest => _repo.isDraftPlaytest;
   bool _initialized = false;
   bool get initialized => _initialized;
+  bool get hasSeenLaunch => initialized && _storage.hasSeenLaunch;
+  Future<void> markLaunchSeen() => _storage.markLaunchSeen();
 
   List<ChapterMeta> _chapters = const [];
   List<ChapterMeta> get chapters => _chapters;
@@ -57,6 +62,8 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
   List<DictionaryEntry> _baseDictionary = const [];
   List<DictionaryEntry> _customDictionary = [];
   List<DictionaryEntry> _dictionary = const [];
+  String? _cachedDictChapterId;
+  List<DictionaryEntry> _cachedChapterDict = const [];
   List<DictionaryEntry> get dictionary => _dictionary;
   List<DictionaryEntry> get customDictionary =>
       List.unmodifiable(_customDictionary);
@@ -206,7 +213,7 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
   }) {
     final items = _collectUpcomingOfflineBurst(startNodeId);
     final contact = _activeContactName;
-    final sound = _settings.sfxEnabled;
+    final sound = _settings.notifyEnabled;
     if (items.isNotEmpty) {
       unawaited(
         _reminders.schedule(
@@ -262,7 +269,7 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
     await _notifications.showMessageNotification(
       title: _activeContactName,
       body: '通知栏提醒测试：收到一条新消息！',
-      playSound: _settings.sfxEnabled,
+      playSound: _settings.notifyEnabled,
     );
     _emitBanner('已发送测试系统通知');
     notifyListeners();
@@ -274,11 +281,16 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
         _notifications.showMessageNotification(
           title: sender,
           body: preview,
-          playSound: _settings.sfxEnabled,
+          playSound: _settings.notifyEnabled,
         ),
       );
     } else if (!_isChatPageOpen) {
-      unawaited(_audio.playMessageNotify(enabled: _settings.sfxEnabled));
+      unawaited(
+        _audio.playMessageNotify(
+          enabled: _settings.notifyEnabled,
+          volume: _settings.notifyVolume,
+        ),
+      );
     }
   }
 
@@ -304,15 +316,185 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
 
   StoryNode? get pendingManualChoice {
     final node = pendingChoice;
-    if (node != null &&
-        node.options.isNotEmpty &&
-        node.options.every((option) => option.externalAction.isNotEmpty)) {
-      return null;
+    if (node != null && node.options.any((o) => o.externalAction.isNotEmpty)) {
+      final manual = node.options
+          .where((o) => o.externalAction.isEmpty)
+          .toList();
+      if (manual.isEmpty) return null;
+      return StoryNode(id: node.id, type: node.type, options: manual);
     }
     return node;
   }
 
   bool get isChatPageOpen => _isChatPageOpen;
+
+  static const _lookup = 'ch2_b_title_choice';
+  static const _inboxKey = '_libraryInbox';
+  List<String> get _inbox =>
+      List<String>.from(_storyVariables[_inboxKey] as List? ?? const []);
+  Timer? _fieldTimer;
+  void _waitForBook(int token) {
+    if (!libraryReady) return;
+    final queued = _inbox;
+    if (queued.isNotEmpty) {
+      final code = queued.contains('00091376') ? '00091376' : queued.first;
+      final option = pendingChoice!.options
+          .where((o) => o.externalAction == 'library/book-$code')
+          .firstOrNull;
+      if (option != null) {
+        unawaited(_commitChoice(option, alreadySent: true));
+        return;
+      }
+    }
+    if (_storyVariables['ch2_move_known'] == true || _settings.fastMode) return;
+    _fieldTimer?.cancel();
+    _fieldTimer = Timer(const Duration(seconds: 22), () async {
+      if (token != _runToken || !libraryReady) return;
+      _storyVariables['ch2_move_known'] = true;
+      const text = '问到了！那排真搬走了，难怪我刚才怎么数都不对……';
+      _messages.add(
+        ChatMessage(
+          id: 'ch2_field_${_messages.length}',
+          kind: ChatMessageKind.left,
+          speaker: 'miko',
+          speakerDisplay: 'Miko',
+          text: text,
+          timestampMs: DateTime.now().millisecondsSinceEpoch,
+        ),
+      );
+      if (!_isChatPageOpen) _unreadChatCount++;
+      _triggerIncomingAlert('Miko', text);
+      notifyListeners();
+      await _persistChapter();
+    });
+  }
+
+  static const _draftKey = '_libraryPending';
+  bool get libraryReady => libraryActive && pendingChoice?.id == _lookup;
+  bool get libraryActive {
+    if (isSignalLocked ||
+        reachedBe ||
+        _chapterCompleted ||
+        _activeChapter?.id != 'chapter_02') {
+      return false;
+    }
+    final id = currentNodeId ?? '';
+    if (sharedBooks.contains('00091376')) return false;
+    return id == _lookup ||
+        id == 'ch2_b_site' ||
+        id == 'ch2_b_terminal' ||
+        const [
+          'query',
+          'checkin',
+          'label',
+          'move',
+          'cafe',
+          'intro_white',
+          'copy_near',
+          'rose_first',
+          'rose_memory',
+          'rose_cafe',
+          'rose_rm',
+          'rose_yes',
+          'rose_recall',
+          'rose_mark',
+          'rose_which',
+          'copy_right',
+          'lookup_',
+          'wrong_',
+          'copy_wrong',
+          'white',
+          'pend',
+          'borrowed',
+        ].any((part) => id.startsWith('ch2_b_$part'));
+  }
+
+  List<String> get pendingBooks => libraryActive
+      ? List<String>.from(_storyVariables[_draftKey] as List? ?? const [])
+      : const [];
+  Set<String> get sharedBooks => _choiceHistory
+      .where(
+        (e) =>
+            e.choiceNodeId == _lookup &&
+            libraryCopies.containsKey(e.chosenText),
+      )
+      .map((e) => e.chosenText)
+      .toSet();
+
+  // Repeat shares and locally selected records need confirmation.
+  // A new record sent while she is busy is visible immediately, read on return.
+  Future<void> _postBook(String code) async {
+    if (libraryReady) {
+      await applyWebsiteLink('yishijie://library/book-$code');
+      return;
+    }
+    _storyVariables[_inboxKey] = [..._inbox, code];
+    _messages.add(
+      ChatMessage(
+        id: 'ch2_b_title_choice_reply_${_messages.length}',
+        kind: ChatMessageKind.right,
+        speaker: 'player',
+        text: code,
+        timestampMs: DateTime.now().millisecondsSinceEpoch,
+      ),
+    );
+    unawaited(
+      _audio.playMessageSend(
+        enabled: _settings.sfxEnabled,
+        volume: _settings.sfxVolume,
+      ),
+    );
+    notifyListeners();
+    await _persistChapter();
+  }
+
+  Future<bool> receiveBook(String link, {bool confirm = false}) async {
+    if (!libraryActive) return false;
+    final code = link.split('-').last;
+    if (link != 'yishijie://library/book-$code' ||
+        !libraryCopies.containsKey(code) ||
+        _story?.nodes[_lookup]?.options.any(
+              (o) => o.externalAction == 'library/book-$code',
+            ) !=
+            true) {
+      return false;
+    }
+    final pending = pendingBooks;
+    if (pending.contains(code) || _inbox.contains(code)) return true;
+    final last = _choiceHistory.reversed
+        .where((e) => e.choiceNodeId == _lookup)
+        .firstOrNull;
+    if (!libraryReady &&
+        last?.choiceNodeId == _lookup &&
+        last?.chosenText == code) {
+      return true;
+    }
+    final early =
+        currentNodeId == 'ch2_b_site' ||
+        currentNodeId == 'ch2_b_terminal' ||
+        currentNodeId!.startsWith('ch2_b_query');
+    if (!confirm && !early && !sharedBooks.contains(code)) {
+      await _postBook(code);
+      return true;
+    }
+    _storyVariables[_draftKey] = [...pending, code];
+    notifyListeners();
+    await _persistChapter();
+    return true;
+  }
+
+  Future<void> resolveBook(String code, {required bool send}) async {
+    final pending = pendingBooks;
+    if (!pending.contains(code)) return;
+    if (send) {
+      _storyVariables[_draftKey] = pending..remove(code);
+      await _postBook(code);
+    } else {
+      _storyVariables[_draftKey] = pending..remove(code);
+      notifyListeners();
+      await _persistChapter();
+    }
+  }
 
   /// Only the currently pending story options can accept external input.
   /// URLs never carry node IDs, free-form replies, or state changes.
@@ -362,43 +544,47 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
   String _typingSpeaker = 'unknown';
   String get typingSpeaker => _typingSpeaker;
 
-  static const List<(String cgId, int avatarIndex)> mikoAvatarCgMilestones = [
-    ('S1-05', 2),
-    ('S2-01', 3),
-    ('S4-02', 4),
-    ('S4-04', 5),
-    ('S5-02', 6),
-    ('S5-04', 7),
-    ('S6-01', 8),
-  ];
-
-  int _autoMikoAvatarIndex = 0;
-
-  int get autoMikoAvatarIndex {
-    if (_autoMikoAvatarIndex >= 1 && _autoMikoAvatarIndex <= 8) {
-      return _autoMikoAvatarIndex;
-    }
-    int resolved = 1;
-    for (final (cgId, avatarIndex) in mikoAvatarCgMilestones) {
-      if (_unlockedGallery.contains(cgId)) {
-        resolved = avatarIndex;
-      }
-    }
-    return resolved;
+  String? _playerName;
+  String? get playerName => _playerName;
+  bool _disposed = false;
+  Future<void> setPlayerName(String name) async {
+    if (name.trim().isEmpty) return;
+    await _storage.savePlayerName(name.trim());
+    _playerName = name.trim();
+    notifyListeners();
   }
 
-  Future<void> _maybeSwitchMikoAvatarForCg(String imageId) async {
-    if (imageId.isEmpty) return;
-    for (final (cgId, avatarIndex) in mikoAvatarCgMilestones) {
-      if (cgId == imageId) {
-        if (_autoMikoAvatarIndex != avatarIndex) {
-          _autoMikoAvatarIndex = avatarIndex;
-          await _storage.saveAutoMikoAvatar(avatarIndex);
-          _emitBanner('Miko 更换了新头像');
-        }
-        return;
+  Future<void> _loadSystemPlayerName() async {
+    final name = await _systemName();
+    if (_disposed || name == null || _playerName != null) return;
+    _playerName = name;
+    notifyListeners();
+  }
+
+  Future<String?> _systemName() async {
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return null;
+    try {
+      final name = (await const MethodChannel(
+        'yishijie/profile',
+      ).invokeMethod<String>('userName'))?.trim();
+      if (name == null ||
+          {'', 'Owner', 'User', '机主', '用户', '所有者', '主人'}.contains(name)) {
+        return null;
       }
+      return name;
+    } on MissingPluginException {
+      return null;
+    } on PlatformException {
+      return null;
     }
+  }
+
+  String? _playerAvatar;
+  String? get playerAvatar => _playerAvatar;
+  Future<void> setPlayerAvatar(String? value) async {
+    await _storage.savePlayerAvatar(value);
+    _playerAvatar = value;
+    notifyListeners();
   }
 
   /// True once Miko reveals her identity in Chapter 1 (or in later chapters),
@@ -415,7 +601,7 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
         _settings.mikoAvatarIndex <= 8) {
       return _settings.mikoAvatarIndex;
     }
-    return autoMikoAvatarIndex;
+    return 1;
   }
 
   int? _waitResumeAtMs;
@@ -455,8 +641,8 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
   int get signalDropSeq => _signalDropSeq;
   int get signalDropFrom => _signalDropFrom;
   int get signalDropTo => _signalDropTo;
-  int _ch1ClearNoticeSeq = 0;
-  int get ch1ClearNoticeSeq => _ch1ClearNoticeSeq;
+  int _ch2ClearNoticeSeq = 0;
+  int get ch2ClearNoticeSeq => _ch2ClearNoticeSeq;
 
   bool _reachedBe = false;
   bool get reachedBe => _reachedBe;
@@ -570,6 +756,8 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
   void _rebuildDictionaryIndex() {
     final merged = <DictionaryEntry>[..._baseDictionary, ..._customDictionary];
     _dictionary = merged;
+    _cachedDictChapterId = null;
+    _cachedChapterDict = const [];
     _dictByTerm
       ..clear()
       ..addEntries(merged.map((d) => MapEntry(d.term, d)));
@@ -710,14 +898,31 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
 
   String exportSaveCode() => _storage.exportSaveCode();
 
+  Uint8List exportSaveJsonBytes() => _storage.exportSaveJsonBytes();
+
+  Future<Uint8List> exportSaveZipBytes() => _storage.exportSaveZipBytes();
+
+  Future<SaveBackupPreview> inspectSaveBytes(Uint8List bytes) =>
+      _storage.inspectSaveBytes(bytes);
+
+  Future<int> importSaveBytes(Uint8List bytes) async {
+    final chapterCount = await _storage.importSaveBytes(bytes);
+    return _reloadAfterImport(chapterCount);
+  }
+
   Future<int> importSaveCode(String rawCode) async {
     final chapterCount = await _storage.importSaveCode(rawCode);
+    return _reloadAfterImport(chapterCount);
+  }
+
+  Future<int> _reloadAfterImport(int chapterCount) async {
     _settings = _storage.loadSettings();
     _unlockedDict = _storage.loadUnlockedDictionary();
     _unlockedGallery = _storage.loadUnlockedGallery();
     _completedChapters = _storage.loadCompletedChapters();
     _moments = _storage.loadMoments();
     _seenMoments = _storage.loadSeenMoments();
+    await _migrateLegacyMediaAssets();
     _signalBars = _storage.loadSignalBars(defaultBars: maxSignalBars);
     _globalVariables
       ..clear()
@@ -728,10 +933,11 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
     _customDictionary = _storage.loadCustomDictionary();
     _rebuildDictionaryIndex();
     _hasUnreadSignalTraces = _storage.hasUnreadSignalTraces();
-    _autoMikoAvatarIndex = _storage.loadAutoMikoAvatar();
     _storyVariables.clear();
 
-    final savedChapterId = _storage.getActiveChapterId(fallback: initialChapterId);
+    final savedChapterId = _storage.getActiveChapterId(
+      fallback: initialChapterId,
+    );
     final target = _chapters.firstWhere(
       (c) =>
           c.id == savedChapterId && (isSignalLocked || isChapterUnlocked(c.id)),
@@ -744,7 +950,11 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
     } else {
       unawaited(_audio.setDeadBgmLocked(false));
       unawaited(
-        _audio.syncBgm(enabled: _settings.bgmEnabled, oldBgm: _settings.oldBgm),
+        _audio.syncBgm(
+          enabled: _settings.bgmEnabled,
+          oldBgm: _settings.oldBgm,
+          volume: _settings.bgmVolume,
+        ),
       );
     }
     _emitBanner('聊天记录已恢复（含 $chapterCount 段通讯记录）');
@@ -762,6 +972,7 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
   int get choiceTotalTimeoutSec => _choiceTotalTimeoutSec;
 
   void _stopChoiceTimer() {
+    _fieldTimer?.cancel();
     _choiceTimer?.cancel();
     _choiceTimer = null;
     _choiceDeadlineMs = null;
@@ -810,7 +1021,7 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
     await _notifications.showMessageNotification(
       title: title,
       body: body,
-      playSound: _settings.sfxEnabled,
+      playSound: _settings.notifyEnabled,
     );
   }
 
@@ -864,24 +1075,56 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
     _signalDropFrom = prev;
     _signalDropTo = _signalBars;
     _signalDropSeq++;
-    unawaited(_audio.playSignalDrop(enabled: _settings.sfxEnabled));
+    unawaited(
+      _audio.playSignalDrop(
+        enabled: _settings.notifyEnabled,
+        volume: _settings.notifyVolume,
+      ),
+    );
     notifyListeners();
   }
 
   @override
   Future<void> controlAudio(String actionType, String param) async {
     if (actionType == 'bgm_stop') {
-      unawaited(_audio.syncBgm(enabled: false, oldBgm: _settings.oldBgm));
+      unawaited(
+        _audio.syncBgm(
+          enabled: false,
+          oldBgm: _settings.oldBgm,
+          volume: 0.0,
+        ),
+      );
     } else if (actionType == 'bgm_play') {
       final useOld = param == 'oldBgm';
-      unawaited(_audio.syncBgm(enabled: _settings.bgmEnabled, oldBgm: useOld));
+      unawaited(
+        _audio.syncBgm(
+          enabled: _settings.bgmEnabled,
+          oldBgm: useOld,
+          volume: _settings.bgmVolume,
+        ),
+      );
     } else if (actionType == 'sfx') {
       if (param == 'signal_drop') {
-        unawaited(_audio.playSignalDrop(enabled: _settings.sfxEnabled));
+        unawaited(
+          _audio.playSignalDrop(
+            enabled: _settings.notifyEnabled,
+            volume: _settings.notifyVolume,
+          ),
+        );
       } else if (param == 'signal_zero') {
-        unawaited(_audio.playSignalZero(enabled: _settings.sfxEnabled));
+        unawaited(
+          _audio.playSignalZero(
+            enabled: _settings.notifyEnabled,
+            volume: _settings.notifyVolume,
+          ),
+        );
       } else {
-        unawaited(_audio.playMessageNotify(enabled: _settings.sfxEnabled));
+        unawaited(
+          _audio.playMessageNotify(
+            enabled: _settings.notifyEnabled,
+            volume: _settings.notifyVolume,
+          ),
+        );
       }
     }
   }
@@ -894,9 +1137,39 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
     notifyListeners();
   }
 
-  Future<void> init() async {
+  bool _launchPending = false;
+
+  void startLaunchScan() {
+    if (!_launchPending || !_settings.sfxEnabled) return;
+    final scan = hasSeenLaunch ? 'short' : 'full';
+    unawaited(
+      _audio.playLaunchEffect(
+        isSignalLocked ? '${scan}_lost' : scan,
+        volume: _settings.sfxVolume,
+      ),
+    );
+  }
+
+  void finishLaunchAudio() {
+    if (!_launchPending) return;
+    _launchPending = false;
+    unawaited(_audio.finishLaunch());
+  }
+
+  Future<void> init({bool withLaunch = false}) async {
     if (_initialized) return;
+    _launchPending = withLaunch && !isDraftPlaytest;
+    if (_launchPending) _audio.beginLaunch();
     await _storage.init();
+    _playerAvatar = _storage.playerAvatar;
+    _playerName = _storage.playerName;
+    if (_playerName == null) {
+      unawaited(_loadSystemPlayerName());
+    }
+    _settings = _storage.loadSettings();
+    if (_launchPending && _settings.sfxEnabled) {
+      unawaited(_audio.playLaunchEffect('sweep', volume: _settings.sfxVolume));
+    }
     await _notifications.init();
     _chapters = await _repo.loadManifest();
     _baseDictionary = await _repo.loadDictionary();
@@ -904,19 +1177,18 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
     _rebuildDictionaryIndex();
     _gallery = await _repo.loadGallery();
 
-    _settings = _storage.loadSettings();
     _unlockedDict = _storage.loadUnlockedDictionary();
     _unlockedGallery = _storage.loadUnlockedGallery();
     _completedChapters = _storage.loadCompletedChapters();
     _moments = _storage.loadMoments();
     _seenMoments = _storage.loadSeenMoments();
+    await _migrateLegacyMediaAssets();
     _signalBars = _storage.loadSignalBars(defaultBars: maxSignalBars);
     _globalVariables
       ..clear()
       ..addAll(_storage.loadGlobalVariables());
     _signalTraces = _storage.loadSignalTraces();
     _hasUnreadSignalTraces = _storage.hasUnreadSignalTraces();
-    _autoMikoAvatarIndex = _storage.loadAutoMikoAvatar();
     _customCharacters = _storage.loadCustomCharacters();
     _customImages = _storage.loadCustomImages();
 
@@ -937,7 +1209,11 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
       unawaited(_audio.setDeadBgmLocked(true));
     } else {
       unawaited(
-        _audio.syncBgm(enabled: _settings.bgmEnabled, oldBgm: _settings.oldBgm),
+        _audio.syncBgm(
+          enabled: _settings.bgmEnabled,
+          oldBgm: _settings.oldBgm,
+          volume: _settings.bgmVolume,
+        ),
       );
     }
   }
@@ -947,9 +1223,13 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
   List<DictionaryEntry> dictionaryForCurrentChapter() {
     final cid = _activeChapter?.id;
     if (cid == null) return const [];
-    return _dictionary
+    if (_cachedDictChapterId == cid) return _cachedChapterDict;
+    final list = _dictionary
         .where((d) => d.chapterId == cid || d.chapterId.isEmpty)
         .toList(growable: false);
+    _cachedDictChapterId = cid;
+    _cachedChapterDict = list;
+    return list;
   }
 
   bool isChapterUnlocked(String chapterId) {
@@ -992,7 +1272,12 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
     final trimmed = playerText.trim();
     if (trimmed.isEmpty) return;
 
-    unawaited(_audio.playMessageSend(enabled: _settings.sfxEnabled));
+    unawaited(
+      _audio.playMessageSend(
+        enabled: _settings.sfxEnabled,
+        volume: _settings.sfxVolume,
+      ),
+    );
 
     final cur = _moments[idx];
     if (cur.comments.any((c) => c.author == '我')) return;
@@ -1131,6 +1416,7 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
           _audio.syncBgm(
             enabled: _settings.bgmEnabled,
             oldBgm: _settings.oldBgm,
+            volume: _settings.bgmVolume,
           ),
         );
       }
@@ -1144,9 +1430,33 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
     }
 
     final saved = restart ? null : _storage.loadChapterSave(meta.id);
+    final remade = meta.id == 'chapter_01' || meta.id == 'chapter_02';
     if (saved != null) {
-      _messages = List.of(saved.messages);
+      _messages = [
+        for (final msg in saved.messages)
+          if (msg.imageId == 'S2-01' || msg.asset == 'assets/photo/S2-01.webp')
+            ChatMessage(
+              id: msg.id,
+              kind: msg.kind,
+              speaker: msg.speaker,
+              speakerDisplay: msg.speakerDisplay,
+              text: msg.text,
+              asset: 'assets/photo/S2-NEW-02.webp',
+              imageId: 'S2-NEW-02',
+              timestampMs: msg.timestampMs,
+              mediaType: msg.mediaType,
+              effect: msg.effect,
+              fallbackText: msg.fallbackText,
+            )
+          else
+            msg,
+      ];
       _choiceHistory = List.of(saved.choiceHistory);
+      if (remade) {
+        _choiceHistory.removeWhere(
+          (turn) => loaded.nodes[turn.choiceNodeId]?.type != 'choice',
+        );
+      }
       _currentNodeId = saved.currentNodeId;
       _activeContactName = saved.activeContactName;
       _waitResumeAtMs = saved.waitResumeAtMs;
@@ -1180,7 +1490,47 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
       return;
     }
 
+    // A removed scene can leave an older save pointing between two choices.
+    if (saved != null &&
+        !_chapterCompleted &&
+        !_reachedBe &&
+        _currentNodeId != null &&
+        !loaded.nodes.containsKey(_currentNodeId) &&
+        remade &&
+        _legacyOnlineNode(loaded, _currentNodeId!) == null) {
+      if (_choiceHistory.isNotEmpty) {
+        await rewindToLastChoice();
+        return;
+      }
+      final previous = _messages.reversed
+          .map((message) => message.id.replaceFirst(RegExp(r'_\d+$'), ''))
+          .firstWhere(loaded.nodes.containsKey, orElse: () => loaded.entryNode);
+      _currentNodeId = loaded.nodes[previous]?.next ?? previous;
+      _emitBanner('剧情已更新，已接回最近的通讯');
+    }
+
     _resumeStoryOrChoice(token);
+  }
+
+  // Retain the original offline deadline and online bubble for pre-remake saves.
+  StoryNode? _legacyOnlineNode(StoryGraph story, String id) {
+    if (story.id != 'chapter_02') return null;
+    final next = switch (id) {
+      'n_0857' => 'ch2_d2_rm_lookup',
+      'n_1052' || 'n_1057' => 'ch2_d2_r2_shift_arrive',
+      'n_1247' => 'ch2_d2_shortcut_b2',
+      'n_1931' => 'ch2_d3_wrong_book_2',
+      _ => null,
+    };
+    if (next == null || !story.nodes.containsKey(next)) return null;
+    return StoryNode(
+      id: id,
+      type: 'message',
+      side: 'system',
+      speaker: 'system',
+      text: '对方已上线',
+      next: next,
+    );
   }
 
   void _resumeStoryOrChoice(int token) {
@@ -1190,6 +1540,7 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
       unawaited(_runLoop(token));
     } else {
       _startChoiceTimer(choice, token);
+      _waitForBook(token);
     }
   }
 
@@ -1202,6 +1553,7 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
   Future<void> _commitChoice(
     ChoiceOption? option, {
     StoryNode? timedOut,
+    bool alreadySent = false,
   }) async {
     final choiceNode = pendingChoice;
     if (choiceNode == null) return;
@@ -1215,18 +1567,41 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
     final text = option?.text ?? '未及时回复';
     final sticker = option?.sticker ?? '';
     final suffix = option == null ? 'timeout' : 'reply';
-    _rememberChoice(choiceNode, text);
-    _messages.add(
-      ChatMessage(
-        id: '${choiceNode.id}_${suffix}_${_messages.length}',
-        kind: option == null ? ChatMessageKind.system : ChatMessageKind.right,
-        speaker: option == null ? 'system' : 'player',
-        text: text,
-        asset: sticker,
-        mediaType: sticker.isNotEmpty ? 'sticker' : '',
-        timestampMs: DateTime.now().millisecondsSinceEpoch,
-      ),
-    );
+    if (choiceNode.id == _lookup && libraryCopies.containsKey(text)) {
+      final inbox = _inbox..remove(text);
+      _storyVariables.remove(_inboxKey);
+      final remaining = pendingBooks..remove(text);
+      _storyVariables.remove(_draftKey);
+      _rememberChoice(choiceNode, text);
+      if (text != '00091376' && inbox.isNotEmpty) {
+        _storyVariables[_inboxKey] = inbox;
+      }
+      if (text != '00091376' && remaining.isNotEmpty) {
+        _storyVariables[_draftKey] = remaining;
+      }
+      // Old saves have a choice history but no per-copy marker.
+      if (_choiceHistory
+              .where((e) => e.choiceNodeId == _lookup && e.chosenText == text)
+              .length >
+          1) {
+        _storyVariables['ch2_checked_$text'] = true;
+      }
+    } else {
+      _rememberChoice(choiceNode, text);
+    }
+    if (!alreadySent) {
+      _messages.add(
+        ChatMessage(
+          id: '${choiceNode.id}_${suffix}_${_messages.length}',
+          kind: option == null ? ChatMessageKind.system : ChatMessageKind.right,
+          speaker: option == null ? 'system' : 'player',
+          text: text,
+          asset: sticker,
+          mediaType: sticker.isNotEmpty ? 'sticker' : '',
+          timestampMs: DateTime.now().millisecondsSinceEpoch,
+        ),
+      );
+    }
     if (option == null) {
       _currentNodeId =
           choiceNode.timeoutNext ?? choiceNode.options.lastOrNull?.next;
@@ -1234,7 +1609,14 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
     } else {
       _currentNodeId = option.next;
       _lastSentText = text;
-      unawaited(_audio.playMessageSend(enabled: _settings.sfxEnabled));
+      if (!alreadySent) {
+        unawaited(
+          _audio.playMessageSend(
+            enabled: _settings.sfxEnabled,
+            volume: _settings.sfxVolume,
+          ),
+        );
+      }
     }
     await _persistChapter();
     if (token != _runToken) return;
@@ -1348,15 +1730,208 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
     await _storage.saveSignalBars(_signalBars);
     await _audio.setDeadBgmLocked(false);
     unawaited(
-      _audio.syncBgm(enabled: _settings.bgmEnabled, oldBgm: _settings.oldBgm),
+      _audio.syncBgm(
+        enabled: _settings.bgmEnabled,
+        oldBgm: _settings.oldBgm,
+        volume: _settings.bgmVolume,
+      ),
     );
     _emitBanner('跨次元信号已恢复满格（$maxSignalBars/$maxSignalBars），信道封锁已解除');
     notifyListeners();
   }
 
+  Future<void> _migrateLegacyMediaAssets() async {
+    bool momentsChanged = false;
+    for (int i = 0; i < _moments.length; i++) {
+      final m = _moments[i];
+      if (m.id == 'chapter_02_n_0201' ||
+          m.imageId == 'S2-01' ||
+          m.asset == 'assets/photo/S2-01.webp') {
+        if (m.imageId != 'S2-NEW-02' ||
+            m.asset != 'assets/photo/S2-NEW-02.webp') {
+          _moments[i] = MomentPost(
+            id: m.id,
+            chapterId: m.chapterId,
+            speaker: m.speaker,
+            text: m.text,
+            imageId: 'S2-NEW-02',
+            asset: 'assets/photo/S2-NEW-02.webp',
+            timestampMs: m.timestampMs,
+            liked: m.liked,
+            comments: m.comments,
+          );
+          momentsChanged = true;
+        }
+      }
+    }
+    if (momentsChanged) {
+      await _storage.saveMoments(_moments);
+    }
+    if (_unlockedGallery.remove('S2-01')) {
+      _unlockedGallery.add('S2-NEW-02');
+      await _storage.saveUnlockedGallery(_unlockedGallery);
+    }
+  }
+
+  List<StoryNode> _orderedMomentsInStory(
+    StoryGraph story, {
+    String? beforeNodeId,
+  }) {
+    final nodes = story.nodes;
+    if (story.entryNode.isEmpty || !nodes.containsKey(story.entryNode)) {
+      return const [];
+    }
+    final dist = <String, int>{story.entryNode: 0};
+    final predecessors = <String, List<String>>{};
+    final queue = <String>[story.entryNode];
+    for (int i = 0; i < queue.length; i++) {
+      final u = queue[i];
+      // Do not expand past targetNodeId so downstream cycles cannot leak back.
+      if (beforeNodeId != null && u == beforeNodeId) continue;
+      final node = nodes[u];
+      if (node == null) continue;
+      final outgoing = <String>[
+        if (node.next != null) node.next!,
+        if (node.trueNext != null) node.trueNext!,
+        if (node.falseNext != null) node.falseNext!,
+        if (node.timeoutNext != null) node.timeoutNext!,
+        for (final opt in node.options)
+          if (opt.next != null && opt.next!.isNotEmpty) opt.next!,
+      ];
+      for (final v in outgoing) {
+        if (!nodes.containsKey(v)) continue;
+        (predecessors[v] ??= []).add(u);
+        if (!dist.containsKey(v)) {
+          dist[v] = dist[u]! + 1;
+          queue.add(v);
+        }
+      }
+    }
+
+    Set<String>? ancestors;
+    if (beforeNodeId != null) {
+      if (!nodes.containsKey(beforeNodeId)) return const [];
+      ancestors = <String>{beforeNodeId};
+      final backQueue = <String>[beforeNodeId];
+      for (int i = 0; i < backQueue.length; i++) {
+        final v = backQueue[i];
+        for (final u in predecessors[v] ?? const <String>[]) {
+          if (ancestors.add(u)) {
+            backQueue.add(u);
+          }
+        }
+      }
+    }
+
+    final result = <StoryNode>[];
+    for (final node in nodes.values) {
+      if (node.type != 'moment') continue;
+      if (!dist.containsKey(node.id)) continue;
+      if (beforeNodeId != null) {
+        if (node.id == beforeNodeId || !ancestors!.contains(node.id)) continue;
+      }
+      result.add(node);
+    }
+    result.sort((a, b) {
+      final cmp = dist[a.id]!.compareTo(dist[b.id]!);
+      return cmp != 0 ? cmp : a.id.compareTo(b.id);
+    });
+    return result;
+  }
+
+  Future<void> _unlockPrecedingMoments(
+    StoryGraph story,
+    String targetNodeId,
+    int token,
+  ) async {
+    final pending = <(String chapterId, StoryNode node)>[];
+
+    // 1. All moments from earlier chapters in story order (skipping test_sandbox)
+    if (story.id != 'test_sandbox') {
+      final currentIdx = _chapters.indexWhere((c) => c.id == story.id);
+      if (currentIdx > 0) {
+        for (int i = 0; i < currentIdx; i++) {
+          final prevMeta = _chapters[i];
+          if (prevMeta.id == 'test_sandbox') continue;
+          try {
+            final prevStory = await _repo.loadStory(prevMeta);
+            if (token != _runToken) return;
+            for (final node in _orderedMomentsInStory(prevStory)) {
+              pending.add((prevMeta.id, node));
+            }
+          } catch (_) {
+            // Skip unavailable chapters in partial draft/test repositories.
+          }
+        }
+      }
+    }
+
+    // 2. All moments strictly before targetNodeId in the current chapter
+    for (final node in _orderedMomentsInStory(story, beforeNodeId: targetNodeId)) {
+      pending.add((story.id, node));
+    }
+
+    if (pending.isEmpty) return;
+
+    bool galleryChanged = false;
+    bool momentsChanged = false;
+    int ts = DateTime.now().millisecondsSinceEpoch;
+
+    for (final (chapterId, node) in pending) {
+      if (node.imageId.isNotEmpty && node.asset.isNotEmpty) {
+        if (_unlockedGallery.add(node.imageId)) {
+          galleryChanged = true;
+        }
+      }
+      final postId = '${chapterId}_${node.id}';
+      final index = _moments.indexWhere((m) => m.id == postId);
+      final previous = index < 0 ? null : _moments[index];
+      final duplicate = previous == null &&
+          _moments.any(
+            (m) => m.imageId == node.imageId && m.text == node.text,
+          );
+      if (!duplicate &&
+          (previous == null ||
+              previous.imageId != node.imageId ||
+              previous.asset != node.asset ||
+              previous.text != node.text)) {
+        final post = MomentPost(
+          id: postId,
+          chapterId: chapterId,
+          speaker: node.speaker,
+          text: node.text,
+          imageId: node.imageId,
+          asset: node.asset,
+          timestampMs: previous?.timestampMs ?? ts++,
+          liked: previous?.liked ?? false,
+          comments: previous?.comments ?? const [],
+        );
+        if (previous == null) {
+          _moments.insert(0, post);
+        } else {
+          _moments[index] = post;
+        }
+        momentsChanged = true;
+      }
+    }
+
+    if (galleryChanged) {
+      await _storage.saveUnlockedGallery(_unlockedGallery);
+      if (token != _runToken) return;
+    }
+    if (momentsChanged) {
+      await _storage.saveMoments(_moments);
+      if (token != _runToken) return;
+    }
+  }
+
   Future<void> jumpToDay(DayMarker day) async {
-    if (_story == null) return;
+    final story = _story;
+    if (story == null) return;
     final token = _interruptPlayback();
+
+    await _unlockPrecedingMoments(story, day.nodeId, token);
+    if (token != _runToken) return;
 
     _messages = [
       ChatMessage(
@@ -1392,6 +1967,9 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
     if (story == null || !story.nodes.containsKey(nodeId)) return;
 
     final token = _interruptPlayback();
+
+    await _unlockPrecedingMoments(story, nodeId, token);
+    if (token != _runToken) return;
 
     final nowMs = DateTime.now().millisecondsSinceEpoch;
     final builtMessages = <ChatMessage>[
@@ -1471,27 +2049,62 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
     unawaited(_runLoop(token));
   }
 
+  void warmUpKeySfx() {
+    if (!_settings.sfxEnabled) return;
+    try {
+      unawaited(_audio.warmUpKeySfx(enabled: true));
+    } catch (_) {}
+  }
+
   Future<void> playKeyClick() async {
-    await _audio.playKeyTap(enabled: _settings.sfxEnabled);
+    await _audio.playKeyTap(
+      enabled: _settings.sfxEnabled,
+      volume: _settings.sfxVolume,
+    );
   }
 
   Future<void> playKeyDelete() async {
-    await _audio.playKeyDelete(enabled: _settings.sfxEnabled);
+    await _audio.playKeyDelete(
+      enabled: _settings.sfxEnabled,
+      volume: _settings.sfxVolume,
+    );
+  }
+
+  Future<void> previewNotifySound() async {
+    await _audio.playMessageNotify(
+      enabled: _settings.notifyEnabled,
+      volume: _settings.notifyVolume,
+    );
+  }
+
+  Future<void> previewSfxSound() async {
+    await _audio.playMessageSend(
+      enabled: _settings.sfxEnabled,
+      volume: _settings.sfxVolume,
+    );
   }
 
   Future<void> playVoice(String assetPath) async {
     if (!_settings.voiceEnabled) {
-      _emitBanner('语音已关闭，可在设置中开启');
+      _emitBanner('角色语音已静音，可在设置中调大音量');
       return;
     }
-    await _audio.playVoice(assetPath, enabled: true);
+    await _audio.playVoice(
+      assetPath,
+      enabled: true,
+      volume: _settings.voiceVolume,
+    );
   }
 
   Future<void> updateSettings(AppSettings next) async {
     final fastTurnedOn = !_settings.fastMode && next.fastMode;
     _settings = next;
     await _storage.saveSettings(next);
-    await _audio.syncBgm(enabled: next.bgmEnabled, oldBgm: next.oldBgm);
+    await _audio.syncBgm(
+      enabled: next.bgmEnabled,
+      oldBgm: next.oldBgm,
+      volume: next.bgmVolume,
+    );
     notifyListeners();
     if (fastTurnedOn && isWaiting) {
       await skipCurrentWait();
@@ -1535,7 +2148,6 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
     _storyVariables.clear();
     _signalTraces = [];
     _hasUnreadSignalTraces = false;
-    _autoMikoAvatarIndex = 0;
     _customCharacters = [];
     _customImages = [];
     _unreadChatCount = 0;
@@ -1545,7 +2157,11 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
     }
     unawaited(_audio.setDeadBgmLocked(false));
     unawaited(
-      _audio.syncBgm(enabled: _settings.bgmEnabled, oldBgm: _settings.oldBgm),
+      _audio.syncBgm(
+        enabled: _settings.bgmEnabled,
+        oldBgm: _settings.oldBgm,
+        volume: _settings.bgmVolume,
+      ),
     );
     _emitBanner('已完全重置全部数据，从零开始第一章');
     notifyListeners();
@@ -1586,7 +2202,9 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
     if (story == null) return;
 
     while (token == _runToken && _currentNodeId != null) {
-      final node = story.nodes[_currentNodeId!];
+      final node =
+          story.nodes[_currentNodeId!] ??
+          _legacyOnlineNode(story, _currentNodeId!);
       if (node == null) {
         _currentNodeId = null;
         break;
@@ -1620,6 +2238,12 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
               await _sleepMs(token, _computeInterMessagePauseMs(_lastSentText));
               if (token != _runToken) return;
             }
+            // A queued copy makes the optional follow-up redundant.
+            final optionalPrompt = node.id == 'ch2_b_pend_4';
+            if (optionalPrompt && _inbox.isNotEmpty) {
+              _currentNodeId = _lookup;
+              continue;
+            }
             _typingSpeaker = node.speaker.isNotEmpty ? node.speaker : 'miko';
             _isTyping = true;
             notifyListeners();
@@ -1627,6 +2251,10 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
             await _sleepMs(token, delayMs);
             if (token != _runToken) return;
             _isTyping = false;
+            if (optionalPrompt && _inbox.isNotEmpty) {
+              _currentNodeId = _lookup;
+              continue;
+            }
             _lastSentText = node.text;
             _messages.add(
               ChatMessage(
@@ -1753,10 +2381,6 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
               _emitBanner('已保存影像至聊天相册');
             }
           }
-          if (node.imageId.isNotEmpty) {
-            await _maybeSwitchMikoAvatarForCg(node.imageId);
-            if (token != _runToken) return;
-          }
           if (node.showInChat) {
             await _sleepMs(token, _settings.typingDelay ? 450 : 100);
             if (token != _runToken) return;
@@ -1797,31 +2421,42 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
           break;
 
         case 'moment':
-          if (node.imageId.isNotEmpty) {
+          // A reserved image ID without an asset is a text placeholder.
+          if (node.imageId.isNotEmpty && node.asset.isNotEmpty) {
             final newlyUnlocked = _unlockedGallery.add(node.imageId);
             if (newlyUnlocked) {
               await _storage.saveUnlockedGallery(_unlockedGallery);
               if (token != _runToken) return;
             }
-            await _maybeSwitchMikoAvatarForCg(node.imageId);
-            if (token != _runToken) return;
           }
-          final exists = _moments.any(
+          final postId = '${story.id}_${node.id}';
+          final index = _moments.indexWhere((m) => m.id == postId);
+          final previous = index < 0 ? null : _moments[index];
+          final duplicate = previous == null && _moments.any(
             (m) => m.imageId == node.imageId && m.text == node.text,
           );
-          if (!exists) {
-            _moments.insert(
-              0,
-              MomentPost(
-                id: '${story.id}_${node.id}',
-                chapterId: story.id,
-                speaker: node.speaker,
-                text: node.text,
-                imageId: node.imageId,
-                asset: node.asset,
-                timestampMs: DateTime.now().millisecondsSinceEpoch,
-              ),
+          if (!duplicate &&
+              (previous == null ||
+                  previous.imageId != node.imageId ||
+                  previous.asset != node.asset ||
+                  previous.text != node.text)) {
+            final post = MomentPost(
+              id: postId,
+              chapterId: story.id,
+              speaker: node.speaker,
+              text: node.text,
+              imageId: node.imageId,
+              asset: node.asset,
+              timestampMs: previous?.timestampMs ??
+                  DateTime.now().millisecondsSinceEpoch,
+              liked: previous?.liked ?? false,
+              comments: previous?.comments ?? const [],
             );
+            if (previous == null) {
+              _moments.insert(0, post);
+            } else {
+              _moments[index] = post;
+            }
             await _storage.saveMoments(_moments);
             if (token != _runToken) return;
           }
@@ -1902,6 +2537,13 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
           break;
 
         case 'choice':
+          if (_inbox.isNotEmpty &&
+              (node.id == 'ch2_b_white_q' || node.id == 'ch2_b_pend_q')) {
+            _currentNodeId = node.id == 'ch2_b_white_q'
+                ? 'ch2_b_white_end'
+                : _lookup;
+            continue;
+          }
           unawaited(_reminders.cancel());
           if (node.timeoutSec > 0) {
             _startChoiceTimer(node, token);
@@ -1909,6 +2551,7 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
           await _persistChapter();
           if (token != _runToken) return;
           notifyListeners();
+          _waitForBook(token);
           return;
 
         case 'set_var':
@@ -1956,14 +2599,29 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
             _signalDropTo = _signalBars;
             _signalDropSeq++;
             if (_signalBars > 0) {
-              unawaited(_audio.playSignalDrop(enabled: _settings.sfxEnabled));
+              unawaited(
+                _audio.playSignalDrop(
+                  enabled: _settings.notifyEnabled,
+                  volume: _settings.notifyVolume,
+                ),
+              );
             } else {
               unawaited(_audio.setDeadBgmLocked(true));
-              unawaited(_audio.playSignalZero(enabled: _settings.sfxEnabled));
+              unawaited(
+                _audio.playSignalZero(
+                  enabled: _settings.notifyEnabled,
+                  volume: _settings.notifyVolume,
+                ),
+              );
               final trackIdx = _selectDeadBgmTrack(story.id, node.id);
               Future<void>.delayed(const Duration(milliseconds: 1400), () {
                 if (token == _runToken && isSignalLocked) {
-                  unawaited(_audio.playDeadSignalBgmOnce(trackIdx));
+                  unawaited(
+                    _audio.playDeadSignalBgmOnce(
+                      trackIdx,
+                      volume: _settings.bgmVolume,
+                    ),
+                  );
                 }
               });
             }
@@ -2019,8 +2677,8 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
     }
     final hasNext = nextChapterAfterActive != null;
     _emitBanner(hasNext ? '本次通讯已告一段落 · 检测到新信号接入' : '本次通讯已收录至通讯回忆');
-    if (chapterId == 'chapter_01') {
-      _ch1ClearNoticeSeq++;
+    if (chapterId == 'chapter_02') {
+      _ch2ClearNoticeSeq++;
     }
     await _persistChapter();
     if (token != _runToken) return;
@@ -2145,6 +2803,7 @@ class GameController extends ChangeNotifier implements StoryRuntimeBridge {
 
   @override
   void dispose() {
+    _disposed = true;
     _runToken++;
     _resetEffects();
     _stopWaitTicker();

@@ -17,14 +17,21 @@ class _SilentAudio implements AudioService {
   Future<void> syncBgm({
     required bool enabled,
     required bool oldBgm,
+    double volume = 1.0,
     bool allowRetry = true,
   }) async {}
 
   @override
-  Future<void> playMessageSend({required bool enabled}) async {}
+  Future<void> playMessageSend({
+    required bool enabled,
+    double volume = 1.0,
+  }) async {}
 
   @override
-  Future<void> playMessageNotify({required bool enabled}) async {}
+  Future<void> playMessageNotify({
+    required bool enabled,
+    double volume = 1.0,
+  }) async {}
 
   @override
   Future<void> setDeadBgmLocked(bool locked) async {}

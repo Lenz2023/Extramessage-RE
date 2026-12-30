@@ -1,3 +1,7 @@
+import 'widgets/player_avatar.dart';
+import 'character_page.dart';
+import '../models/library_catalog.dart';
+import 'widgets/library_panel.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -26,22 +30,46 @@ class ChatPage extends StatefulWidget {
   State<ChatPage> createState() => _ChatPageState();
 }
 
+/// Isolated IME draft state so rapid typing and cursor blinking never rebuild
+/// the ChatPage Scaffold, AppBar, or chat message ListView.
+class _ImeController extends ChangeNotifier {
+  int optionIndex = 0;
+  int typedChars = 0;
+  bool imeOpen = false;
+  final Set<int> discoveredOptions = <int>{};
+  final Set<int> fullyTypedOptions = <int>{};
+
+  void resetSilently({required bool open}) {
+    optionIndex = 0;
+    typedChars = 0;
+    imeOpen = open;
+    discoveredOptions.clear();
+    fullyTypedOptions.clear();
+  }
+
+  void setOpen(bool open) {
+    if (imeOpen == open) return;
+    imeOpen = open;
+    notifyListeners();
+  }
+
+  void notify() => notifyListeners();
+}
+
 class _ChatPageState extends State<ChatPage> {
-  final ScrollController _scrollController = ScrollController();
+  final ScrollController _scrollController = ScrollController(
+    keepScrollOffset: false,
+  );
   final FocusNode _keyboardFocusNode = FocusNode();
 
   int _lastItemCount = 0;
   int _lastSignalDropSeq = -1;
-  int _lastCh1ClearNoticeSeq = -1;
+  int _lastCh2ClearNoticeSeq = -1;
 
-  // Built-in IME state for the active choice node
+  // Built-in IME state for the active choice node (isolated from ChatPage build)
   String? _activeChoiceNodeId;
-  int _optionIndex = 0;
-  int _typedLength = 0;
-  bool _imeOpen = false;
-  bool _cursorVisible = true;
-  final Set<int> _discoveredOptions = {};
-  final Set<int> _fullyTypedOptions = {};
+  final _ImeController _ime = _ImeController();
+  final ValueNotifier<bool> _cursorNotifier = ValueNotifier<bool>(true);
   Timer? _cursorTimer;
 
   GameController? _gameRef;
@@ -53,13 +81,14 @@ class _ChatPageState extends State<ChatPage> {
       if (!mounted) return;
       _gameRef = context.read<GameController>();
       _lastSignalDropSeq = _gameRef?.signalDropSeq ?? 0;
-      _lastCh1ClearNoticeSeq = _gameRef?.ch1ClearNoticeSeq ?? 0;
+      _lastCh2ClearNoticeSeq = _gameRef?.ch2ClearNoticeSeq ?? 0;
       _gameRef?.setChatPageOpen(true);
+      _gameRef?.warmUpKeySfx();
     });
     _cursorTimer = Timer.periodic(const Duration(milliseconds: 520), (_) {
       if (!mounted) return;
-      if (_imeOpen || _typedLength > 0) {
-        setState(() => _cursorVisible = !_cursorVisible);
+      if (_ime.imeOpen || _ime.typedChars > 0) {
+        _cursorNotifier.value = !_cursorNotifier.value;
       }
     });
   }
@@ -68,37 +97,37 @@ class _ChatPageState extends State<ChatPage> {
   void dispose() {
     _gameRef?.setChatPageOpen(false);
     _cursorTimer?.cancel();
+    _ime.dispose();
+    _cursorNotifier.dispose();
     _keyboardFocusNode.dispose();
     _scrollController.dispose();
     super.dispose();
   }
 
-  void _syncChoiceState(StoryNode? choice) {
+  void _syncChoiceState(GameController game, StoryNode? choice) {
     final nextId = choice?.id;
     if (nextId == _activeChoiceNodeId) return;
     _activeChoiceNodeId = nextId;
-    _optionIndex = 0;
-    _typedLength = 0;
-    _discoveredOptions.clear();
-    _fullyTypedOptions.clear();
+    _ime.resetSilently(
+      open: choice != null && choice.id != 'ch2_b_title_choice',
+    );
     if (choice != null) {
-      _imeOpen = true;
+      game.warmUpKeySfx();
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) {
           _keyboardFocusNode.requestFocus();
           _scrollToBottom();
         }
       });
-    } else {
-      _imeOpen = false;
     }
   }
 
   void _scrollToBottom() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!_scrollController.hasClients) return;
+      if (!mounted || !_scrollController.hasClients) return;
+      if (_scrollController.offset == 0) return;
       _scrollController.animateTo(
-        _scrollController.position.maxScrollExtent,
+        0,
         duration: const Duration(milliseconds: 220),
         curve: Curves.easeOutCubic,
       );
@@ -107,80 +136,79 @@ class _ChatPageState extends State<ChatPage> {
 
   void _onAnyCharKey(GameController game, StoryNode choice) {
     if (choice.options.isEmpty) return;
-    final currentText = choice.options[_optionIndex].text;
-    if (_typedLength >= currentText.length) {
-      // Already full; gentle audio cue
+    final optIdx = _ime.optionIndex.clamp(0, choice.options.length - 1);
+    final totalChars = choice.options[optIdx].text.characters.length;
+    if (_ime.typedChars >= totalChars) {
       return;
     }
-    game.playKeyClick();
+    unawaited(game.playKeyClick());
     // Smart chunking: 1 char for short replies, 2 chars for longer ones so typing feels snappy
-    final step = currentText.length <= 8 ? 1 : 2;
-    setState(() {
-      _imeOpen = true;
-      _cursorVisible = true;
-      _typedLength = math.min(currentText.length, _typedLength + step);
-      _discoveredOptions.add(_optionIndex);
-      if (_typedLength >= currentText.length) {
-        _fullyTypedOptions.add(_optionIndex);
-      }
-    });
+    final step = totalChars <= 8 ? 1 : 2;
+    _ime.imeOpen = true;
+    _ime.optionIndex = optIdx;
+    _ime.typedChars = math.min(totalChars, _ime.typedChars + step);
+    _ime.discoveredOptions.add(optIdx);
+    if (_ime.typedChars >= totalChars) {
+      _ime.fullyTypedOptions.add(optIdx);
+    }
+    _cursorNotifier.value = true;
+    _ime.notify();
   }
 
   void _onBackspace(GameController game, StoryNode choice) {
     if (choice.options.isEmpty) return;
-    game.playKeyDelete();
-    if (_typedLength > 0) {
-      final currentText = choice.options[_optionIndex].text;
-      final step = currentText.length <= 8 ? 1 : 2;
-      final nextLen = math.max(0, _typedLength - step);
-      setState(() {
-        _cursorVisible = true;
-        _typedLength = nextLen;
-        // The moment the input box is cleared back to empty, switch to the next option!
-        if (_typedLength == 0 && choice.options.length > 1) {
-          _optionIndex = (_optionIndex + 1) % choice.options.length;
-        }
-      });
+    unawaited(game.playKeyDelete());
+    final optIdx = _ime.optionIndex.clamp(0, choice.options.length - 1);
+    if (_ime.typedChars > 0) {
+      final totalChars = choice.options[optIdx].text.characters.length;
+      final step = totalChars <= 8 ? 1 : 2;
+      _ime.typedChars = math.max(0, _ime.typedChars - step);
+      // The moment the input box is cleared back to empty, switch to the next option!
+      if (_ime.typedChars == 0 && choice.options.length > 1) {
+        _ime.optionIndex = (optIdx + 1) % choice.options.length;
+      }
+      _cursorNotifier.value = true;
+      _ime.notify();
     } else if (choice.options.length > 1) {
       // Pressing backspace when already empty also cycles to next option
-      setState(() {
-        _cursorVisible = true;
-        _optionIndex = (_optionIndex + 1) % choice.options.length;
-      });
+      _ime.optionIndex = (optIdx + 1) % choice.options.length;
+      _cursorNotifier.value = true;
+      _ime.notify();
     }
   }
 
   void _onClearAndSwitch(GameController game, StoryNode choice) {
     if (choice.options.isEmpty) return;
-    game.playKeyDelete();
-    setState(() {
-      _imeOpen = true;
-      _cursorVisible = true;
-      _typedLength = 0;
-      if (choice.options.length > 1) {
-        _optionIndex = (_optionIndex + 1) % choice.options.length;
-      }
-    });
+    unawaited(game.playKeyDelete());
+    final optIdx = _ime.optionIndex.clamp(0, choice.options.length - 1);
+    _ime.imeOpen = true;
+    _ime.typedChars = 0;
+    if (choice.options.length > 1) {
+      _ime.optionIndex = (optIdx + 1) % choice.options.length;
+    }
+    _cursorNotifier.value = true;
+    _ime.notify();
   }
 
   void _onSendOrComplete(GameController game, StoryNode choice) {
     if (choice.options.isEmpty) return;
-    final opt = choice.options[_optionIndex];
-    if (_typedLength < opt.text.length) {
+    final optIdx = _ime.optionIndex.clamp(0, choice.options.length - 1);
+    final opt = choice.options[optIdx];
+    final totalChars = opt.text.characters.length;
+    if (_ime.typedChars < totalChars) {
       // First press completes the rest of the reply so player always sees full text before sending
-      game.playKeyClick();
-      setState(() {
-        _typedLength = opt.text.length;
-        _discoveredOptions.add(_optionIndex);
-        _fullyTypedOptions.add(_optionIndex);
-      });
+      unawaited(game.playKeyClick());
+      _ime.typedChars = totalChars;
+      _ime.discoveredOptions.add(optIdx);
+      _ime.fullyTypedOptions.add(optIdx);
+      _cursorNotifier.value = true;
+      _ime.notify();
       return;
     }
     // Full reply typed -> send!
-    setState(() {
-      _typedLength = 0;
-      _imeOpen = false;
-    });
+    _ime.typedChars = 0;
+    _ime.imeOpen = false;
+    _ime.notify();
     game.selectChoice(opt);
   }
 
@@ -197,7 +225,7 @@ class _ChatPageState extends State<ChatPage> {
     }
     if (key == LogicalKeyboardKey.enter ||
         key == LogicalKeyboardKey.numpadEnter) {
-      if (_typedLength > 0) {
+      if (_ime.typedChars > 0) {
         _onSendOrComplete(game, choice);
       } else {
         _onAnyCharKey(game, choice);
@@ -205,7 +233,7 @@ class _ChatPageState extends State<ChatPage> {
       return;
     }
     if (key == LogicalKeyboardKey.escape) {
-      if (_imeOpen) setState(() => _imeOpen = false);
+      _ime.setOpen(false);
       return;
     }
     if (key == LogicalKeyboardKey.tab) {
@@ -278,8 +306,11 @@ class _ChatPageState extends State<ChatPage> {
           children: [
             Row(
               children: [
-                const Icon(Icons.menu_book_rounded,
-                    color: AppTheme.accentBlue, size: 20),
+                const Icon(
+                  Icons.menu_book_rounded,
+                  color: AppTheme.accentBlue,
+                  size: 20,
+                ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
@@ -291,8 +322,10 @@ class _ChatPageState extends State<ChatPage> {
                   ),
                 ),
                 Chip(
-                  label: Text(entry.chapterName,
-                      style: const TextStyle(fontSize: 11)),
+                  label: Text(
+                    entry.chapterName,
+                    style: const TextStyle(fontSize: 11),
+                  ),
                   visualDensity: VisualDensity.compact,
                 ),
               ],
@@ -315,9 +348,9 @@ class _ChatPageState extends State<ChatPage> {
   void _showJumpDaySheet(BuildContext context, GameController game) {
     final days = game.story?.days ?? const <DayMarker>[];
     if (days.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('当前章节没有按天分段标记')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('当前章节没有按天分段标记')));
       return;
     }
     showModalBottomSheet<void>(
@@ -334,7 +367,10 @@ class _ChatPageState extends State<ChatPage> {
           children: [
             Text(
               '${game.activeChapter?.fullTitle ?? ''} · 时间节点',
-              style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600),
+              style: const TextStyle(
+                fontSize: 15.5,
+                fontWeight: FontWeight.w600,
+              ),
             ),
             const SizedBox(height: 12),
             Wrap(
@@ -359,7 +395,7 @@ class _ChatPageState extends State<ChatPage> {
     );
   }
 
-  void _showCh1ClearNoticeDialog() {
+  void _showCh2ClearNoticeDialog() {
     const groupId = '210972202';
     showDialog<void>(
       context: context,
@@ -374,12 +410,15 @@ class _ChatPageState extends State<ChatPage> {
             children: [
               const Row(
                 children: [
-                  Icon(Icons.campaign_outlined,
-                      color: AppTheme.accentCyan, size: 22),
+                  Icon(
+                    Icons.campaign_outlined,
+                    color: AppTheme.accentCyan,
+                    size: 22,
+                  ),
                   SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      '第一章重置版通关说明',
+                      '第二章重置版通关说明',
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
@@ -390,8 +429,8 @@ class _ChatPageState extends State<ChatPage> {
               ),
               const SizedBox(height: 10),
               const Text(
-                '感谢体验《异次元通讯》重置版第一章！\n\n'
-                '目前仅完成了第一章的剧情重构、新分支与演出重置；第二章及后续章节暂时还是原版内容（尚未重置，不过仍可直接继续游玩）。\n\n'
+                '感谢体验《异次元通讯》重置版第一、二章！\n\n'
+                '目前已完成第一、二章的剧情重构、新分支与演出重置；第三章及后续章节暂时还是原版内容（尚未重置，不过仍可直接继续游玩）。\n\n'
                 '欢迎加入同人交流群（群号：$groupId），第一时间查看后续章节重置进度与最新消息！',
                 style: TextStyle(
                   fontSize: 13,
@@ -452,7 +491,7 @@ class _ChatPageState extends State<ChatPage> {
   Widget build(BuildContext context) {
     final game = context.watch<GameController>();
     final choice = game.pendingManualChoice;
-    _syncChoiceState(choice);
+    _syncChoiceState(game, choice);
 
     final messages = game.messages;
     final showTypingBubble = game.isTyping;
@@ -469,7 +508,7 @@ class _ChatPageState extends State<ChatPage> {
       final toBars = game.signalDropTo;
       final onPulse = game.signalFeedbackForCurrentRun();
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (!mounted) return;
+        if (!mounted || toBars <= 0) return; // HomeShell handles fatal drops.
         showSignalDropOverlay(
           context,
           onPulse: onPulse,
@@ -479,12 +518,12 @@ class _ChatPageState extends State<ChatPage> {
       });
     }
 
-    if (_lastCh1ClearNoticeSeq >= 0 &&
-        game.ch1ClearNoticeSeq != _lastCh1ClearNoticeSeq) {
-      _lastCh1ClearNoticeSeq = game.ch1ClearNoticeSeq;
+    if (_lastCh2ClearNoticeSeq >= 0 &&
+        game.ch2ClearNoticeSeq != _lastCh2ClearNoticeSeq) {
+      _lastCh2ClearNoticeSeq = game.ch2ClearNoticeSeq;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
-        _showCh1ClearNoticeDialog();
+        _showCh2ClearNoticeDialog();
       });
     }
 
@@ -534,7 +573,17 @@ class _ChatPageState extends State<ChatPage> {
           ),
           // Left-aligned IM header: Name + green dot "在线 - WiFi"
           title: GestureDetector(
-            onTap: widget.onOpenMoments,
+            onTap: () => openCharacter(
+              context,
+              game.activeContactName,
+              _avatarForSpeaker(
+                game.activeContactName == '未知用户'
+                    ? 'unknown'
+                    : game.activeContactName.toLowerCase(),
+                game,
+              ),
+              null,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
@@ -550,7 +599,8 @@ class _ChatPageState extends State<ChatPage> {
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-                    if (isDev && (game.activeChapter?.title.isNotEmpty ?? false)) ...[
+                    if (isDev &&
+                        (game.activeChapter?.title.isNotEmpty ?? false)) ...[
                       const SizedBox(width: 6),
                       Text(
                         game.activeChapter!.title,
@@ -564,7 +614,9 @@ class _ChatPageState extends State<ChatPage> {
                       const SizedBox(width: 6),
                       Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 6, vertical: 1.5),
+                          horizontal: 6,
+                          vertical: 1.5,
+                        ),
                         decoration: BoxDecoration(
                           color: AppTheme.accentCyan.withValues(alpha: 0.14),
                           borderRadius: BorderRadius.circular(4),
@@ -601,13 +653,16 @@ class _ChatPageState extends State<ChatPage> {
                         color: game.isTyping
                             ? AppTheme.accentBlue
                             : (game.reachedBe || game.isSignalLocked)
-                                ? AppTheme.dangerRed
-                                : AppTheme.textSecondary,
+                            ? AppTheme.dangerRed
+                            : AppTheme.textSecondary,
                       ),
                     ),
                     const SizedBox(width: 7),
-                    SignalBarsIcon(bars: game.signalBars, height: 11,
-                      interference: game.signalInterference),
+                    SignalBarsIcon(
+                      bars: game.signalBars,
+                      height: 11,
+                      interference: game.signalInterference,
+                    ),
                   ],
                 ),
               ],
@@ -661,13 +716,8 @@ class _ChatPageState extends State<ChatPage> {
                   child: Stack(
                     fit: StackFit.expand,
                     children: [
-                      Image.asset(
-                        'assets/images/聊天背景.webp',
-                        fit: BoxFit.cover,
-                      ),
-                      ColoredBox(
-                        color: Colors.black.withValues(alpha: 0.56),
-                      ),
+                      Image.asset('assets/images/聊天背景.webp', fit: BoxFit.cover),
+                      ColoredBox(color: Colors.black.withValues(alpha: 0.56)),
                     ],
                   ),
                 ),
@@ -678,50 +728,80 @@ class _ChatPageState extends State<ChatPage> {
                 Expanded(
                   child: GestureDetector(
                     behavior: HitTestBehavior.translucent,
-                onTap: () {
-                  if (_imeOpen) setState(() => _imeOpen = false);
-                },
-                child: ListView.builder(
-                  controller: _scrollController,
-                  padding: const EdgeInsets.fromLTRB(12, 12, 12, 14),
-                  itemCount: totalItems,
-                  itemBuilder: (context, index) {
-                    if (showTypingBubble && index == messages.length) {
-                      return _TypingIndicatorRow(
-                        avatarAsset:
-                            _avatarForSpeaker(game.typingSpeaker, game),
-                      );
-                    }
-                    final msg = messages[index];
-                    final showTimePill = index == 0 ||
-                        (msg.timestampMs - messages[index - 1].timestampMs) >
-                            180000;
-                    return Column(
-                      children: [
-                        if (showTimePill &&
-                            msg.kind != ChatMessageKind.system &&
-                            msg.timestampMs > 0)
-                          Padding(
-                            padding: const EdgeInsets.only(top: 6, bottom: 12),
-                            child: Text(
-                              _formatClock(msg.timestampMs),
-                              style: const TextStyle(
-                                fontSize: 11.5,
-                                color: AppTheme.textSecondary,
+                    onTap: () {
+                      _ime.setOpen(false);
+                    },
+                    child: RepaintBoundary(
+                      child: Align(
+                        alignment: Alignment.topCenter,
+                        child: ListView.builder(
+                          controller: _scrollController,
+                          // Lay out the newest row first. Use shrinkWrap only for
+                          // short chats (<24 rows) so top alignment stays crisp
+                          // without shrink-wrapping long histories on IME resize.
+                          reverse: true,
+                          shrinkWrap: totalItems < 24,
+                          padding: const EdgeInsets.fromLTRB(12, 12, 12, 14),
+                        itemCount: totalItems,
+                        findChildIndexCallback: (key) {
+                          if (key is! ValueKey<int>) return null;
+                          final index = key.value;
+                          return index < messages.length
+                              ? totalItems - 1 - index
+                              : null;
+                        },
+                        itemBuilder: (context, visualIndex) {
+                          final index = totalItems - 1 - visualIndex;
+                          if (showTypingBubble && index == messages.length) {
+                            return _TypingIndicatorRow(
+                              avatarAsset: _avatarForSpeaker(
+                                game.typingSpeaker,
+                                game,
                               ),
-                            ),
-                          ),
-                        _AnimatedMessageEntry(
-                          key: ValueKey(msg.id),
-                          child: _buildMessageItem(
-                              context, game, msg, chapterDict),
-                        ),
-                      ],
-                    );
-                  },
+                            );
+                          }
+                          final msg = messages[index];
+                          final showTimePill =
+                              index == 0 ||
+                              (msg.timestampMs -
+                                      messages[index - 1].timestampMs) >
+                                  180000;
+                          return Column(
+                            key: ValueKey<int>(index),
+                            children: [
+                              if (showTimePill &&
+                                  msg.kind != ChatMessageKind.system &&
+                                  msg.timestampMs > 0)
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                    top: 6,
+                                    bottom: 12,
+                                  ),
+                                  child: Text(
+                                    _formatClock(msg.timestampMs),
+                                    style: const TextStyle(
+                                      fontSize: 11.5,
+                                      color: AppTheme.textSecondary,
+                                    ),
+                                  ),
+                                ),
+                              _AnimatedMessageEntry(
+                                key: ValueKey(msg.id),
+                                child: _buildMessageItem(
+                                  context,
+                                  game,
+                                  msg,
+                                  chapterDict,
+                                ),
+                              ),
+                            ],
+                          );
+                        },
+                      ),
+                    ),
+                    ),
+                  ),
                 ),
-              ),
-            ),
                 _buildBottomArea(context, game, choice),
               ],
             ),
@@ -786,44 +866,43 @@ class _ChatPageState extends State<ChatPage> {
                       ),
                     )
                   : Container(
-                constraints: const BoxConstraints(maxWidth: 276),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 13, vertical: 10),
-                decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [AppTheme.bubbleRightTop, AppTheme.bubbleRight],
-                  ),
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(14),
-                    topRight: Radius.circular(4),
-                    bottomLeft: Radius.circular(14),
-                    bottomRight: Radius.circular(14),
-                  ),
-                ),
-                child: Text(
-                  msg.text,
-                  style: const TextStyle(
-                    fontSize: 15,
-                    height: 1.42,
-                    color: Colors.white,
-                  ),
-                ),
-              ),
+                      constraints: const BoxConstraints(maxWidth: 276),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 13,
+                        vertical: 10,
+                      ),
+                      decoration: const BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [
+                            AppTheme.bubbleRightTop,
+                            AppTheme.bubbleRight,
+                          ],
+                        ),
+                        borderRadius: BorderRadius.only(
+                          topLeft: Radius.circular(14),
+                          topRight: Radius.circular(4),
+                          bottomLeft: Radius.circular(14),
+                          bottomRight: Radius.circular(14),
+                        ),
+                      ),
+                      child:
+                          msg.id.startsWith('ch2_b_title_choice_reply_') &&
+                              libraryCopies.containsKey(msg.text)
+                          ? LibraryCard(msg.text, game)
+                          : Text(
+                              msg.text,
+                              style: const TextStyle(
+                                fontSize: 15,
+                                height: 1.42,
+                                color: Colors.white,
+                              ),
+                            ),
+                    ),
             ),
             const SizedBox(width: 9),
-            Container(
-              width: 38,
-              height: 38,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: const Color(0xFF242834),
-                border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
-              ),
-              child: const Icon(Icons.person_rounded,
-                  size: 21, color: Colors.white70),
-            ),
+            const PlayerAvatar(38),
           ],
         ),
       );
@@ -836,7 +915,13 @@ class _ChatPageState extends State<ChatPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           GestureDetector(
-            onTap: msg.speaker == 'unknown' ? null : widget.onOpenMoments,
+            onTap: () => openCharacter(
+              context,
+              msg.speakerDisplay.isEmpty ? msg.speaker : msg.speakerDisplay,
+              avatarAsset,
+              null,
+              speaker: msg.speaker,
+            ),
             child: Container(
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
@@ -886,37 +971,12 @@ class _ChatPageState extends State<ChatPage> {
                             ),
                           ),
                         )
-                      : GestureDetector(
+                      : AdaptiveChatPhoto(
+                          source: game.resolveImageSource(msg.asset),
                           onTap: () => openPhotoViewer(
-                              context, game.resolveImageSource(msg.asset), msg.imageId),
-                          child: Container(
-                            width: 200,
-                            height: 267,
-                            decoration: BoxDecoration(
-                              color: const Color(0xFF1B1F2A),
-                              borderRadius: BorderRadius.circular(10),
-                              border: Border.all(
-                                color: Colors.white.withValues(alpha: 0.16),
-                              ),
-                            ),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(10),
-                              child: Stack(
-                                fit: StackFit.expand,
-                                children: [
-                                  const Center(
-                                    child: Icon(Icons.image_outlined,
-                                        size: 28, color: Colors.white24),
-                                  ),
-                                  SmartAssetImage(
-                                    game.resolveImageSource(msg.asset),
-                                    width: 200,
-                                    height: 267,
-                                    fit: BoxFit.cover,
-                                  ),
-                                ],
-                              ),
-                            ),
+                            context,
+                            game.resolveImageSource(msg.asset),
+                            msg.imageId,
                           ),
                         )
                 else if (msg.kind == ChatMessageKind.voice)
@@ -925,7 +985,9 @@ class _ChatPageState extends State<ChatPage> {
                     onTap: () => game.playVoice(msg.asset),
                     child: Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 14, vertical: 10),
+                        horizontal: 14,
+                        vertical: 10,
+                      ),
                       decoration: BoxDecoration(
                         color: AppTheme.bubbleLeft,
                         borderRadius: const BorderRadius.only(
@@ -941,8 +1003,11 @@ class _ChatPageState extends State<ChatPage> {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(Icons.graphic_eq_rounded,
-                              color: AppTheme.accentBlue, size: 20),
+                          const Icon(
+                            Icons.graphic_eq_rounded,
+                            color: AppTheme.accentBlue,
+                            size: 20,
+                          ),
                           const SizedBox(width: 8),
                           Flexible(
                             child: Text(
@@ -958,7 +1023,9 @@ class _ChatPageState extends State<ChatPage> {
                   Container(
                     constraints: const BoxConstraints(maxWidth: 276),
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 13, vertical: 10),
+                      horizontal: 13,
+                      vertical: 10,
+                    ),
                     decoration: const BoxDecoration(
                       color: AppTheme.bubbleLeft,
                       borderRadius: BorderRadius.only(
@@ -978,20 +1045,20 @@ class _ChatPageState extends State<ChatPage> {
                             timestampMs: msg.timestampMs,
                           )
                         : (msg.effect == 'recall'
-                            ? _RecallMessageText(
-                                key: ValueKey('rc_${msg.id}'),
-                                originalText: msg.text,
-                                recalledText: msg.fallbackText.isNotEmpty
-                                    ? msg.fallbackText
-                                    : '${msg.speakerDisplay.isNotEmpty ? msg.speakerDisplay : game.activeContactName} 撤回了一条消息',
-                                timestampMs: msg.timestampMs,
-                              )
-                            : _buildRichTextWithDict(
-                                context,
-                                msg.text,
-                                chapterDict,
-                                game.signalBars,
-                              )),
+                              ? _RecallMessageText(
+                                  key: ValueKey('rc_${msg.id}'),
+                                  originalText: msg.text,
+                                  recalledText: msg.fallbackText.isNotEmpty
+                                      ? msg.fallbackText
+                                      : '${msg.speakerDisplay.isNotEmpty ? msg.speakerDisplay : game.activeContactName} 撤回了一条消息',
+                                  timestampMs: msg.timestampMs,
+                                )
+                              : _buildRichTextWithDict(
+                                  context,
+                                  msg.text,
+                                  chapterDict,
+                                  game.signalBars,
+                                )),
                   ),
               ],
             ),
@@ -1013,6 +1080,23 @@ class _ChatPageState extends State<ChatPage> {
       color: AppTheme.textPrimary,
     );
 
+    if (text.trim() == libraryUrl) {
+      return InkWell(
+        onTap: () => openLibrary(context, context.read<GameController>()),
+        onLongPress: () async {
+          await Clipboard.setData(const ClipboardData(text: libraryUrl));
+          if (context.mounted) {
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(const SnackBar(content: Text('已复制网址')));
+          }
+        },
+        child: Text(
+          '市立图书馆 · 馆藏检索 ↗',
+          style: baseStyle.copyWith(color: AppTheme.accentBlue),
+        ),
+      );
+    }
     final uri = Uri.tryParse(text.trim());
     if (!kIsWeb &&
         defaultTargetPlatform == TargetPlatform.android &&
@@ -1023,12 +1107,13 @@ class _ChatPageState extends State<ChatPage> {
         !RegExp(r'\s').hasMatch(text.trim())) {
       return InkWell(
         onTap: () async {
-          final opened = await const MethodChannel('yishijie/website')
-              .invokeMethod<bool>('openWebsite', uri.toString());
+          final opened = await const MethodChannel(
+            'yishijie/website',
+          ).invokeMethod<bool>('openWebsite', uri.toString());
           if (opened != true && context.mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('无法打开浏览器')),
-            );
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(const SnackBar(content: Text('无法打开浏览器')));
           }
         },
         child: Text(
@@ -1042,11 +1127,7 @@ class _ChatPageState extends State<ChatPage> {
     }
 
     if (chapterDict.isEmpty) {
-      return GlitchableText(
-        text,
-        signalBars: signalBars,
-        style: baseStyle,
-      );
+      return GlitchableText(text, signalBars: signalBars, style: baseStyle);
     }
 
     final matches = <_TermMatch>[];
@@ -1057,11 +1138,7 @@ class _ChatPageState extends State<ChatPage> {
       }
     }
     if (matches.isEmpty) {
-      return GlitchableText(
-        text,
-        signalBars: signalBars,
-        style: baseStyle,
-      );
+      return GlitchableText(text, signalBars: signalBars, style: baseStyle);
     }
     matches.sort((a, b) => a.start.compareTo(b.start));
 
@@ -1121,8 +1198,8 @@ class _ChatPageState extends State<ChatPage> {
                     locked
                         ? 'NO SIGNAL · 信道锁定'
                         : inMemory
-                            ? '回忆分支中断 · 未影响当前信号'
-                            : 'ERR 0x04 · 连接中断',
+                        ? '回忆分支中断 · 未影响当前信号'
+                        : 'ERR 0x04 · 连接中断',
                     style: TextStyle(
                       fontSize: 13,
                       letterSpacing: 0.6,
@@ -1158,14 +1235,15 @@ class _ChatPageState extends State<ChatPage> {
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             child: Row(
               children: [
-                const Icon(Icons.sensors_rounded,
-                    color: AppTheme.accentCyan, size: 19),
+                const Icon(
+                  Icons.sensors_rounded,
+                  color: AppTheme.accentCyan,
+                  size: 19,
+                ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    nextCh != null
-                        ? '本次通讯已结束 · 检测到新信号'
-                        : '本次通讯已结束 · 已收录至回忆',
+                    nextCh != null ? '本次通讯已结束 · 检测到新信号' : '本次通讯已结束 · 已收录至回忆',
                     style: const TextStyle(fontSize: 12.5),
                   ),
                 ),
@@ -1190,31 +1268,18 @@ class _ChatPageState extends State<ChatPage> {
       );
     }
 
-    // IM input bar (works both when idle/waiting and when typing via built-in keyboard)
+    // IM input bar (isolated in ListenableBuilder so rapid typing & cursor
+    // blinking NEVER rebuild ChatPage or the chat ListView)
     final hasChoice = choice != null && choice.options.isNotEmpty;
-    final currentFullText =
-        hasChoice ? choice.options[_optionIndex].text : '';
-    final typedText = hasChoice
-        ? currentFullText.substring(
-            0, math.min(_typedLength, currentFullText.length))
-        : '';
     final chaseLeft = game.choiceRemainingSec;
     final chaseTotal = game.choiceTotalTimeoutSec;
     final isTimedChoice = hasChoice && chaseLeft != null && chaseTotal > 0;
-    final allOptionsExplored =
-        hasChoice && _fullyTypedOptions.length >= choice.options.length;
-    final previewEnabled = allOptionsExplored || isTimedChoice;
-    final remainingPreviewText = (previewEnabled &&
-            typedText.length < currentFullText.length)
-        ? currentFullText.substring(typedText.length)
-        : '';
-    final canSend = hasChoice &&
-        typedText.length == currentFullText.length &&
-        typedText.isNotEmpty;
 
     String idlePlaceholder;
     if (hasChoice) {
-      idlePlaceholder = '点击此处或敲键盘回复...';
+      idlePlaceholder = game.libraryReady
+          ? '点右侧 + 查馆藏并分享，或敲键盘回复...'
+          : '点击此处或敲键盘回复...';
     } else if (game.isWaiting) {
       idlePlaceholder = (isDev && game.settings.showWaitEta)
           ? '${game.waitLabel}（${_formatDuration(game.remainingWaitSeconds)}）'
@@ -1225,9 +1290,82 @@ class _ChatPageState extends State<ChatPage> {
       idlePlaceholder = '';
     }
 
-    return Column(
+    return ListenableBuilder(
+      listenable: _ime,
+      builder: (context, _) {
+        final optIdx = hasChoice
+            ? _ime.optionIndex.clamp(0, choice.options.length - 1)
+            : 0;
+        final currentFullText = hasChoice ? choice.options[optIdx].text : '';
+        final fullChars = hasChoice ? currentFullText.characters : Characters('');
+        final totalChars = fullChars.length;
+        final typedCount = hasChoice ? math.min(_ime.typedChars, totalChars) : 0;
+        final typedText = hasChoice ? fullChars.take(typedCount).string : '';
+        final allOptionsExplored =
+            hasChoice && _ime.fullyTypedOptions.length >= choice.options.length;
+        final previewEnabled = allOptionsExplored || isTimedChoice;
+        final remainingPreviewText =
+            (previewEnabled && typedCount < totalChars)
+            ? fullChars.skip(typedCount).string
+            : '';
+        final canSend =
+            hasChoice && typedCount == totalChars && totalChars > 0;
+        final imeOpen = _ime.imeOpen;
+
+        return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
+        if (game.libraryActive && game.pendingBooks.isNotEmpty)
+          LibraryPanel(game)
+        else if (game.libraryReady)
+          Material(
+            color: const Color(0xFF11151E),
+            child: InkWell(
+              onTap: () => libraryAttachments(context, game),
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 8,
+                ),
+                decoration: const BoxDecoration(
+                  border: Border(
+                    top: BorderSide(color: AppTheme.hairline, width: 0.7),
+                  ),
+                ),
+                child: const Row(
+                  children: [
+                    Icon(
+                      Icons.public_rounded,
+                      size: 16,
+                      color: AppTheme.accentBlue,
+                    ),
+                    SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        '去市立图书馆查找书目并分享，或点右侧打开检索',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          color: AppTheme.textSecondary,
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: 8),
+                    Text(
+                      '馆藏入口 ↗',
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w600,
+                        color: AppTheme.accentBlue,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
         if (isTimedChoice)
           Container(
             width: double.infinity,
@@ -1279,171 +1417,211 @@ class _ChatPageState extends State<ChatPage> {
           width: double.infinity,
           decoration: const BoxDecoration(
             color: AppTheme.chromeDark,
-            border:
-                Border(top: BorderSide(color: AppTheme.hairline, width: 0.7)),
+            border: Border(
+              top: BorderSide(color: AppTheme.hairline, width: 0.7),
+            ),
           ),
           child: SafeArea(
             top: false,
-            bottom: !(hasChoice && _imeOpen),
+            bottom: !(hasChoice && imeOpen),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
               child: Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              const Padding(
-                padding: EdgeInsets.only(bottom: 6),
-                child: Icon(Icons.mic_none_rounded,
-                    color: AppTheme.textSecondary, size: 25),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: GestureDetector(
-                  onTap: () {
-                    if (hasChoice) {
-                      _keyboardFocusNode.requestFocus();
-                      setState(() => _imeOpen = true);
-                      _scrollToBottom();
-                    }
-                  },
-                  child: Container(
-                    constraints: const BoxConstraints(minHeight: 38),
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 14, vertical: 9),
-                    decoration: BoxDecoration(
-                      color: AppTheme.inputFill,
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(
-                        color: hasChoice && _imeOpen
-                            ? AppTheme.bubbleRight.withValues(alpha: 0.55)
-                            : Colors.transparent,
-                        width: 1,
-                      ),
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  const Padding(
+                    padding: EdgeInsets.only(bottom: 6),
+                    child: Icon(
+                      Icons.mic_none_rounded,
+                      color: AppTheme.textSecondary,
+                      size: 25,
                     ),
-                    child: hasChoice &&
-                            (typedText.isNotEmpty || _imeOpen || isTimedChoice)
-                        ? Text.rich(
-                            TextSpan(
-                              children: [
-                                TextSpan(
-                                  text: typedText,
-                                  style: const TextStyle(
-                                    fontSize: 15,
-                                    color: AppTheme.textPrimary,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: GestureDetector(
+                      onTap: () {
+                        if (hasChoice) {
+                          _keyboardFocusNode.requestFocus();
+                          _ime.setOpen(true);
+                          _scrollToBottom();
+                        }
+                      },
+                      child: Container(
+                        constraints: const BoxConstraints(minHeight: 38),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 9,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppTheme.inputFill,
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(
+                            color: hasChoice && imeOpen
+                                ? AppTheme.bubbleRight.withValues(alpha: 0.55)
+                                : Colors.transparent,
+                            width: 1,
+                          ),
+                        ),
+                        child:
+                            hasChoice &&
+                                (typedText.isNotEmpty ||
+                                    imeOpen ||
+                                    isTimedChoice)
+                            ? ValueListenableBuilder<bool>(
+                                valueListenable: _cursorNotifier,
+                                builder: (_, cursorVisible, _) => Text.rich(
+                                  TextSpan(
+                                    children: [
+                                      TextSpan(
+                                        text: typedText,
+                                        style: const TextStyle(
+                                          fontSize: 15,
+                                          color: AppTheme.textPrimary,
+                                        ),
+                                      ),
+                                      if (typedText.isNotEmpty || imeOpen)
+                                        TextSpan(
+                                          text: cursorVisible ? '|' : ' ',
+                                          style: const TextStyle(
+                                            fontSize: 15,
+                                            color: AppTheme.bubbleRight,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                        ),
+                                      if (remainingPreviewText.isNotEmpty)
+                                        TextSpan(
+                                          text: remainingPreviewText,
+                                          style: TextStyle(
+                                            fontSize: 15,
+                                            color: AppTheme.textSecondary
+                                                .withValues(alpha: 0.48),
+                                          ),
+                                        )
+                                      else if (typedText.isEmpty)
+                                        TextSpan(
+                                          text: '随意打字输入回复',
+                                          style: TextStyle(
+                                            fontSize: 13.5,
+                                            color: AppTheme.textSecondary
+                                                .withValues(alpha: 0.65),
+                                          ),
+                                        ),
+                                    ],
                                   ),
                                 ),
-                                if (typedText.isNotEmpty || _imeOpen)
-                                  TextSpan(
-                                    text: _cursorVisible ? '|' : ' ',
-                                    style: const TextStyle(
-                                      fontSize: 15,
-                                      color: AppTheme.bubbleRight,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                if (remainingPreviewText.isNotEmpty)
-                                  TextSpan(
-                                    text: remainingPreviewText,
-                                    style: TextStyle(
-                                      fontSize: 15,
-                                      color: AppTheme.textSecondary
-                                          .withValues(alpha: 0.48),
-                                    ),
-                                  )
-                                else if (typedText.isEmpty)
-                                  TextSpan(
-                                    text: '随意打字输入回复',
-                                    style: TextStyle(
-                                      fontSize: 13.5,
-                                      color: AppTheme.textSecondary
-                                          .withValues(alpha: 0.65),
-                                    ),
-                                  ),
-                              ],
-                            ),
-                          )
-                        : Text(
-                            idlePlaceholder,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 13.5,
-                              color: hasChoice
-                                  ? AppTheme.accentBlue.withValues(alpha: 0.85)
-                                  : AppTheme.textSecondary,
-                            ),
-                          ),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 8),
-              if (hasChoice && typedText.isNotEmpty)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 2),
-                  child: FilledButton(
-                    style: FilledButton.styleFrom(
-                      backgroundColor: canSend
-                          ? AppTheme.bubbleRight
-                          : AppTheme.bubbleRight.withValues(alpha: 0.7),
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 14, vertical: 8),
-                      minimumSize: const Size(0, 34),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(18),
+                              )
+                            : Text(
+                                idlePlaceholder,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 13.5,
+                                  color: hasChoice
+                                      ? AppTheme.accentBlue.withValues(
+                                          alpha: 0.85,
+                                        )
+                                      : AppTheme.textSecondary,
+                                ),
+                              ),
                       ),
                     ),
-                    onPressed: () => _onSendOrComplete(game, choice),
-                    child: Text(
-                      canSend ? '发送' : '补全',
-                      style: const TextStyle(fontSize: 13),
+                  ),
+                  const SizedBox(width: 8),
+                  if (hasChoice && typedText.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 2),
+                      child: FilledButton(
+                        style: FilledButton.styleFrom(
+                          backgroundColor: canSend
+                              ? AppTheme.bubbleRight
+                              : AppTheme.bubbleRight.withValues(alpha: 0.7),
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 8,
+                          ),
+                          minimumSize: const Size(0, 34),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(18),
+                          ),
+                        ),
+                        onPressed: () => _onSendOrComplete(game, choice),
+                        child: Text(
+                          canSend ? '发送' : '补全',
+                          style: const TextStyle(fontSize: 13),
+                        ),
+                      ),
+                    )
+                  else if (game.isWaiting &&
+                      isDev &&
+                      game.settings.showSkipWaitButton)
+                    TextButton(
+                      style: TextButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                        minimumSize: const Size(0, 34),
+                      ),
+                      onPressed: () => game.skipCurrentWait(),
+                      child: const Text('跳过', style: TextStyle(fontSize: 12.5)),
+                    )
+                  else
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 6),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(
+                            Icons.sentiment_satisfied_alt_outlined,
+                            color: AppTheme.textSecondary,
+                            size: 25,
+                          ),
+                          const SizedBox(width: 8),
+                          GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTap: game.libraryActive
+                                ? () => libraryAttachments(context, game)
+                                : null,
+                            child: Tooltip(
+                              message: game.libraryActive ? '市立图书馆与馆藏检索' : '',
+                              child: Badge(
+                                isLabelVisible: game.libraryActive,
+                                backgroundColor: AppTheme.accentCyan,
+                                smallSize: 7,
+                                child: Icon(
+                                  Icons.add_circle_outline_rounded,
+                                  color: game.libraryActive
+                                      ? AppTheme.accentBlue
+                                      : AppTheme.textSecondary,
+                                  size: 25,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                )
-              else if (game.isWaiting &&
-                  isDev &&
-                  game.settings.showSkipWaitButton)
-                TextButton(
-                  style: TextButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(horizontal: 10),
-                    minimumSize: const Size(0, 34),
-                  ),
-                  onPressed: () => game.skipCurrentWait(),
-                  child: const Text('跳过', style: TextStyle(fontSize: 12.5)),
-                )
-              else
-                const Padding(
-                  padding: EdgeInsets.only(bottom: 6),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(Icons.sentiment_satisfied_alt_outlined,
-                          color: AppTheme.textSecondary, size: 25),
-                      SizedBox(width: 8),
-                      Icon(Icons.add_circle_outline_rounded,
-                          color: AppTheme.textSecondary, size: 25),
-                    ],
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
-      ),
-      if (hasChoice && _imeOpen)
-        ImVirtualKeyboard(
-          currentOptionIndex: _optionIndex,
-          totalOptions: choice.options.length,
-          discoveredOptions: _discoveredOptions,
-          allOptionsExplored: previewEnabled,
-          canSend: canSend,
-          hasText: typedText.isNotEmpty,
-          onAnyCharKey: () => _onAnyCharKey(game, choice),
-          onBackspace: () => _onBackspace(game, choice),
-          onClearAndSwitch: () => _onClearAndSwitch(game, choice),
-          onSendOrComplete: () => _onSendOrComplete(game, choice),
-          onHide: () => setState(() => _imeOpen = false),
-        ),
+        if (hasChoice && imeOpen)
+          ImVirtualKeyboard(
+            currentOptionIndex: optIdx,
+            totalOptions: choice.options.length,
+            discoveredOptions: _ime.discoveredOptions,
+            allOptionsExplored: previewEnabled,
+            canSend: canSend,
+            hasText: typedText.isNotEmpty,
+            onAnyCharKey: () => _onAnyCharKey(game, choice),
+            onBackspace: () => _onBackspace(game, choice),
+            onClearAndSwitch: () => _onClearAndSwitch(game, choice),
+            onSendOrComplete: () => _onSendOrComplete(game, choice),
+            onHide: () => _ime.setOpen(false),
+          ),
       ],
+    );
+      },
     );
   }
 }
@@ -1461,10 +1639,7 @@ class _AnimatedMessageEntry extends StatelessWidget {
       curve: Curves.easeOutCubic,
       builder: (context, v, c) => Opacity(
         opacity: v,
-        child: Transform.translate(
-          offset: Offset(0, (1 - v) * 8),
-          child: c,
-        ),
+        child: Transform.translate(offset: Offset(0, (1 - v) * 8), child: c),
       ),
       child: child,
     );
@@ -1536,7 +1711,9 @@ class _TypingIndicatorRowState extends State<_TypingIndicatorRow>
                         height: 6,
                         margin: EdgeInsets.only(right: i < 2 ? 5 : 0),
                         decoration: BoxDecoration(
-                          color: AppTheme.textSecondary.withValues(alpha: alpha),
+                          color: AppTheme.textSecondary.withValues(
+                            alpha: alpha,
+                          ),
                           shape: BoxShape.circle,
                         ),
                       ),

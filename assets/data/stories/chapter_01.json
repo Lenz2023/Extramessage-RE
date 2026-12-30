@@ -24,17 +24,17 @@
   ],
   "stats": {
     "sourceRows": 1630,
-    "nodes": 1331,
-    "messages": 991,
-    "choices": 171,
-    "waits": 35,
+    "nodes": 1520,
+    "messages": 1146,
+    "choices": 173,
+    "waits": 48,
     "media": 6,
     "voices": 0,
     "moments": 3,
     "dictionaries": 21,
     "beEndings": 8,
     "days": 3,
-    "reachableNodes": 1323,
+    "reachableNodes": 1512,
     "unreachableNodes": 8,
     "terminals": 1
   },
@@ -103,7 +103,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "先别管我是谁了！",
+      "text": "啊……",
       "next": "ch1_d1_0007_b2"
     },
     "ch1_d1_0007_b2": {
@@ -111,7 +111,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "太好了，居然真的连上人了！",
+      "text": "你先别关！",
       "next": "n_0011"
     },
     "n_0010": {
@@ -119,17 +119,25 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "太好了！真的有人啊！",
-      "next": "n_0011",
+      "text": "诶？",
+      "next": "ch1_d1_0007_a2",
       "sourceLine": 10,
       "legacyBranch": 7
+    },
+    "ch1_d1_0007_a2": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "真的能收到啊！",
+      "next": "n_0011"
     },
     "n_0011": {
       "type": "message",
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "我还以为这个软件没用呢！",
+      "text": "我还以为发不出去了！",
       "next": "n_0012",
       "sourceLine": 11
     },
@@ -152,7 +160,7 @@
       "type": "choice",
       "options": [
         {
-          "text": "你是谁？",
+          "text": "你先说你是谁啊",
           "next": "n_0018",
           "legacyBranch": 11
         },
@@ -226,7 +234,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "你怎么还不明白啊？有坏人在抓我！",
+      "text": "我惹什么事了！",
       "next": "ch1_d1_0021_a2",
       "sourceLine": 24,
       "legacyBranch": 14
@@ -236,7 +244,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "我惹什么事了！",
+      "text": "我都不认识他们",
       "next": "n_0025"
     },
     "ch1_d1_0021_b1": {
@@ -251,9 +259,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "帮我报警啊！",
-      "effect": "glitch_vanish",
-      "fallbackText": "消息未送达",
+      "text": "我也不知道啊！",
       "next": "ch1_d1_0021_b3"
     },
     "ch1_d1_0021_b3": {
@@ -261,7 +267,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "或者帮我想想办法",
+      "text": "你帮我想想办法",
       "next": "n_0025"
     },
     "n_0025": {
@@ -269,16 +275,24 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "我刚才摆脱他们了，但我不知道他们还有多久...",
-      "next": "n_0026",
+      "text": "好不容易才把他们甩掉",
+      "next": "ch1_d1_0025_police",
       "sourceLine": 25
+    },
+    "ch1_d1_0025_police": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "我刚才想报警来着",
+      "next": "n_0026"
     },
     "n_0026": {
       "type": "message",
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "我这破手机不知道出什么问题...",
+      "text": "我这破手机也不知道怎么回事",
       "next": "n_0027",
       "sourceLine": 26
     },
@@ -287,9 +301,25 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "电话也打不出，信号也不好，就只有这个软件能打开",
-      "next": "n_0029",
+      "text": "电话打不出去",
+      "next": "ch1_d1_0027_pending",
       "sourceLine": 27
+    },
+    "ch1_d1_0027_pending": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "发给别人的消息也一直转圈",
+      "next": "ch1_d1_0027_reply"
+    },
+    "ch1_d1_0027_reply": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "就你回我了",
+      "next": "n_0029"
     },
     "n_0029": {
       "type": "choice",
@@ -344,16 +374,24 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "看上去很凶的人。有些穿着西装，有些又穿着夹克，但眼神都很凶",
-      "next": "n_0034",
+      "text": "有穿西装的，还有穿夹克的",
+      "next": "ch1_d1_0033_look",
       "sourceLine": 33
+    },
+    "ch1_d1_0033_look": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "一个个凶得要死",
+      "next": "n_0034"
     },
     "n_0034": {
       "type": "message",
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "到处看，像是在找什么东西",
+      "text": "刚才还在到处找什么东西",
       "next": "n_0035",
       "sourceLine": 34
     },
@@ -362,7 +400,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "一看到我，就跟上我了",
+      "text": "一看见我就跟上来了",
       "next": "n_0037",
       "sourceLine": 35
     },
@@ -375,7 +413,7 @@
           "legacyBranch": 24
         },
         {
-          "text": "不如说是秦始皇",
+          "text": "真的假的，你逗我呢？",
           "next": "ch1_d1_0037_b1",
           "legacyBranch": 24
         }
@@ -394,7 +432,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "认错人？他们就盯着我一个人追！",
+      "text": "认错人？",
       "next": "ch1_d1_0037_a3"
     },
     "ch1_d1_0037_a3": {
@@ -402,7 +440,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "算了，跟你说不明白",
+      "text": "他们就盯着我一个人追！",
       "next": "n_0042"
     },
     "ch1_d1_0037_b1": {
@@ -427,7 +465,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "我没事用个破聊天软件逗你玩么？",
+      "text": "我都快吓死了还有心情逗你玩？",
       "next": "n_0042",
       "sourceLine": 41
     },
@@ -479,7 +517,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "他们可能找到我了，他们朝我这边过来了",
+      "text": "他们朝我这边过来了",
       "next": "n_0048",
       "sourceLine": 47
     },
@@ -488,9 +526,17 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "你听我说，我说的是真的，你相信我，好不好？",
-      "next": "n_0049",
+      "text": "我说的是真的",
+      "next": "ch1_d1_0048_believe",
       "sourceLine": 48
+    },
+    "ch1_d1_0048_believe": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "你相信我好不好",
+      "next": "n_0049"
     },
     "n_0049": {
       "type": "message",
@@ -536,7 +582,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "...你还真信了啊",
+      "text": "……",
       "next": "ch1_d1_0051_b3"
     },
     "ch1_d1_0051_b3": {
@@ -544,7 +590,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "刚才太急了，谢了",
+      "text": "谢了",
       "next": "ch1_d1_0051_b4"
     },
     "ch1_d1_0051_b4": {
@@ -552,7 +598,15 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "这群奇怪的人跟了我一整天了",
+      "text": "刚才有点急",
+      "next": "ch1_d1_0056_follow"
+    },
+    "ch1_d1_0056_follow": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "这帮人阴魂不散跟了我一整天了",
       "next": "n_0056"
     },
     "n_0054": {
@@ -560,7 +614,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "好了，之前是我错了，我是没什么耐心啦",
+      "text": "行行行，刚才是我态度不好",
       "next": "n_0055",
       "sourceLine": 54,
       "legacyBranch": 35
@@ -570,8 +624,8 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "不过我说的是真的，这群奇怪的人跟了我一整天了",
-      "next": "n_0056",
+      "text": "我道歉还不行么",
+      "next": "ch1_d1_0056_follow",
       "sourceLine": 55
     },
     "n_0056": {
@@ -579,7 +633,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "从公园到这儿一直跟着我，鬼鬼祟祟的",
+      "text": "从公园一直跟到这儿",
       "next": "n_0058",
       "sourceLine": 56
     },
@@ -614,7 +668,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "没事干不就是要到处逛么？",
+      "text": "谁说去公园就得逛了",
       "next": "ch1_d1_0062_a1",
       "sourceLine": 62,
       "legacyBranch": 41
@@ -624,7 +678,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "顺便找地睡一觉",
+      "text": "我去睡觉的",
       "next": "n_0063"
     },
     "n_0063": {
@@ -632,9 +686,17 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "再说了，我总得找地方住啊，你以为都像你们一样家里舒舒服服躺着啊！",
-      "next": "n_0065",
+      "text": "我总得找个地方睡吧",
+      "next": "ch1_d1_0063_bed",
       "sourceLine": 63
+    },
+    "ch1_d1_0063_bed": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "你以为谁都跟你一样有床睡啊",
+      "next": "n_0065"
     },
     "n_0065": {
       "type": "choice",
@@ -665,7 +727,23 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "别问了，现在顾不上说这个",
+      "text": "别问了",
+      "next": "ch1_d1_0068_wait"
+    },
+    "ch1_d1_0068_wait": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "等等",
+      "next": "ch1_d1_0068_see"
+    },
+    "ch1_d1_0068_see": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "我又看见他们了",
       "next": "n_0069"
     },
     "ch1_d1_0065_b1": {
@@ -680,7 +758,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "我总得先顾好自己这条小命吧",
+      "text": "……",
       "next": "n_0068"
     },
     "n_0068": {
@@ -688,8 +766,8 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "好好，现在不说这个，我现在已经傻了",
-      "next": "n_0069",
+      "text": "我忍",
+      "next": "ch1_d1_0068_wait",
       "sourceLine": 68,
       "legacyBranch": 45
     },
@@ -722,7 +800,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "我看见他们又在十字路口边上到处看",
+      "text": "他们就在那个路口到处看",
       "next": "n_0073",
       "sourceLine": 72
     },
@@ -781,7 +859,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "...行",
+      "text": "躲……",
       "next": "n_0080",
       "sourceLine": 79,
       "legacyBranch": 75
@@ -791,7 +869,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "先躲起来再说",
+      "text": "倒是有个地方",
       "next": "n_0081",
       "sourceLine": 80
     },
@@ -800,7 +878,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "不过，这个巷子里好像也没有哪里可以躲啊",
+      "text": "……",
       "next": "n_0082",
       "sourceLine": 81
     },
@@ -809,7 +887,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "嗯，好像可以...你要为你的建议负责！",
+      "text": "算了，豁出去了",
       "next": "n_0096",
       "sourceLine": 82
     },
@@ -889,16 +967,24 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "有两个人站在巷口外面，还好没看见我",
-      "next": "n_0093",
+      "text": "巷口外面还有两个人",
+      "next": "ch1_d1_0092_safe",
       "sourceLine": 92
+    },
+    "ch1_d1_0092_safe": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "呼……还好没看见我，差点以为要完蛋了",
+      "next": "n_0093"
     },
     "n_0093": {
       "type": "message",
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "我怎么选了这条巷子啊，这么窄",
+      "text": "……",
       "next": "n_0094",
       "sourceLine": 93
     },
@@ -907,7 +993,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "我得躲起来，先不说了",
+      "text": "算了，先不跟你说了",
       "next": "n_0096",
       "sourceLine": 94
     },
@@ -1003,15 +1089,31 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "悠哈盐味奶糖！这个我喜欢",
+      "text": "哎！悠哈盐味奶糖！",
       "next": "n_0104",
       "sourceLine": 103
     },
     "n_0104": {
       "type": "dictionary",
       "term": "悠哈盐味奶糖",
-      "next": "n_0105",
+      "next": "ch1_d1_candy",
       "sourceLine": 104
+    },
+    "ch1_d1_candy": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "我最喜欢这个味儿了",
+      "next": "ch1_d1_candy_empty"
+    },
+    "ch1_d1_candy_empty": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "……空的",
+      "next": "n_0105"
     },
     "n_0105": {
       "type": "message",
@@ -1076,7 +1178,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "半截死老鼠...你真想听啊",
+      "text": "半截死老鼠……",
       "next": "n_0112"
     },
     "n_0112": {
@@ -1084,7 +1186,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "不扯那些无聊的了",
+      "text": "满意了？",
       "next": "n_0113",
       "sourceLine": 112,
       "legacyBranch": 81
@@ -1166,7 +1268,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "疯了吧，外头好几个人",
+      "text": "疯了吧，外面好几个人！",
       "next": "n_0123"
     },
     "ch1_d1_0120_b1": {
@@ -1255,7 +1357,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "早静了，我又不傻",
+      "text": "早静音了，我又不傻",
       "next": "ch1_d1_0129_a1"
     },
     "n_0132": {
@@ -1273,7 +1375,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "我听不太清楚他们在说什么，但我听到我的名字了",
+      "text": "刚才有个人说了我的名字",
       "next": "n_0134",
       "sourceLine": 133
     },
@@ -1282,18 +1384,9 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "这到底怎么回事啊",
-      "next": "n_0135",
-      "sourceLine": 134
-    },
-    "n_0135": {
-      "type": "message",
-      "side": "left",
-      "speaker": "unknown",
-      "speakerDisplay": "未知用户",
-      "text": "他们是专门来抓我的吗？",
+      "text": "我听得清清楚楚的",
       "next": "n_0137",
-      "sourceLine": 135
+      "sourceLine": 134
     },
     "n_0137": {
       "type": "choice",
@@ -1323,16 +1416,16 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "我想想...没有啊",
-      "next": "n_0142"
+      "text": "我想想……",
+      "next": "n_0141"
     },
     "n_0140": {
       "type": "message",
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "不要岔开话题！",
-      "next": "n_0141",
+      "text": "你能不能先别惦记这个",
+      "next": "n_0142",
       "sourceLine": 140,
       "legacyBranch": 100
     },
@@ -1341,7 +1434,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "你不觉得事情很奇怪吗？",
+      "text": "没有啊",
       "next": "n_0142",
       "sourceLine": 141
     },
@@ -1350,7 +1443,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "我早上从公园里就发现他们在到处找人，开始还以为我在哪儿惹到他们，我天天在街上混也是难免",
+      "text": "我还以为是早上在公园里招惹了谁",
       "next": "n_0143",
       "sourceLine": 142
     },
@@ -1359,7 +1452,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "他们怎么会知道我名字",
+      "text": "不对啊",
       "next": "n_0144",
       "sourceLine": 143
     },
@@ -1368,7 +1461,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "不像是街上一般的混混啊，那种人我见多了，懒得惹他们",
+      "text": "他们上哪儿知道我名字的？",
       "next": "n_0145",
       "sourceLine": 144
     },
@@ -1377,36 +1470,9 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "这些人是不是什么组织啊？",
-      "next": "n_0146",
-      "sourceLine": 145
-    },
-    "n_0146": {
-      "type": "message",
-      "side": "left",
-      "speaker": "unknown",
-      "speakerDisplay": "未知用户",
-      "text": "虽然也没有全部穿西装戴墨镜那么夸张，但一看就不是好人啊",
-      "next": "n_0147",
-      "sourceLine": 146
-    },
-    "n_0147": {
-      "type": "message",
-      "side": "left",
-      "speaker": "unknown",
-      "speakerDisplay": "未知用户",
-      "text": "黑社会？",
-      "next": "n_0148",
-      "sourceLine": 147
-    },
-    "n_0148": {
-      "type": "message",
-      "side": "left",
-      "speaker": "unknown",
-      "speakerDisplay": "未知用户",
-      "text": "军方？",
+      "text": "……",
       "next": "n_0149",
-      "sourceLine": 148
+      "sourceLine": 145
     },
     "n_0149": {
       "type": "message",
@@ -1529,7 +1595,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "哎，这里烂了个缝",
+      "text": "哎，这箱子侧面破了个洞",
       "next": "n_0162",
       "sourceLine": 161
     },
@@ -1547,7 +1613,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "我要是被抓了怎么办？我会喊的。不过喊有用吗...",
+      "text": "他要是突然低头……",
       "next": "n_0164",
       "sourceLine": 163
     },
@@ -1556,7 +1622,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "我有点心虚",
+      "text": "算了，就拍一张",
       "next": "n_0166",
       "sourceLine": 164
     },
@@ -1686,7 +1752,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "哼！╰(‵□′)╯",
+      "text": "行，我记住你了",
       "next": "n_0181",
       "sourceLine": 179,
       "legacyBranch": 148
@@ -1799,7 +1865,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "不过，你说的也有道理，我现在也没什么办法",
+      "text": "……",
       "next": "n_0195",
       "sourceLine": 194
     },
@@ -1808,7 +1874,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "我在这儿实在是待够了，你是不知道这儿的味道了",
+      "text": "不行，我真待不下去了",
       "next": "n_0196",
       "sourceLine": 195
     },
@@ -1817,7 +1883,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "我刚才还摸到不知道什么东西黏糊糊的",
+      "text": "我刚才摸到一坨黏糊糊的东西",
       "next": "n_0197",
       "sourceLine": 196
     },
@@ -1826,7 +1892,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "我决定了，我就再信你一回，现在就出去！",
+      "text": "我出去了！",
       "next": "n_0199",
       "sourceLine": 197
     },
@@ -1874,10 +1940,18 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "要我去刚正面可能比较悬，但至少要吓他一跳吧！垃圾箱跳出个人来！哈哈哈！",
-      "next": "n_0203",
+      "text": "你想啊，垃圾箱里突然蹦出个人",
+      "next": "ch1_d1_jump",
       "sourceLine": 202,
       "legacyBranch": 141
+    },
+    "ch1_d1_jump": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "换你你不吓一跳？",
+      "next": "n_0203"
     },
     "n_0203": {
       "type": "message",
@@ -1893,7 +1967,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "我出去了！",
+      "text": "走了！",
       "next": "n_0205",
       "sourceLine": 204
     },
@@ -1940,7 +2014,15 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "我想想...脚边倒是有几个空酒瓶",
+      "text": "我脚底下倒是有几个空酒瓶",
+      "next": "ch1_d1_trick_hole"
+    },
+    "ch1_d1_trick_hole": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "……",
       "next": "ch1_d1_trick_04"
     },
     "ch1_d1_trick_04": {
@@ -1948,14 +2030,14 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "巷子另一头堆着破纸箱，砸过去应该挺响",
+      "text": "嘿，刚好能从这个洞里塞出去",
       "next": "ch1_d1_trick_choice"
     },
     "ch1_d1_trick_choice": {
       "type": "choice",
       "options": [
         {
-          "text": "往远点砸，等他走过去再溜",
+          "text": "往远点扔，等他走过去再溜",
           "next": "ch1_d1_trick_05a"
         },
         {
@@ -1993,7 +2075,23 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "他把手机搁在箱子盖边上，正点烟呢",
+      "text": "他挂电话了",
+      "next": "ch1_d1_trick_phone"
+    },
+    "ch1_d1_trick_phone": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "手机就搁在旁边那摞纸箱上",
+      "next": "ch1_d1_trick_smoke"
+    },
+    "ch1_d1_trick_smoke": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "点烟呢",
       "next": "ch1_d1_trick_07"
     },
     "ch1_d1_trick_07": {
@@ -2001,7 +2099,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "我动手了，等会聊",
+      "text": "我动手了",
       "next": "n_0225"
     },
     "n_0225": {
@@ -2034,7 +2132,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "出来了！憋死我了",
+      "text": "出来了！在里面憋死我了",
       "next": "ch1_d1_trick_09"
     },
     "ch1_d1_trick_09": {
@@ -2042,7 +2140,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "酒瓶砸过去的时候，那家伙拔腿就往里头追",
+      "text": "那家伙听见动静就往巷子里跑",
       "next": "ch1_d1_trick_10"
     },
     "ch1_d1_trick_10": {
@@ -2050,7 +2148,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "搁在箱子盖上的手机都没顾上拿",
+      "text": "连手机都忘了拿",
       "next": "ch1_d1_trick_11"
     },
     "ch1_d1_trick_11": {
@@ -2058,7 +2156,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "我顺手揣兜里就溜了",
+      "text": "我顺手就塞兜里带走了，hhh谁让他自己乱放",
       "next": "ch1_d1_trick_12"
     },
     "ch1_d1_trick_12": {
@@ -2066,7 +2164,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "亏我还憋着劲想给他来记跳步侧踢呢",
+      "text": "亏我练了那么久的跆拳道，还想给他来记跳步侧踢呢",
       "next": "n_0231"
     },
     "n_0231": {
@@ -2080,7 +2178,15 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "对了，钻出来前听见他对着电话说什么“四号厅还没核对完”",
+      "text": "对了，刚才听见他在电话里说什么",
+      "next": "ch1_d1_trick_heard"
+    },
+    "ch1_d1_trick_heard": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "“四号厅还没核对完”",
       "next": "ch1_d1_trick_14"
     },
     "ch1_d1_trick_14": {
@@ -2088,7 +2194,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "搞不懂在说什么鬼",
+      "text": "搞不懂在说什么鬼，神神秘秘的",
       "next": "ch1_d1_trick_trace"
     },
     "ch1_d1_trick_trace": {
@@ -2120,7 +2226,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "那当然，我以前还练过跆拳道呢",
+      "text": "那当然",
       "next": "n_0249"
     },
     "ch1_d1_trick_15b1": {
@@ -2136,7 +2242,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "再说我好歹练过跆拳道，真撞上也不虚",
+      "text": "真撞上他我也不怕",
       "next": "n_0249"
     },
     "n_0237": {
@@ -2172,9 +2278,17 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "我最后终于还是忍不住了，我推开垃圾箱盖子，跳出来，那个人都吓傻了，一脚踢在脸上！",
-      "next": "n_0241",
+      "text": "我一推开盖子，那人都傻了",
+      "next": "ch1_d1_kick_face",
       "sourceLine": 240
+    },
+    "ch1_d1_kick_face": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "一脚正中他脸！",
+      "next": "n_0241"
     },
     "n_0241": {
       "type": "message",
@@ -2239,32 +2353,87 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "我还打算考蓝带呢，只不过后来放弃了",
-      "next": "n_0251",
+      "text": "我好歹也是个蓝带",
+      "next": "ch1_d1_belt_end",
       "sourceLine": 249
+    },
+    "ch1_d1_belt_end": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "虽然后来没接着练了",
+      "next": "n_0251"
     },
     "n_0251": {
       "type": "choice",
       "options": [
         {
           "text": "蓝带不是餐饮学院么？",
-          "next": "n_0254",
+          "next": "ch1_d1_school_0",
           "legacyBranch": 179
         },
         {
-          "text": "干嘛放弃呢？",
-          "next": "n_0264",
+          "text": "怎么不练了？",
+          "next": "ch1_d1_school_1",
           "legacyBranch": 184
         }
       ],
       "sourceLine": 251
+    },
+    "ch1_d1_school_1": {
+      "type": "set_var",
+      "varName": "ch1_d1_school_talk",
+      "varOp": "set",
+      "varValue": false,
+      "next": "ch1_d1_belt_stop"
+    },
+    "ch1_d1_belt_stop": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "懒得去道馆了",
+      "next": "ch1_d1_belt_check"
+    },
+    "ch1_d1_belt_check": {
+      "type": "condition",
+      "varName": "ch1_bin_escape",
+      "varOp": "==",
+      "varValue": "trick",
+      "trueNext": "ch1_d1_belt_trick",
+      "falseNext": "ch1_d1_belt_kick",
+      "comment": "后巷引开追兵时回忆引开的做法，否则沿用反击路线。"
+    },
+    "ch1_d1_belt_trick": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "今天不也没用上么",
+      "next": "n_0264"
+    },
+    "ch1_d1_belt_kick": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "反正今天也够用了",
+      "next": "n_0264"
+    },
+    "ch1_d1_school_0": {
+      "type": "set_var",
+      "varName": "ch1_d1_school_talk",
+      "varOp": "set",
+      "varValue": true,
+      "next": "n_0254"
     },
     "n_0254": {
       "type": "message",
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "我说的是跆拳道蓝带啦",
+      "text": "我说的是跆拳道！",
       "next": "n_0255",
       "sourceLine": 254,
       "legacyBranch": 179
@@ -2280,7 +2449,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "不过你居然也知道蓝带厨艺学院哦",
+      "text": "不过你居然还知道蓝带厨艺学院",
       "next": "n_0257",
       "sourceLine": 256
     },
@@ -2289,35 +2458,26 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "我也去过那儿，就那样，没意思",
+      "text": "我还真去过",
       "next": "n_0258",
       "sourceLine": 257
     },
     "n_0258": {
       "type": "dictionary",
       "term": "蓝带厨艺学院",
-      "next": "n_0259",
-      "sourceLine": 258
-    },
-    "n_0259": {
-      "type": "message",
-      "side": "left",
-      "speaker": "unknown",
-      "speakerDisplay": "未知用户",
-      "text": "我讨厌上学",
       "next": "n_0261",
-      "sourceLine": 259
+      "sourceLine": 258
     },
     "n_0261": {
       "type": "choice",
       "options": [
         {
-          "text": "为什么讨厌上学？",
+          "text": "你还去法国学过做菜？",
           "next": "ch1_d1_0261_a1",
           "legacyBranch": 184
         },
         {
-          "text": "你还去过法国？",
+          "text": "那你会做饭？",
           "next": "ch1_d1_0261_b1",
           "legacyBranch": 184
         }
@@ -2329,23 +2489,48 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "规矩太多，烦",
-      "next": "n_0264"
+      "text": "在法国待过一阵",
+      "next": "ch1_d1_france"
+    },
+    "ch1_d1_france": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "谁说我是去学做菜的",
+      "next": "n_0259"
     },
     "ch1_d1_0261_b1": {
       "type": "message",
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "待过一阵，没劲透了",
-      "next": "n_0264"
+      "text": "会啊",
+      "next": "ch1_d1_noodle"
+    },
+    "n_0259": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "反正那地方我是不想再去了",
+      "next": "n_0265",
+      "sourceLine": 259
+    },
+    "ch1_d1_noodle": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "泡面算吧？",
+      "next": "n_0259"
     },
     "n_0264": {
       "type": "message",
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "嗯，不说这些了",
+      "text": "不说这个了",
       "next": "n_0265",
       "sourceLine": 264,
       "legacyBranch": 184
@@ -2364,7 +2549,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "还是不敢贸然跑出大路，先拐进商场里转一转",
+      "text": "没敢直接往大路上跑，先进来转一圈",
       "next": "n_0268",
       "sourceLine": 266
     },
@@ -2389,7 +2574,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "好的，我知道啦",
+      "text": "知道",
       "next": "n_0273",
       "sourceLine": 271,
       "legacyBranch": 188
@@ -2399,7 +2584,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "我想先去看看吃的",
+      "text": "吃的",
       "next": "n_0273",
       "sourceLine": 272,
       "legacyBranch": 190
@@ -2410,8 +2595,24 @@
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
       "text": "饿了...",
-      "next": "n_0275",
+      "next": "ch1_d1_hungry",
       "sourceLine": 273
+    },
+    "ch1_d1_hungry": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "刚才还没觉得",
+      "next": "ch1_d1_bread"
+    },
+    "ch1_d1_bread": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "路过一家面包店，差点走不动了",
+      "next": "n_0275"
     },
     "n_0275": {
       "type": "choice",
@@ -2422,7 +2623,7 @@
           "legacyBranch": 194
         },
         {
-          "text": "打算吃东西？",
+          "text": "一整天没吃东西？",
           "next": "n_0278",
           "legacyBranch": 200
         }
@@ -2434,7 +2635,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "是啊，一整天没吃东西了",
+      "text": "是啊",
       "next": "n_0280",
       "sourceLine": 278,
       "legacyBranch": 200
@@ -2444,7 +2645,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "我还有点钱",
+      "text": "还有点",
       "next": "n_0280",
       "sourceLine": 279,
       "legacyBranch": 194
@@ -2454,7 +2655,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "看看能买什么吃",
+      "text": "我去楼下超市看看能买什么",
       "next": "n_0281",
       "sourceLine": 280
     },
@@ -2463,7 +2664,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "你喜欢吃什么？",
+      "text": "哎，你喜欢吃什么？",
       "next": "n_0282",
       "sourceLine": 281
     },
@@ -2472,7 +2673,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "我就比较喜欢吃蛋糕，我能把蛋糕当饭吃",
+      "text": "我就喜欢吃蛋糕，能当饭吃",
       "next": "n_0283",
       "sourceLine": 282
     },
@@ -2497,8 +2698,46 @@
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
       "text": "你喜欢吗？",
-      "next": "n_0287",
+      "next": "ch1_d1_cake_check",
       "sourceLine": 285
+    },
+    "ch1_d1_cake_check": {
+      "type": "condition",
+      "varName": "ch1_d1_school_talk",
+      "varOp": "==",
+      "varValue": true,
+      "trueNext": "n_0287",
+      "falseNext": "ch1_d1_cake_simple",
+      "comment": "聊过厨艺学院才接相应的蛋糕话题。"
+    },
+    "ch1_d1_cake_simple": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "喜欢！",
+          "next": "n_0290"
+        },
+        {
+          "text": "蛋糕当饭吃？不腻么？",
+          "next": "ch1_d1_cake_red"
+        }
+      ]
+    },
+    "ch1_d1_cake_red": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "红丝绒不腻啊",
+      "next": "ch1_d1_cake_ask"
+    },
+    "ch1_d1_cake_ask": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "你吃过好吃的没啊",
+      "next": "n_0295"
     },
     "n_0287": {
       "type": "choice",
@@ -2540,7 +2779,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "都说了我不喜欢那地方了！",
+      "text": "我哪知道",
       "next": "n_0294",
       "sourceLine": 293,
       "legacyBranch": 211
@@ -2550,7 +2789,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "而且欧式甜品我也不喜欢，腻死了又很装",
+      "text": "我又没在那儿毕业",
       "next": "n_0295",
       "sourceLine": 294
     },
@@ -2559,7 +2798,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "改天有空我请你吃红丝绒，真的很不错的",
+      "text": "改天请你吃红丝绒，真的很不错",
       "next": "n_0297",
       "sourceLine": 295
     },
@@ -2704,7 +2943,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "难吃还不让说了",
+      "text": "难吃还不让说了啊",
       "next": "n_0311"
     },
     "n_0311": {
@@ -2778,10 +3017,18 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "你还真傻啊！跟你开玩笑啦！",
-      "next": "n_0319",
+      "text": "你还真给啊？",
+      "next": "ch1_d1_kidding",
       "sourceLine": 318,
       "legacyBranch": 227
+    },
+    "ch1_d1_kidding": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "开玩笑的",
+      "next": "n_0319"
     },
     "n_0319": {
       "type": "message",
@@ -2797,13 +3044,13 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "说正经的，我刚才买东西掏钱，才摸到我兜里还装着那个人的手机",
+      "text": "对了，我刚才掏钱的时候差点把那人的手机一起掏出来",
       "next": "ch1_d1_0320_check",
       "sourceLine": 320
     },
     "ch1_d1_0320_check": {
       "type": "condition",
-      "comment": "判断 Day 1 垃圾箱脱困是否走了「声东击西」路线，决定超市摸出黑衣人手机时的解释（箱盖顺走 vs 踹翻捡走）",
+      "comment": "按脱困路线回忆手机来自纸箱还是地上",
       "varName": "ch1_bin_escape",
       "varOp": "==",
       "varValue": "trick",
@@ -2815,7 +3062,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "就是刚才搁在垃圾箱盖上那部啊，顺手揣过来的",
+      "text": "就是刚才从纸箱上顺走的那部",
       "next": "n_0322"
     },
     "n_0321": {
@@ -2823,24 +3070,50 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "就是刚才在巷子里那个人的手机啊，我一脚踢翻他，就顺便捡了他手机跑了啊",
-      "next": "n_0322",
+      "text": "就是巷子里那个啊，踹他的时候掉地上了",
+      "next": "ch1_d1_pickup",
       "sourceLine": 321
+    },
+    "ch1_d1_pickup": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "我顺手捡的",
+      "next": "n_0322"
     },
     "n_0322": {
       "type": "message",
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "说不定还值几个钱",
-      "next": "n_0324",
+      "text": "我本来想拿他的给家里打个电话",
+      "next": "n_0328",
       "sourceLine": 322
+    },
+    "n_0328": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "结果有密码",
+      "next": "n_0329",
+      "sourceLine": 328
+    },
+    "n_0329": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "白捡了",
+      "next": "n_0324",
+      "sourceLine": 329
     },
     "n_0324": {
       "type": "choice",
       "options": [
         {
-          "text": "你也就这点出息了",
+          "text": "那你还留着干嘛？",
           "next": "ch1_d1_0324_a1",
           "legacyBranch": 233
         },
@@ -2864,7 +3137,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "随口一说，我又不去销赃",
+      "text": "我这不是正在想嘛",
       "next": "n_0327"
     },
     "ch1_d1_0324_b1": {
@@ -2887,35 +3160,17 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "你觉得我该怎么处理这部手机？",
-      "next": "n_0328",
+      "text": "你说他们能不能知道这手机在哪儿？",
+      "next": "n_0330",
       "sourceLine": 327,
       "legacyBranch": 233
-    },
-    "n_0328": {
-      "type": "message",
-      "side": "left",
-      "speaker": "unknown",
-      "speakerDisplay": "未知用户",
-      "text": "手机有密码，我也打不开",
-      "next": "n_0329",
-      "sourceLine": 328
-    },
-    "n_0329": {
-      "type": "message",
-      "side": "left",
-      "speaker": "unknown",
-      "speakerDisplay": "未知用户",
-      "text": "也没有电话短信什么的，静悄悄的，我总觉得很可怕",
-      "next": "n_0330",
-      "sourceLine": 329
     },
     "n_0330": {
       "type": "message",
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "说老实话，我想丢掉这手机",
+      "text": "我越想越不对劲",
       "next": "n_0331",
       "sourceLine": 330
     },
@@ -2924,7 +3179,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "手机都能定位吧，说不定他们就拿这个定位我呢",
+      "text": "还是扔了吧",
       "next": "n_0333",
       "sourceLine": 331
     },
@@ -2932,12 +3187,12 @@
       "type": "choice",
       "options": [
         {
-          "text": "我也建议你丢掉",
+          "text": "别带着了，万一真能定位呢",
           "next": "n_0336",
           "legacyBranch": 239
         },
         {
-          "text": "我觉得没那么严重",
+          "text": "先留着吧，里面说不定有他们的消息",
           "next": "n_0348",
           "legacyBranch": 254
         }
@@ -2949,7 +3204,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "对啊，这玩意感觉是定时炸弹",
+      "text": "对啊",
       "next": "n_0337",
       "sourceLine": 336,
       "legacyBranch": 239
@@ -2959,7 +3214,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "不知道什么时候就会出事",
+      "text": "好不容易才甩掉他们",
       "next": "n_0338",
       "sourceLine": 337
     },
@@ -2968,7 +3223,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "我躲还躲不及呢，最好别惹麻烦",
+      "text": "可别又给找着了",
       "next": "n_0340",
       "sourceLine": 338
     },
@@ -2981,7 +3236,7 @@
           "legacyBranch": 243
         },
         {
-          "text": "别留指纹，避开摄像头",
+          "text": "别扔在你准备过夜的地方啊",
           "next": "ch1_d1_0340_b1",
           "legacyBranch": 243
         }
@@ -3008,7 +3263,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "放心，隔着披萨袋子拿的",
+      "text": "那还用你说",
       "next": "n_0343"
     },
     "n_0343": {
@@ -3051,10 +3306,26 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "好吧，我听你的，手机就带在身上了",
-      "next": "n_0349",
+      "text": "也是……",
+      "next": "ch1_d1_call_back",
       "sourceLine": 348,
       "legacyBranch": 254
+    },
+    "ch1_d1_call_back": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "他们要是再打电话过来呢",
+      "next": "ch1_d1_keep_phone"
+    },
+    "ch1_d1_keep_phone": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "行，先留一会儿",
+      "next": "n_0349"
     },
     "n_0349": {
       "type": "message",
@@ -3149,7 +3420,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "好啦，我准备躺下了，好像今晚应该不会冷吧",
+      "text": "我准备躺下了，好像今晚应该不会冷吧",
       "next": "n_0361",
       "sourceLine": 359
     },
@@ -3184,7 +3455,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "我先睡啦，明早说不定还要你帮忙呢",
+      "text": "我先睡了，明早说不定还要你帮忙呢",
       "next": "n_0366",
       "sourceLine": 365
     },
@@ -3219,7 +3490,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "好了，不跟你闹了，我先睡啦，明早说不定还要你帮忙呢",
+      "text": "不跟你闹了，我先睡了，明早说不定还要你帮忙呢",
       "next": "n_0371",
       "sourceLine": 370
     },
@@ -3236,7 +3507,7 @@
       "type": "wait",
       "durationSec": 900,
       "label": "预计15分钟",
-      "next": "n_0374",
+      "next": "n_0373",
       "sourceLine": 372
     },
     "n_0373": {
@@ -3470,7 +3741,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "这叫兵不血刃",
+      "text": "这叫兵不血刃，你懂不懂啊hhh",
       "next": "ch1_d1_0402_b3"
     },
     "ch1_d1_0402_b3": {
@@ -3505,9 +3776,17 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "就从西武百货走过来两条街，有一栋楼的天台是没人管的",
-      "next": "n_0409",
+      "text": "从西武百货走过来两条街，有栋楼的天台没人管",
+      "next": "ch1_d1_roof",
       "sourceLine": 407
+    },
+    "ch1_d1_roof": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "我以前经常来这儿",
+      "next": "n_0409"
     },
     "n_0409": {
       "type": "choice",
@@ -3530,7 +3809,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "...有是有",
+      "text": "……有啊",
       "next": "ch1_d1_0409_b2"
     },
     "ch1_d1_0409_b2": {
@@ -3539,14 +3818,59 @@
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
       "text": "不想回",
+      "next": "ch1_d1_stay_q"
+    },
+    "ch1_d1_stay_q": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "没朋友能借你住一晚？",
+          "next": "ch1_d1_stay_yes"
+        },
+        {
+          "text": "那你就睡这儿啊？",
+          "next": "ch1_d1_stay_here"
+        }
+      ]
+    },
+    "ch1_d1_stay_yes": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "有啊",
+      "next": "ch1_d1_stay_before"
+    },
+    "ch1_d1_stay_before": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "以前已经麻烦过人家好长时间了",
+      "next": "ch1_d1_stay_pause"
+    },
+    "ch1_d1_stay_pause": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "……",
       "next": "ch1_d1_0409_b3"
+    },
+    "ch1_d1_stay_here": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "不然呢，睡大街？",
+      "next": "n_0413"
     },
     "ch1_d1_0409_b3": {
       "type": "message",
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "在外面要么睡公园，要么就天台喽",
+      "text": "再说这儿又不是不能睡",
       "next": "n_0413"
     },
     "n_0412": {
@@ -3554,10 +3878,18 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "是啊，要么在公园里要么在天台喽",
-      "next": "n_0413",
+      "text": "以前倒没怎么在这儿睡过",
+      "next": "ch1_d1_alone",
       "sourceLine": 412,
       "legacyBranch": 301
+    },
+    "ch1_d1_alone": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "一个人待着挺舒服的",
+      "next": "n_0413"
     },
     "n_0413": {
       "type": "message",
@@ -3582,9 +3914,17 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "什么银行门口啊那些都是骗人的，当你在城市里睡了几个月之后，你就知道，还是公园和天台最靠谱",
-      "next": "n_0417",
+      "text": "还有什么银行门口，都是骗人的",
+      "next": "ch1_d1_bank",
       "sourceLine": 415
+    },
+    "ch1_d1_bank": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "睡得好好的就有人来叫你",
+      "next": "n_0417"
     },
     "n_0417": {
       "type": "choice",
@@ -3699,7 +4039,7 @@
       "traceTitle": "后巷袖口的色块",
       "traceCategory": "clue",
       "traceMode": "record",
-      "text": "垃圾箱缝里偷拍到的糊图，那人手上有个像蒙德里安格子画一样的文身，怎么看都不像普通混混。",
+      "text": "从垃圾箱侧面的破洞里偷拍到的糊图，那人手上有个像蒙德里安格子画一样的文身，怎么看都不像普通混混。",
       "varName": "global.ch1_tattoo_photo",
       "varValue": true,
       "next": "n_0428",
@@ -3757,7 +4097,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "唔，改天再跟你慢慢聊这个啦",
+      "text": "改天再跟你慢慢聊这个",
       "next": "n_0432",
       "sourceLine": 431,
       "legacyBranch": 313
@@ -3902,7 +4242,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "哼，不过真打起来，凭我这跆拳水准也能踹飞他",
+      "text": "不过我那一脚没踹出去还是有点可惜",
       "next": "n_0444"
     },
     "ch1_d1_recap_trust1": {
@@ -3918,7 +4258,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "没想到人还挺靠谱",
+      "text": "没想到关键时刻还挺靠谱的，谢啦",
       "next": "n_0444"
     },
     "ch1_d1_recap_banter1": {
@@ -3934,7 +4274,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "好歹没真把我晾在垃圾箱里",
+      "text": "至少没真把我一个人丢在垃圾箱里不管，算你还有点良心",
       "next": "n_0444"
     },
     "n_0444": {
@@ -3942,7 +4282,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "嗯~~不管怎么说，今天要谢谢你！",
+      "text": "今天真是一团糟",
       "next": "n_0445",
       "sourceLine": 444
     },
@@ -3951,7 +4291,7 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "今天真是一团糟，好在有你可以聊聊",
+      "text": "好在有你可以聊聊",
       "next": "n_0446",
       "sourceLine": 445
     },
@@ -3960,9 +4300,31 @@
       "side": "left",
       "speaker": "unknown",
       "speakerDisplay": "未知用户",
-      "text": "好像现在感觉没那么糟了",
-      "next": "n_0447",
+      "text": "好像现在也没那么糟了",
+      "next": "ch1_d1_roof_pause",
       "sourceLine": 446
+    },
+    "ch1_d1_roof_pause": {
+      "type": "wait",
+      "durationSec": 2,
+      "label": "预计2秒",
+      "next": "ch1_d1_roof_byway"
+    },
+    "ch1_d1_roof_byway": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "对了",
+      "next": "ch1_d1_roof_name"
+    },
+    "ch1_d1_roof_name": {
+      "type": "message",
+      "side": "left",
+      "speaker": "unknown",
+      "speakerDisplay": "未知用户",
+      "text": "还没告诉你我叫什么",
+      "next": "n_0447"
     },
     "n_0447": {
       "type": "message",
@@ -4012,16 +4374,30 @@
       "options": [
         {
           "text": "miko?",
-          "next": "n_0456",
+          "next": "ch1_d1_last_name",
           "legacyBranch": 328
         },
         {
           "text": "你是女生？",
-          "next": "n_0456",
+          "next": "ch1_d1_last_girl",
           "legacyBranch": 328
         }
       ],
       "sourceLine": 453
+    },
+    "ch1_d1_last_girl": {
+      "type": "set_var",
+      "varName": "ch1_last_reply",
+      "varOp": "set",
+      "varValue": "girl",
+      "next": "n_0456"
+    },
+    "ch1_d1_last_name": {
+      "type": "set_var",
+      "varName": "ch1_last_reply",
+      "varOp": "set",
+      "varValue": "name",
+      "next": "n_0456"
     },
     "n_0456": {
       "type": "message",
@@ -4053,8 +4429,15 @@
       "speaker": "system",
       "speakerDisplay": "",
       "text": "对方已上线",
-      "next": "n_0460",
+      "next": "ch1_d2_hall_reset",
       "sourceLine": 459
+    },
+    "ch1_d2_hall_reset": {
+      "type": "set_var",
+      "varName": "ch1_hall_linked",
+      "varOp": "set",
+      "varValue": false,
+      "next": "n_0460"
     },
     "n_0460": {
       "type": "message",
@@ -4062,8 +4445,82 @@
       "speaker": "miko",
       "speakerDisplay": "Miko",
       "text": "hi！早上好！",
-      "next": "n_0461",
+      "next": "ch1_d2_last_check",
       "sourceLine": 460
+    },
+    "ch1_d2_last_check": {
+      "type": "condition",
+      "varName": "ch1_last_reply",
+      "varOp": "==",
+      "varValue": "name",
+      "trueNext": "ch1_d2_last_name",
+      "falseNext": "ch1_d2_last_check_girl",
+      "comment": "昨晚聊过昵称时接昵称话题，否则继续检查昨晚的其他选择。"
+    },
+    "ch1_d2_last_check_girl": {
+      "type": "condition",
+      "varName": "ch1_last_reply",
+      "varOp": "==",
+      "varValue": "girl",
+      "trueNext": "ch1_d2_last_girl",
+      "falseNext": "n_0461",
+      "comment": "昨晚已有性别话题时才接相应回忆。"
+    },
+    "ch1_d2_last_name": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "昨天睡着了",
+      "next": "ch1_d2_capital"
+    },
+    "ch1_d2_capital": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "还有，是Miko",
+      "next": "ch1_d2_capital_2"
+    },
+    "ch1_d2_capital_2": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "M要大写",
+      "next": "n_0461"
+    },
+    "ch1_d2_last_girl": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "刚看见你昨天最后那句话",
+      "next": "ch1_d2_girl_q"
+    },
+    "ch1_d2_girl_q": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "你一直以为我是男的？？？",
+      "next": "ch1_d2_girl_pause"
+    },
+    "ch1_d2_girl_pause": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "……",
+      "next": "ch1_d2_girl_skip"
+    },
+    "ch1_d2_girl_skip": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "算了，大清早的我大人有大量，不跟你计较！",
+      "next": "n_0461"
     },
     "n_0461": {
       "type": "message",
@@ -4115,7 +4572,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "要死啊你！怎么没回应了！",
+      "text": "你还在吗？",
       "next": "n_0468",
       "sourceLine": 466
     },
@@ -4307,7 +4764,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "完蛋了，我才想起我没钱，昨晚买披萨把钱都用完了",
+      "text": "完蛋了，昨晚那块破披萨把我的钱全吃了",
       "next": "n_0489",
       "sourceLine": 488
     },
@@ -4316,7 +4773,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "对了，去便利店看看，说不定能搞点什么吃",
+      "text": "对了，我去趟便利店",
       "next": "n_0491",
       "sourceLine": 489
     },
@@ -4324,13 +4781,13 @@
       "type": "choice",
       "options": [
         {
-          "text": "你的意思是说偷么？",
-          "next": "n_0502",
+          "text": "你不是没钱么？",
+          "next": "n_0508",
           "legacyBranch": 359
         },
         {
-          "text": "我觉得你还是饿一顿吧",
-          "next": "n_0508",
+          "text": "你不会打算偷吧？",
+          "next": "n_0502",
           "legacyBranch": 366
         }
       ],
@@ -4342,59 +4799,16 @@
       "speaker": "miko",
       "speakerDisplay": "Miko",
       "text": "喂！你再说我翻脸了啊！",
-      "next": "n_0495",
+      "next": "n_0487",
       "sourceLine": 494,
       "legacyBranch": 354
-    },
-    "n_0495": {
-      "type": "message",
-      "side": "left",
-      "speaker": "miko",
-      "speakerDisplay": "Miko",
-      "text": "好啦，我去弄点吃的",
-      "next": "n_0496",
-      "sourceLine": 495
-    },
-    "n_0496": {
-      "type": "message",
-      "side": "left",
-      "speaker": "miko",
-      "speakerDisplay": "Miko",
-      "text": "完蛋了，我才想起我没钱，昨晚买披萨把钱都用完了",
-      "next": "n_0497",
-      "sourceLine": 496
-    },
-    "n_0497": {
-      "type": "message",
-      "side": "left",
-      "speaker": "miko",
-      "speakerDisplay": "Miko",
-      "text": "对了，去便利店看看，说不定能搞点什么吃",
-      "next": "n_0499",
-      "sourceLine": 497
-    },
-    "n_0499": {
-      "type": "choice",
-      "options": [
-        {
-          "text": "你的意思是说偷么？",
-          "next": "n_0502",
-          "legacyBranch": 359
-        },
-        {
-          "text": "我觉得你还是饿一顿吧",
-          "next": "n_0508",
-          "legacyBranch": 366
-        }
-      ],
-      "sourceLine": 499
     },
     "n_0502": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "偷？什么偷？",
+      "text": "偷你个头啊",
       "next": "n_0503",
       "sourceLine": 502,
       "legacyBranch": 359
@@ -4404,43 +4818,16 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "你当然可以说闲话啦，你又不饿",
-      "next": "n_0504",
+      "text": "你等着",
+      "next": "n_0510",
       "sourceLine": 503
-    },
-    "n_0504": {
-      "type": "message",
-      "side": "left",
-      "speaker": "miko",
-      "speakerDisplay": "Miko",
-      "text": "我问你，你身上没有钱，没有住的地方，你能在这个城市里活多久？",
-      "next": "n_0505",
-      "sourceLine": 504
-    },
-    "n_0505": {
-      "type": "message",
-      "side": "left",
-      "speaker": "miko",
-      "speakerDisplay": "Miko",
-      "text": "你就只会跑回家，对着爸妈哭，对吧？",
-      "next": "n_0506",
-      "sourceLine": 505
-    },
-    "n_0506": {
-      "type": "message",
-      "side": "left",
-      "speaker": "miko",
-      "speakerDisplay": "Miko",
-      "text": "我都懒得说你",
-      "next": "n_0513",
-      "sourceLine": 506
     },
     "n_0508": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "不行，我不能饿",
+      "text": "没钱就不让进了？",
       "next": "n_0509",
       "sourceLine": 508,
       "legacyBranch": 366
@@ -4450,7 +4837,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我饿了就没法思考了",
+      "text": "我去碰碰运气",
       "next": "n_0510",
       "sourceLine": 509
     },
@@ -4459,7 +4846,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "昨晚那披萨太小了，虽然很难吃，但我却希望它大一些呢",
+      "text": "反正我不能饿",
       "next": "n_0511",
       "sourceLine": 510
     },
@@ -4468,18 +4855,9 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "难吃到吐的食物，同时又希望吃更多，真是矛盾...",
-      "next": "n_0512",
-      "sourceLine": 511
-    },
-    "n_0512": {
-      "type": "message",
-      "side": "left",
-      "speaker": "miko",
-      "speakerDisplay": "Miko",
-      "text": "好啦，我先去看看",
+      "text": "我饿了就没法思考了",
       "next": "n_0513",
-      "sourceLine": 512
+      "sourceLine": 511
     },
     "n_0513": {
       "type": "message",
@@ -4512,7 +4890,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "哈哈哈哈我搞到吃的了",
+      "text": "哈哈哈哈我搞到吃的了！",
       "next": "n_0517",
       "sourceLine": 516
     },
@@ -4521,7 +4899,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "便利店也就只有面包什么的，我总不能拿泡面吧",
+      "text": "面包！",
       "next": "n_0518",
       "sourceLine": 517
     },
@@ -4530,9 +4908,17 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "其实，泡面也挺好吃的，至少比什么Coquilles好吃多了",
-      "next": "n_0519",
+      "text": "其实我比较想吃泡面的",
+      "next": "ch1_d2_coq",
       "sourceLine": 518
+    },
+    "ch1_d2_coq": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "至少比什么鬼Coquilles好吃一万倍好吗！",
+      "next": "n_0519"
     },
     "n_0519": {
       "type": "dictionary",
@@ -4545,20 +4931,28 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "泡面yyds",
-      "next": "n_0522",
+      "text": "泡面万岁！",
+      "next": "ch1_d2_extra",
       "sourceLine": 520
+    },
+    "ch1_d2_extra": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "不过再跟人家要碗泡面就有点过分了",
+      "next": "n_0522"
     },
     "n_0522": {
       "type": "choice",
       "options": [
         {
-          "text": "你真的是偷了？",
+          "text": "你还真去要了啊？",
           "next": "n_0525",
           "legacyBranch": 377
         },
         {
-          "text": "Coq...",
+          "text": "怎么要到的，教教我",
           "next": "n_0532",
           "legacyBranch": 381
         }
@@ -4570,7 +4964,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "偷你妹啊！我是向便利店小哥要的",
+      "text": "不然呢",
       "next": "n_0526",
       "sourceLine": 525,
       "legacyBranch": 377
@@ -4580,7 +4974,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "反正他们过期的都要丢掉，给我一个面包吃又怎么样",
+      "text": "你想啊，我这么个美少女眼泪汪汪地站在他面前",
       "next": "n_0527",
       "sourceLine": 526
     },
@@ -4589,47 +4983,16 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "你觉得我这种美少女站在小哥面前，眼泪汪汪地要一个面包，会没有人给么？",
-      "next": "n_0529",
+      "text": "他好意思不给么？",
+      "next": "n_0534",
       "sourceLine": 527
-    },
-    "n_0529": {
-      "type": "choice",
-      "options": [
-        {
-          "text": "是是是，你厉害",
-          "next": "ch1_d2_0529_a1",
-          "legacyBranch": 387
-        },
-        {
-          "text": "美少女？Excuse me?",
-          "next": "ch1_d2_0529_b1",
-          "legacyBranch": 387
-        }
-      ],
-      "sourceLine": 529
-    },
-    "ch1_d2_0529_a1": {
-      "type": "message",
-      "side": "left",
-      "speaker": "miko",
-      "speakerDisplay": "Miko",
-      "text": "听着怎么这么敷衍",
-      "next": "n_0542"
-    },
-    "ch1_d2_0529_b1": {
-      "type": "set_var",
-      "varName": "miko_banter",
-      "varOp": "add",
-      "varValue": 1,
-      "next": "n_0541"
     },
     "n_0532": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "扇贝啦！笨蛋",
+      "text": "你学不会的",
       "next": "n_0533",
       "sourceLine": 532,
       "legacyBranch": 381
@@ -4639,7 +5002,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "哎，你猜我怎么搞到吃的？",
+      "text": "首先你得长得好看",
       "next": "n_0534",
       "sourceLine": 533
     },
@@ -4648,7 +5011,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我走到便利店小哥面前，就眼泪汪汪地看着他",
+      "text": "我走到便利店小哥面前",
       "next": "n_0535",
       "sourceLine": 534
     },
@@ -4658,17 +5021,8 @@
       "speaker": "miko",
       "speakerDisplay": "Miko",
       "text": "“请问，那个，我饿了，能不能给我一个面包吃，喵~”",
-      "next": "n_0536",
-      "sourceLine": 535
-    },
-    "n_0536": {
-      "type": "message",
-      "side": "left",
-      "speaker": "miko",
-      "speakerDisplay": "Miko",
-      "text": "搞定！",
       "next": "n_0538",
-      "sourceLine": 536
+      "sourceLine": 535
     },
     "n_0538": {
       "type": "choice",
@@ -4679,7 +5033,7 @@
           "legacyBranch": 387
         },
         {
-          "text": "我真的对你无语了",
+          "text": "他什么反应？",
           "next": "n_0541",
           "legacyBranch": 387
         }
@@ -4699,24 +5053,40 @@
       "speaker": "miko",
       "speakerDisplay": "Miko",
       "text": "少来，我这叫真情流露",
-      "next": "n_0542"
+      "next": "n_0541"
     },
     "n_0541": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "怎样！不信啊！",
-      "next": "n_0542",
+      "text": "他笑了半天",
+      "next": "ch1_d2_bread",
       "sourceLine": 541,
       "legacyBranch": 387
+    },
+    "ch1_d2_bread": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "不过我刚说到饿了，他就已经在拿面包了",
+      "next": "ch1_d2_meow"
+    },
+    "ch1_d2_meow": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "感觉我刚才那声喵都白叫了，真是亏大了！",
+      "next": "n_0542"
     },
     "n_0542": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "那你来我面前，看我问你要面包啊",
+      "text": "还剩一口，你来不来？",
       "next": "n_0544",
       "sourceLine": 542
     },
@@ -4741,36 +5111,88 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "不来算了！我现在要走了，等会再跟你聊",
-      "next": "n_0548",
+      "text": "不来拉倒",
+      "next": "ch1_d2_retry",
       "sourceLine": 547,
       "legacyBranch": 390
-    },
-    "n_0548": {
-      "type": "message",
-      "side": "right",
-      "speaker": "player",
-      "speakerDisplay": "",
-      "text": "你要去哪儿",
-      "next": "n_0550",
-      "sourceLine": 548
     },
     "n_0549": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "算了",
-      "next": "n_0550",
+      "text": "来晚了",
+      "next": "ch1_d2_last_bite",
       "sourceLine": 549,
       "legacyBranch": 403
+    },
+    "ch1_d2_last_bite": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "最后一口刚吃完",
+      "next": "ch1_d2_retry"
+    },
+    "ch1_d2_retry": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "哎，我刚才又试了一下",
+      "next": "ch1_d2_retry_no"
+    },
+    "ch1_d2_retry_no": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "还是打不出去",
+      "next": "ch1_d2_home_q"
+    },
+    "ch1_d2_home_q": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "给你家里打的？",
+          "next": "ch1_d2_call_home"
+        },
+        {
+          "text": "昨天那帮人还有动静吗？",
+          "next": "ch1_d2_pursuers"
+        }
+      ]
+    },
+    "ch1_d2_call_home": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "嗯",
+      "next": "n_0550"
+    },
+    "ch1_d2_pursuers": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "没看见",
+      "next": "ch1_d2_uneasy"
+    },
+    "ch1_d2_uneasy": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "就是一直没动静，我才有点不放心",
+      "next": "n_0550"
     },
     "n_0550": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我打算回家看看，昨天让我有点不安心",
+      "text": "我还是回去一趟吧",
       "next": "n_0551",
       "sourceLine": 550
     },
@@ -4788,9 +5210,17 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "嗯，那等会聊",
-      "next": "n_0553",
+      "text": "反正看一眼又不会少块肉",
+      "next": "ch1_d2_again",
       "sourceLine": 552
+    },
+    "ch1_d2_again": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "大不了再出来",
+      "next": "n_0553"
     },
     "n_0553": {
       "type": "message",
@@ -4822,7 +5252,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "有一个问题...",
+      "text": "……我走到地铁站了",
       "next": "n_0557",
       "sourceLine": 556
     },
@@ -4831,7 +5261,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我身上没钱啊",
+      "text": "兜里连张地铁票的钱都没有",
       "next": "n_0558",
       "sourceLine": 557
     },
@@ -4909,7 +5339,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "还是算了",
+      "text": "算了，我还是去闸口看看吧",
       "next": "n_0572",
       "sourceLine": 570,
       "legacyBranch": 417
@@ -5187,19 +5617,19 @@
       "speaker": "miko",
       "speakerDisplay": "Miko",
       "text": "不过也有被人说穿着不好看",
-      "next": "n_0608",
+      "next": "ch1_d2_0608_check",
       "sourceLine": 606
     },
     "n_0608": {
       "type": "choice",
       "options": [
         {
-          "text": "你穿着jk制服起飞踢？？？",
-          "next": "ch1_d2_0608_check",
+          "text": "等等，你昨天就穿这身踢的人？",
+          "next": "n_0611",
           "legacyBranch": 473
         },
         {
-          "text": "jk制服好看！",
+          "text": "JK制服好看！",
           "next": "n_0638",
           "legacyBranch": 488
         }
@@ -5212,15 +5642,28 @@
       "varName": "ch1_bin_escape",
       "varOp": "==",
       "varValue": "trick",
-      "trueNext": "ch1_d2_0608_trick1",
-      "falseNext": "n_0611"
+      "trueNext": "ch1_d2_jk_trick",
+      "falseNext": "n_0608"
+    },
+    "ch1_d2_jk_trick": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "你昨天还打算穿着这身踢人？",
+          "next": "ch1_d2_0608_trick1"
+        },
+        {
+          "text": "JK制服好看！",
+          "next": "n_0638"
+        }
+      ]
     },
     "ch1_d2_0608_trick1": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "昨晚那是听你的没踢好吧",
+      "text": "最后也没踢啊",
       "next": "ch1_d2_0608_trick2"
     },
     "ch1_d2_0608_trick2": {
@@ -5228,7 +5671,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "真起脚的话，跳步侧踢照样放倒他",
+      "text": "还不是听你的",
       "next": "n_0614"
     },
     "n_0611": {
@@ -5246,7 +5689,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "怎样？！算便宜他啦！不过他也晕了",
+      "text": "有什么问题么？",
       "next": "n_0614",
       "sourceLine": 612
     },
@@ -5259,7 +5702,7 @@
           "legacyBranch": 476
         },
         {
-          "text": "我也想晕一下...",
+          "text": "有机会表演一下？",
           "next": "n_0625",
           "legacyBranch": 480
         }
@@ -5296,7 +5739,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我可不敢，踢人我都怕...要不是为了逃跑，我也不敢那么大胆子",
+      "text": "我可不敢，踢人我都怕疼",
       "next": "n_0622",
       "sourceLine": 620
     },
@@ -5328,7 +5771,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "你等着啊，总有机会踢你的",
+      "text": "你站我跟前我就给你表演一个",
       "next": "n_0626",
       "sourceLine": 625,
       "legacyBranch": 480
@@ -5338,7 +5781,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "你真是抖m啊，被人踢很好玩么？",
+      "text": "怎么还主动找踢啊，你是抖m么？",
       "next": "n_0627",
       "sourceLine": 626
     },
@@ -5412,7 +5855,7 @@
           "legacyBranch": 495
         },
         {
-          "text": "你还是给家里打个电话吧",
+          "text": "你爸知道你跑出来了吗？",
           "next": "n_0659",
           "legacyBranch": 504
         }
@@ -5483,7 +5926,7 @@
           "legacyBranch": 495
         },
         {
-          "text": "你还是给家里打个电话吧",
+          "text": "你爸知道你跑出来了吗？",
           "next": "n_0659",
           "legacyBranch": 504
         }
@@ -5548,7 +5991,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "他整天忙得不见人影",
+      "text": "他整天忙得不见人影，哪管得了我",
       "next": "n_0656"
     },
     "n_0656": {
@@ -5575,7 +6018,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "跟你说了，我这破手机出毛病了啊",
+      "text": "废话",
       "next": "n_0660",
       "sourceLine": 659,
       "legacyBranch": 504
@@ -5585,7 +6028,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "钱昨晚就用光了啊",
+      "text": "都快一个星期了",
       "next": "n_0661",
       "sourceLine": 660
     },
@@ -5594,7 +6037,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我跑出来也快一个星期了...",
+      "text": "他要是还没发现……",
       "next": "n_0662",
       "sourceLine": 661
     },
@@ -5603,7 +6046,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "应该不会有什么事吧",
+      "text": "算了",
       "next": "n_0663",
       "sourceLine": 662
     },
@@ -5612,43 +6055,9 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我爸...",
-      "next": "n_0665",
-      "sourceLine": 663
-    },
-    "n_0665": {
-      "type": "choice",
-      "options": [
-        {
-          "text": "你爸怎么了？",
-          "next": "ch1_d2_0665_a1",
-          "legacyBranch": 501
-        },
-        {
-          "text": "你是为什么要离家出走呢？",
-          "next": "n_0668",
-          "legacyBranch": 501
-        }
-      ],
-      "sourceLine": 665
-    },
-    "ch1_d2_0665_a1": {
-      "type": "message",
-      "side": "left",
-      "speaker": "miko",
-      "speakerDisplay": "Miko",
-      "text": "他整天忙得不见人影",
-      "next": "n_0668"
-    },
-    "n_0668": {
-      "type": "message",
-      "side": "left",
-      "speaker": "miko",
-      "speakerDisplay": "Miko",
-      "text": "算了，不说了，说起来就烦",
+      "text": "说起来就烦",
       "next": "n_0669",
-      "sourceLine": 668,
-      "legacyBranch": 501
+      "sourceLine": 663
     },
     "n_0669": {
       "type": "message",
@@ -5699,7 +6108,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "街上始终都是没人啊",
+      "text": "还是一个人都没有",
       "next": "n_0675",
       "sourceLine": 674
     },
@@ -5708,7 +6117,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "你知道我最讨厌这地方的是什么吗？就是街上没什么人",
+      "text": "我最讨厌这地方的就是这个",
       "next": "n_0676",
       "sourceLine": 675
     },
@@ -5717,7 +6126,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我爸觉得这才是住家的好地方，我就不喜欢",
+      "text": "我爸还觉得清静，适合住家",
       "next": "n_0677",
       "sourceLine": 676
     },
@@ -5726,42 +6135,24 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我喜欢热闹的地方，街上人来人往多热闹",
-      "next": "n_0678",
-      "sourceLine": 677
-    },
-    "n_0678": {
-      "type": "message",
-      "side": "left",
-      "speaker": "miko",
-      "speakerDisplay": "Miko",
-      "text": "这样冷冷清清，房子跟房子离那么远，一家人就躲在自己的房子，一点都不好",
+      "text": "我就喜欢热闹点的地方",
       "next": "n_0679",
-      "sourceLine": 678
+      "sourceLine": 677
     },
     "n_0679": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "啊，花园还是那样啊，女贞叶子都红了呢",
+      "text": "哎，花园里的女贞叶子都红了",
       "next": "n_0680",
       "sourceLine": 679
     },
     "n_0680": {
       "type": "dictionary",
       "term": "女贞",
-      "next": "n_0681",
-      "sourceLine": 680
-    },
-    "n_0681": {
-      "type": "message",
-      "side": "left",
-      "speaker": "miko",
-      "speakerDisplay": "Miko",
-      "text": "Life",
       "next": "n_0683",
-      "sourceLine": 681
+      "sourceLine": 680
     },
     "n_0683": {
       "type": "choice",
@@ -5784,7 +6175,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "等等，我觉得有点奇怪",
+      "text": "等等",
       "next": "n_0687",
       "sourceLine": 686,
       "legacyBranch": 519
@@ -5794,7 +6185,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我家静悄悄的，门锁得好好的，但好像没人，怎么会呢",
+      "text": "我按了半天门铃都没人来开门",
       "next": "n_0688",
       "sourceLine": 687
     },
@@ -5803,7 +6194,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "这个时间我爸应该在家啊",
+      "text": "这个时间我爸应该在家的啊",
       "next": "n_0689",
       "sourceLine": 688
     },
@@ -5812,7 +6203,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "你等等，我从后院翻进去",
+      "text": "算了，我从后院翻进去",
       "next": "n_0691",
       "sourceLine": 689
     },
@@ -5820,12 +6211,12 @@
       "type": "choice",
       "options": [
         {
-          "text": "又翻墙...",
+          "text": "这也能翻？",
           "next": "ch1_d2_0691_a1",
           "legacyBranch": 524
         },
         {
-          "text": "你没有钥匙？",
+          "text": "你没带钥匙？",
           "next": "n_0694",
           "legacyBranch": 524
         }
@@ -5837,7 +6228,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "院墙矮，翻习惯了",
+      "text": "怎么不能",
       "next": "n_0695"
     },
     "n_0694": {
@@ -5845,17 +6236,25 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "废话！我怎么会有钥匙...",
-      "next": "n_0695",
+      "text": "跑出来的时候忘拿了",
+      "next": "ch1_d2_key",
       "sourceLine": 694,
       "legacyBranch": 524
+    },
+    "ch1_d2_key": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我又没打算这么快回来",
+      "next": "n_0695"
     },
     "n_0695": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "你等一下啦，我很快就翻进去了",
+      "text": "我家后院那堵墙矮得很",
       "next": "n_0696",
       "sourceLine": 695
     },
@@ -5864,9 +6263,33 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我都翻了多少年了这小院墙",
-      "next": "n_0697",
+      "text": "以前倒是摔过一回",
+      "next": "ch1_d2_fall",
       "sourceLine": 696
+    },
+    "ch1_d2_fall": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "还正好让我爸看见了",
+      "next": "ch1_d2_embarrassed"
+    },
+    "ch1_d2_embarrassed": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "丢死人了",
+      "next": "ch1_d2_wall_wait"
+    },
+    "ch1_d2_wall_wait": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "等我一下",
+      "next": "n_0697"
     },
     "n_0697": {
       "type": "message",
@@ -5898,7 +6321,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "嗯嗯，我现在正在吃东西呢",
+      "text": "进来了",
       "next": "n_0701",
       "sourceLine": 700
     },
@@ -5907,16 +6330,32 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "家里就是这点好啊，再也不用吃什么垃圾披萨了",
-      "next": "n_0702",
+      "text": "还好厨房那扇窗户没关严",
+      "next": "ch1_d2_wow",
       "sourceLine": 701
+    },
+    "ch1_d2_wow": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "哇！",
+      "next": "ch1_d2_ribs_q"
+    },
+    "ch1_d2_ribs_q": {
+      "type": "message",
+      "side": "right",
+      "speaker": "player",
+      "speakerDisplay": "",
+      "text": "怎么了？",
+      "next": "n_0702"
     },
     "n_0702": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "威士忌酱烤肋排，我的最爱！哼哼！",
+      "text": "威士忌酱烤肋排！",
       "next": "n_0703",
       "sourceLine": 702
     },
@@ -5931,7 +6370,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "好像放了几天了吧，怎么还在烤箱里",
+      "text": "哈哈哈哈哈哈，还是回家好啊",
       "next": "n_0705",
       "sourceLine": 704
     },
@@ -5940,7 +6379,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "不过还是好吃！",
+      "text": "谁爱吃那破披萨谁吃去",
       "next": "n_0707",
       "sourceLine": 705
     },
@@ -5948,12 +6387,12 @@
       "type": "choice",
       "options": [
         {
-          "text": "放了几天你不怕拉肚子？",
+          "text": "听着我都饿了",
           "next": "ch1_d2_0707_a1",
           "legacyBranch": 536
         },
         {
-          "text": "听着我都饿了",
+          "text": "你爸做的？",
           "next": "ch1_d2_0707_b1",
           "legacyBranch": 536
         }
@@ -5965,7 +6404,15 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "闻着没坏啊",
+      "text": "看在昨天帮我的份上，分你一半？",
+      "next": "ch1_d2_take_back"
+    },
+    "ch1_d2_take_back": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "算了，我收回",
       "next": "n_0710"
     },
     "ch1_d2_0707_b1": {
@@ -5973,7 +6420,15 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "分你一半？",
+      "text": "嗯",
+      "next": "ch1_d2_cook"
+    },
+    "ch1_d2_cook": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我哪有这手艺",
       "next": "n_0710"
     },
     "n_0710": {
@@ -5981,7 +6436,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我还是觉得有点不对",
+      "text": "哎？凉的",
       "next": "n_0711",
       "sourceLine": 710,
       "legacyBranch": 536
@@ -5991,16 +6446,53 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "这盘肋排烤得好好的，一块都没动过，就这么放在烤箱里",
-      "next": "n_0712",
+      "text": "怎么还在烤箱里啊",
+      "next": "ch1_d2_cold",
       "sourceLine": 711
+    },
+    "ch1_d2_cold": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "可能是昨天做的？",
+          "next": "ch1_d2_yesterday"
+        },
+        {
+          "text": "你爸呢？",
+          "next": "ch1_d2_where_dad"
+        }
+      ]
+    },
+    "ch1_d2_yesterday": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "那也不至于一块都没动吧",
+      "next": "ch1_d2_shout"
+    },
+    "ch1_d2_where_dad": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "不知道啊",
+      "next": "ch1_d2_shout"
+    },
+    "ch1_d2_shout": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "刚才在楼下喊了两声也没理我",
+      "next": "n_0712"
     },
     "n_0712": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "你等等，我去看看",
+      "text": "等一下，我上楼看看",
       "next": "n_0713",
       "sourceLine": 712
     },
@@ -6034,7 +6526,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "没人！楼上楼下我都找遍了，没人！",
+      "text": "没人",
       "next": "n_0717",
       "sourceLine": 716
     },
@@ -6043,7 +6535,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我爸不在。奇怪了",
+      "text": "楼上楼下都找过了，我爸不在家",
       "next": "n_0719",
       "sourceLine": 717
     },
@@ -6057,7 +6549,7 @@
         },
         {
           "text": "就你们俩人住？",
-          "next": "n_0722",
+          "next": "ch1_d2_two",
           "legacyBranch": 545
         }
       ],
@@ -6068,7 +6560,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "嗯，就我们俩，我妈...",
+      "text": "……",
       "next": "n_0723",
       "sourceLine": 722,
       "legacyBranch": 545
@@ -6078,16 +6570,24 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "说来话长......以后再说",
+      "text": "我家就我跟我爸",
       "next": "n_0724",
       "sourceLine": 723
+    },
+    "ch1_d2_two": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "嗯，现在就我们俩",
+      "next": "n_0724"
     },
     "n_0724": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "嗨，我找到一张纸条，是我爸写的",
+      "text": "哎，等等，我爸给我留了张纸条",
       "next": "n_0725",
       "sourceLine": 724
     },
@@ -6096,7 +6596,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "说有事要出去一段时间，叫我回来打电话给他",
+      "text": "是我爸的字，说有点事要出去几天",
       "next": "n_0726",
       "sourceLine": 725
     },
@@ -6105,7 +6605,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "这什么意思？我爸从来也不出差的，怎么莫名其妙的去哪儿了",
+      "text": "让我一回来就给他打电话",
       "next": "n_0727",
       "sourceLine": 726
     },
@@ -6114,39 +6614,48 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "他也不是这个电话啊，换电话了？",
-      "next": "n_0729",
+      "text": "下面还写了个电话号码",
+      "next": "ch1_d2_odd_number",
       "sourceLine": 727
+    },
+    "ch1_d2_odd_number": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "……这谁的号码啊",
+      "next": "n_0729"
     },
     "n_0729": {
       "type": "choice",
       "options": [
         {
-          "text": "可能是临时号码？",
-          "next": "n_0732",
+          "text": "你爸换号码了？",
+          "next": "ch1_d2_old_number",
           "legacyBranch": 552
         },
         {
-          "text": "你是不是想太多了？",
-          "next": "ch1_d2_0729_b1",
+          "text": "先打他原来的电话试试？",
+          "next": "ch1_d2_0729_b2",
           "legacyBranch": 552
         }
       ],
       "sourceLine": 729
     },
-    "ch1_d2_0729_b1": {
-      "type": "set_var",
-      "varName": "miko_banter",
-      "varOp": "add",
-      "varValue": 1,
-      "next": "ch1_d2_0729_b2"
+    "ch1_d2_old_number": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "没听他说啊，我先打他手机试试",
+      "next": "n_0732"
     },
     "ch1_d2_0729_b2": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "才没有",
+      "text": "嗯，我试试",
       "next": "n_0732"
     },
     "n_0732": {
@@ -6154,17 +6663,23 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "烤箱里的肋排又是怎么回事？",
-      "next": "n_0733",
+      "text": "厨房有电话",
+      "next": "ch1_d2_call_wait",
       "sourceLine": 732,
       "legacyBranch": 552
+    },
+    "ch1_d2_call_wait": {
+      "type": "wait",
+      "label": "预计20秒",
+      "durationSec": 20,
+      "next": "n_0733"
     },
     "n_0733": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "烤好了原封不动，拿都没拿出来。倒是没坏，应该也就一两天时间吧",
+      "text": "关机",
       "next": "n_0734",
       "sourceLine": 733
     },
@@ -6173,7 +6688,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "烤好了不吃，就走了？",
+      "text": "打了两遍，都是关机",
       "next": "n_0735",
       "sourceLine": 734
     },
@@ -6182,7 +6697,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "连烤好的菜都忘了从烤箱里拿出来...",
+      "text": "我还是觉得不对劲",
       "next": "n_0736",
       "sourceLine": 735
     },
@@ -6191,7 +6706,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "要说我还有可能，他可不是这种粗枝大叶的人",
+      "text": "他要出门，干嘛做那么一大盘肋排啊",
       "next": "n_0737",
       "sourceLine": 736
     },
@@ -6200,41 +6715,48 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "他平时不知道因为这些唧唧歪歪的事儿骂过我多少次",
-      "next": "n_0738",
-      "sourceLine": 737
-    },
-    "n_0738": {
-      "type": "message",
-      "side": "left",
-      "speaker": "miko",
-      "speakerDisplay": "Miko",
-      "text": "我才不信他也会犯这种迷糊",
+      "text": "烤好了连拿都没拿出来",
       "next": "n_0740",
-      "sourceLine": 738
+      "sourceLine": 737
     },
     "n_0740": {
       "type": "choice",
       "options": [
         {
-          "text": "嗯，你分析的有道理",
-          "next": "n_0802",
+          "text": "会不会临时有急事？",
+          "next": "ch1_d2_rush",
           "legacyBranch": 600
         },
         {
-          "text": "也许你爸急着出门呢",
-          "next": "n_0743",
+          "text": "急着走也不至于连饭都不收吧",
+          "next": "ch1_d2_tidy",
           "legacyBranch": 560
         }
       ],
       "sourceLine": 740
+    },
+    "ch1_d2_rush": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "可我爸不会啊",
+      "next": "n_0743"
+    },
+    "ch1_d2_tidy": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "就是啊，你不知道我爸这人",
+      "next": "n_0743"
     },
     "n_0743": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "那是有多急的事啊...",
+      "text": "我有一次喝完牛奶没洗杯子",
       "next": "n_0744",
       "sourceLine": 743,
       "legacyBranch": 560
@@ -6244,7 +6766,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "这纸条倒是我爹写的没错，可我总想不通",
+      "text": "他都躺床上了",
       "next": "n_0745",
       "sourceLine": 744
     },
@@ -6253,7 +6775,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "难道是我想多了，我又中二了是吧",
+      "text": "又爬起来把我叫下楼去洗杯子",
       "next": "n_0746",
       "sourceLine": 745
     },
@@ -6262,21 +6784,53 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "你真觉得没问题？",
-      "next": "n_0748",
+      "text": "烦死了",
+      "next": "ch1_d2_cup_pause",
       "sourceLine": 746
+    },
+    "ch1_d2_cup_pause": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "……",
+      "next": "ch1_d2_oven"
+    },
+    "ch1_d2_oven": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "他怎么可能把那么一大盘东西忘在烤箱里啊",
+      "next": "ch1_d2_number"
+    },
+    "ch1_d2_number": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我盯着这个号码看半天了",
+      "next": "ch1_d2_number_q"
+    },
+    "ch1_d2_number_q": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "要不要打过去问问啊",
+      "next": "n_0748"
     },
     "n_0748": {
       "type": "choice",
       "options": [
         {
-          "text": "我就觉得是你想多了",
-          "next": "n_0751",
+          "text": "先等等，再看看你爸还留了什么",
+          "next": "n_0802",
           "legacyBranch": 565
         },
         {
-          "text": "嗯，我也不确定哦",
-          "next": "n_0802",
+          "text": "可能真有急事，打过去问问？",
+          "next": "n_0751",
           "legacyBranch": 600
         }
       ],
@@ -6287,7 +6841,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "那你的意思是，我就打电话问问",
+      "text": "嗯……",
       "next": "n_0752",
       "sourceLine": 751,
       "legacyBranch": 565
@@ -6297,7 +6851,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "总觉得不踏实呢，感觉这电话有一种魔力哈哈哈哈哈",
+      "text": "可是他要是换了号码",
       "next": "n_0753",
       "sourceLine": 752
     },
@@ -6306,7 +6860,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "好吧我打字笑起来也很尴尬...",
+      "text": "直接发条短信告诉我不就行了",
       "next": "n_0754",
       "sourceLine": 753
     },
@@ -6315,7 +6869,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "那我最后再问一次，我就打电话过去了？",
+      "text": "干嘛非要等我回家啊？",
       "next": "n_0756",
       "sourceLine": 754
     },
@@ -6323,13 +6877,13 @@
       "type": "choice",
       "options": [
         {
-          "text": "打吧，真受不了你",
-          "next": "n_0759",
+          "text": "也是，先别打了",
+          "next": "n_0802",
           "legacyBranch": 570
         },
         {
-          "text": "算了，你再想想吧",
-          "next": "n_0802",
+          "text": "接通了听听是不是你爸",
+          "next": "n_0759",
           "legacyBranch": 600
         }
       ],
@@ -6340,19 +6894,10 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "好，那我去打电话了",
-      "next": "n_0760",
+      "text": "那我打了啊",
+      "next": "n_0761",
       "sourceLine": 759,
       "legacyBranch": 570
-    },
-    "n_0760": {
-      "type": "message",
-      "side": "left",
-      "speaker": "miko",
-      "speakerDisplay": "Miko",
-      "text": "厨房里有电话，等会聊",
-      "next": "n_0761",
-      "sourceLine": 760
     },
     "n_0761": {
       "type": "message",
@@ -6384,7 +6929,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我跟你说啊，好奇怪，对方电话也没有声音",
+      "text": "通了",
       "next": "n_0765",
       "sourceLine": 764
     },
@@ -6393,7 +6938,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我打通之后喂了半天，对面也不说话，我爸到底在搞什么啊",
+      "text": "我喊了好几声爸，那边一句话都没说",
       "next": "n_0767",
       "sourceLine": 765
     },
@@ -6436,7 +6981,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "明明是接通了的啊，对方就是不说话，我喊了半天，然后对面就挂了",
+      "text": "刚才还听见那头有动静呢，然后就挂了",
       "next": "n_0772",
       "sourceLine": 771
     },
@@ -6445,7 +6990,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "哎，不管了，我先去楼上休息一下，等会再打",
+      "text": "……我先上楼去",
       "next": "n_0773",
       "sourceLine": 772
     },
@@ -6576,7 +7121,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我确定是昨天那帮人！",
+      "text": "是昨天那帮人",
       "next": "n_0792",
       "sourceLine": 791
     },
@@ -6585,7 +7130,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "他们怎么知道我家在哪里的？！",
+      "text": "刚才那个电话……",
       "next": "n_0793",
       "sourceLine": 792
     },
@@ -6594,20 +7139,36 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我去我欸就家啊送as门vpoqiajegoq",
-      "next": "n_0795",
+      "text": "他们在等我回来",
+      "next": "ch1_d2_entered",
       "sourceLine": 793
+    },
+    "ch1_d2_entered": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "有人进来了",
+      "next": "ch1_d2_quiet"
+    },
+    "ch1_d2_quiet": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "别回",
+      "next": "n_0795"
     },
     "n_0795": {
       "type": "choice",
       "options": [
         {
-          "text": "你说什么啊？",
+          "text": "Miko？",
           "next": "n_0798",
           "legacyBranch": 444
         },
         {
-          "text": "看不懂！",
+          "text": "……",
           "next": "n_0798",
           "legacyBranch": 444
         }
@@ -6645,26 +7206,17 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "嗯，我再想想",
-      "next": "n_0803",
+      "text": "嗯，先不打了",
+      "next": "n_0804",
       "sourceLine": 802,
       "legacyBranch": 600
-    },
-    "n_0803": {
-      "type": "message",
-      "side": "left",
-      "speaker": "miko",
-      "speakerDisplay": "Miko",
-      "text": "反正打电话也不急这一时",
-      "next": "n_0804",
-      "sourceLine": 803
     },
     "n_0804": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我先去楼上休息一下",
+      "text": "我再去楼上看看",
       "next": "n_0806",
       "sourceLine": 804
     },
@@ -6672,12 +7224,12 @@
       "type": "choice",
       "options": [
         {
-          "text": "你家还有楼上？？",
+          "text": "楼上刚才没找过吗？",
           "next": "ch1_d2_0806_a1",
           "legacyBranch": 604
         },
         {
-          "text": "去躺会儿吧",
+          "text": "要不先歇会儿？",
           "next": "ch1_d2_0806_b1",
           "legacyBranch": 604
         }
@@ -6696,8 +7248,8 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "两层小楼而已，别大惊小怪",
-      "next": "n_0809"
+      "text": "床头那两个抽屉还没翻呢，别催",
+      "next": "n_0810"
     },
     "ch1_d2_0806_b1": {
       "type": "set_var",
@@ -6711,7 +7263,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "楼上就是卧室啦，好久没有睡过床了呢",
+      "text": "我就看一眼",
       "next": "n_0810",
       "sourceLine": 809,
       "legacyBranch": 604
@@ -6721,18 +7273,9 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "不过现在还不应该睡，我先看看",
-      "next": "n_0811",
-      "sourceLine": 810
-    },
-    "n_0811": {
-      "type": "message",
-      "side": "left",
-      "speaker": "miko",
-      "speakerDisplay": "Miko",
-      "text": "嗯？",
+      "text": "等等，我爸卧室里……",
       "next": "n_0813",
-      "sourceLine": 811
+      "sourceLine": 810
     },
     "n_0813": {
       "type": "choice",
@@ -6743,7 +7286,7 @@
           "legacyBranch": 608
         },
         {
-          "text": "有问题？",
+          "text": "又发现什么了？",
           "next": "n_0816",
           "legacyBranch": 608
         }
@@ -6755,7 +7298,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "嗯，不知道是不是我神经过敏",
+      "text": "我爸床头放了本书",
       "next": "n_0817",
       "sourceLine": 816,
       "legacyBranch": 608
@@ -6765,52 +7308,79 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我觉得我爹的卧室有哪里不对？",
-      "next": "n_0819",
+      "text": "刚才光顾着找人了，都没注意",
+      "next": "ch1_d2_bedside",
       "sourceLine": 817
     },
-    "n_0819": {
+    "ch1_d2_bedside": {
       "type": "choice",
       "options": [
         {
-          "text": "哪里不对？",
-          "next": "n_0823",
-          "legacyBranch": 613
+          "text": "床头放本书怎么了？",
+          "next": "n_0823"
         },
         {
-          "text": "睡了一个人！",
-          "next": "n_0822",
-          "legacyBranch": 611
+          "text": "什么书？",
+          "next": "n_0822"
         }
-      ],
-      "sourceLine": 819
+      ]
     },
     "n_0822": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "神经病啊你！",
-      "next": "n_0824",
+      "text": "《美的历史》",
+      "next": "ch1_d2_author",
       "sourceLine": 822,
       "legacyBranch": 611
+    },
+    "ch1_d2_author": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "艾柯写的，我爸特别喜欢",
+      "next": "ch1_d2_where_read"
+    },
+    "ch1_d2_where_read": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "可他从来不在卧室看书啊",
+      "next": "ch1_d2_book_known"
+    },
+    "ch1_d2_book_known": {
+      "type": "set_var",
+      "varName": "ch1_book_named",
+      "varOp": "set",
+      "varValue": true,
+      "next": "n_0824"
     },
     "n_0823": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我还在看，总觉得...",
-      "next": "n_0824",
+      "text": "他从来不在卧室看书的",
+      "next": "ch1_d2_book_unknown",
       "sourceLine": 823,
       "legacyBranch": 613
+    },
+    "ch1_d2_book_unknown": {
+      "type": "set_var",
+      "varName": "ch1_book_named",
+      "varOp": "set",
+      "varValue": false,
+      "next": "n_0824"
     },
     "n_0824": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "对了，这里多了一本书！",
+      "text": "他看完书一定会放回工作室",
       "next": "n_0825",
       "sourceLine": 824
     },
@@ -6819,47 +7389,16 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "他在卧室里是不看书的，他只在工作室里看书",
-      "next": "n_0827",
+      "text": "还得放回原来那个位置",
+      "next": "n_0830",
       "sourceLine": 825
-    },
-    "n_0827": {
-      "type": "choice",
-      "options": [
-        {
-          "text": "这很重要吗？",
-          "next": "n_0830",
-          "legacyBranch": 617
-        },
-        {
-          "text": "会不会是他故意留给你的？",
-          "next": "ch1_d2_0827_b1",
-          "legacyBranch": 617
-        }
-      ],
-      "sourceLine": 827
-    },
-    "ch1_d2_0827_b1": {
-      "type": "set_var",
-      "varName": "miko_trust",
-      "varOp": "add",
-      "varValue": 1,
-      "next": "ch1_d2_0827_b2"
-    },
-    "ch1_d2_0827_b2": {
-      "type": "message",
-      "side": "left",
-      "speaker": "miko",
-      "speakerDisplay": "Miko",
-      "text": "你也这么觉得？",
-      "next": "n_0830"
     },
     "n_0830": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "你是不知道啦，他简直是强迫症，这样也要摆好那样也要整齐",
+      "text": "你知道他最喜欢说什么吗",
       "next": "n_0831",
       "sourceLine": 830,
       "legacyBranch": 617
@@ -6869,7 +7408,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "你知道他最喜欢说什么？！“每一件东西都应该在它唯一应该出现的地方！”",
+      "text": "“每一件东西都应该在它唯一应该出现的地方！”",
       "next": "n_0832",
       "sourceLine": 831
     },
@@ -6878,51 +7417,57 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我烦死他了，他也烦死我了...",
-      "next": "n_0833",
-      "sourceLine": 832
-    },
-    "n_0833": {
-      "type": "message",
-      "side": "left",
-      "speaker": "miko",
-      "speakerDisplay": "Miko",
-      "text": "嗯，这本书...怎么会在这里，卧室里不应该有书",
-      "next": "n_0834",
-      "sourceLine": 833
-    },
-    "n_0834": {
-      "type": "message",
-      "side": "left",
-      "speaker": "miko",
-      "speakerDisplay": "Miko",
-      "text": "难道是他放在这儿？",
+      "text": "我都能背了",
       "next": "n_0836",
-      "sourceLine": 834
+      "sourceLine": 832
     },
     "n_0836": {
       "type": "choice",
       "options": [
         {
-          "text": "故意放这儿让你看到的？",
-          "next": "ch1_d2_0836_a1",
+          "text": "那这本书怎么跑这儿来了？",
+          "next": "ch1_d2_bed_guess",
           "legacyBranch": 623
         },
         {
-          "text": "是什么书啊？",
-          "next": "n_0839",
+          "text": "会不会是故意留给你的？",
+          "next": "ch1_d2_book_trust",
           "legacyBranch": 623
         }
       ],
       "sourceLine": 836
+    },
+    "ch1_d2_bed_guess": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "所以我才觉得奇怪啊",
+      "next": "ch1_d2_name_check"
+    },
+    "ch1_d2_book_trust": {
+      "type": "set_var",
+      "varName": "miko_trust",
+      "varOp": "add",
+      "varValue": 1,
+      "next": "ch1_d2_0836_a1"
     },
     "ch1_d2_0836_a1": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "十有八九",
-      "next": "n_0839"
+      "text": "我也在想……",
+      "next": "ch1_d2_name_check"
+    },
+    "ch1_d2_name_check": {
+      "type": "condition",
+      "varName": "ch1_book_named",
+      "varOp": "==",
+      "varValue": true,
+      "trueNext": "n_0840",
+      "falseNext": "n_0839",
+      "comment": "已提过《美的历史》时延续旧话题，否则由 Miko 说出书名。"
     },
     "n_0839": {
       "type": "message",
@@ -6945,7 +7490,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "到底怎么回事啊！？他怎么会把这本书放在这里啊",
+      "text": "我翻翻看",
       "next": "n_0843",
       "sourceLine": 841
     },
@@ -6995,7 +7540,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "啊！这里面少了一页，被撕掉了",
+      "text": "等等，这里是不是少了一页？",
       "next": "n_0848",
       "sourceLine": 847
     },
@@ -7027,7 +7572,7 @@
           "legacyBranch": 630
         },
         {
-          "text": "强迫症不会乱放书，去他工作室看看？",
+          "text": "去看看他平时放这本书的地方？",
           "next": "ch1_d2_0851_study",
           "legacyBranch": 630
         }
@@ -7060,7 +7605,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "对哦，他书房平时连我都不让随便翻",
+      "text": "对哦，他平时连书架都不让我乱翻",
       "next": "ch1_d2_study_03"
     },
     "ch1_d2_study_03": {
@@ -7076,7 +7621,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我也不明白，我找找看",
+      "text": "我再翻翻",
       "next": "n_0855",
       "sourceLine": 854,
       "legacyBranch": 630
@@ -7086,7 +7631,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "其他都没什么，就只有89这一页被撕掉了",
+      "text": "其他页都好好的，就这儿有撕过的印子",
       "next": "n_0856",
       "sourceLine": 855
     },
@@ -7095,7 +7640,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我家应该就这一本，怎么办？",
+      "text": "家里应该就这一本",
       "next": "n_0857",
       "sourceLine": 856
     },
@@ -7104,7 +7649,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "你快帮我查查这本书的89页都有什么",
+      "text": "你也帮我找找啊",
       "next": "n_0858",
       "sourceLine": 857
     },
@@ -7113,7 +7658,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "对了，我可以去网上搜搜，我去用电脑了",
+      "text": "我去开电脑",
       "next": "n_0859",
       "sourceLine": 858
     },
@@ -7164,7 +7709,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "唯独《美的历史》原来那个空位，塞了张美术馆旧门票",
+      "text": "放《美的历史》那儿空了一截，夹了张旧门票",
       "next": "ch1_d2_study_06"
     },
     "ch1_d2_study_06": {
@@ -7180,7 +7725,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "他最讨厌在纸上乱画了，肯定不是随手划的",
+      "text": "他平时最讨厌在纸上乱画了，这绝对不是随手划的！",
       "next": "ch1_d2_trace_ticket"
     },
     "ch1_d2_trace_ticket": {
@@ -7192,7 +7737,76 @@
       "text": "《美的历史》原本放着的空位被塞了一张美术馆旧门票，背面用铅笔圈了个“4”。",
       "varName": "global.ch1_study_ticket",
       "varValue": true,
-      "next": "ch1_d2_study_choice"
+      "next": "ch1_d2_hall_check"
+    },
+    "ch1_d2_hall_check": {
+      "type": "condition",
+      "varName": "global.ch1_hall4_overheard",
+      "varOp": "==",
+      "varValue": true,
+      "trueNext": "ch1_d2_hall_pause",
+      "falseNext": "ch1_d2_study_choice",
+      "comment": "听见过四号厅才在检查旧门票时联系这条线索。"
+    },
+    "ch1_d2_hall_pause": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "……哎？",
+      "next": "ch1_d2_hall_q"
+    },
+    "ch1_d2_hall_q": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "昨天打电话那个人是不是提过四号厅？",
+          "next": "ch1_d2_hall_mark"
+        },
+        {
+          "text": "这张票是哪天的？",
+          "next": "ch1_d2_ticket_date"
+        }
+      ]
+    },
+    "ch1_d2_hall_mark": {
+      "type": "set_var",
+      "varName": "ch1_hall_linked",
+      "varOp": "set",
+      "varValue": true,
+      "next": "ch1_d2_hall_yes"
+    },
+    "ch1_d2_hall_yes": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "对！我刚也想起来了",
+      "next": "ch1_d2_hall_where"
+    },
+    "ch1_d2_hall_where": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "可他说的是这儿吗？",
+      "next": "ch1_d2_ticket_search"
+    },
+    "ch1_d2_ticket_date": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "挺早以前的了，我爸以前带我去过",
+      "next": "ch1_d2_ticket_search"
+    },
+    "ch1_d2_ticket_search": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我顺手搜了下89页，就两张糊掉的教堂照片",
+      "next": "n_0869"
     },
     "ch1_d2_study_choice": {
       "type": "choice",
@@ -7279,7 +7893,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "头疼...",
+      "text": "头疼……",
       "next": "n_0870",
       "sourceLine": 869,
       "legacyBranch": 642
@@ -7315,96 +7929,26 @@
       "type": "choice",
       "options": [
         {
-          "text": "要不你休息一下",
-          "next": "n_0877",
-          "legacyBranch": 647
+          "text": "那就先睡一会儿吧",
+          "next": "n_0890"
         },
         {
-          "text": "是生病了么？",
+          "text": "你是不是有点不舒服？",
           "next": "n_0883",
           "legacyBranch": 650
         }
       ],
       "sourceLine": 874
     },
-    "n_0877": {
-      "type": "message",
-      "side": "left",
-      "speaker": "miko",
-      "speakerDisplay": "Miko",
-      "text": "我真想躺下就不起来了，好累，脑子里好乱",
-      "next": "n_0878",
-      "sourceLine": 877,
-      "legacyBranch": 647
-    },
-    "n_0878": {
-      "type": "message",
-      "side": "left",
-      "speaker": "miko",
-      "speakerDisplay": "Miko",
-      "text": "也许睡一会，也许明天就会好起来",
-      "next": "n_0880",
-      "sourceLine": 878
-    },
-    "n_0880": {
-      "type": "choice",
-      "options": [
-        {
-          "text": "赶紧去睡吧",
-          "next": "n_0890",
-          "legacyBranch": 654
-        },
-        {
-          "text": "你太累了",
-          "next": "n_0890",
-          "legacyBranch": 654
-        }
-      ],
-      "sourceLine": 880
-    },
     "n_0883": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "不知道，我想休息一下",
-      "next": "n_0884",
+      "text": "不知道，可能是没睡好吧",
+      "next": "n_0890",
       "sourceLine": 883,
       "legacyBranch": 650
-    },
-    "n_0884": {
-      "type": "message",
-      "side": "left",
-      "speaker": "miko",
-      "speakerDisplay": "Miko",
-      "text": "我真想躺下就不起来了，好累，脑子里好乱",
-      "next": "n_0885",
-      "sourceLine": 884
-    },
-    "n_0885": {
-      "type": "message",
-      "side": "left",
-      "speaker": "miko",
-      "speakerDisplay": "Miko",
-      "text": "也许睡一会，也许明天就会好起来",
-      "next": "n_0887",
-      "sourceLine": 885
-    },
-    "n_0887": {
-      "type": "choice",
-      "options": [
-        {
-          "text": "去睡吧",
-          "next": "n_0890",
-          "legacyBranch": 654
-        },
-        {
-          "text": "你太累了",
-          "next": "n_0890",
-          "legacyBranch": 654
-        }
-      ],
-      "sourceLine": 887
     },
     "n_0890": {
       "type": "message",
@@ -7412,16 +7956,22 @@
       "speaker": "miko",
       "speakerDisplay": "Miko",
       "text": "嗯，我躺着了",
-      "next": "n_0891",
+      "next": "ch1_d2_cup_wait",
       "sourceLine": 890,
       "legacyBranch": 654
+    },
+    "ch1_d2_cup_wait": {
+      "type": "wait",
+      "durationSec": 45,
+      "label": "预计45秒",
+      "next": "n_0891"
     },
     "n_0891": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "也许睡一会，也许明天就会好起来",
+      "text": "刚才下楼喝了口水",
       "next": "n_0892",
       "sourceLine": 891
     },
@@ -7430,42 +7980,86 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我觉得好孤独",
-      "next": "n_0894",
+      "text": "杯子往水池里一扔就上来了",
+      "next": "ch1_d2_cup_back",
       "sourceLine": 892
+    },
+    "ch1_d2_cup_back": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "都走到楼梯口了，又回去把它洗了",
+      "next": "n_0894"
     },
     "n_0894": {
       "type": "choice",
       "options": [
         {
-          "text": "怎么了",
-          "next": "n_0897",
-          "legacyBranch": 658
+          "text": "怕你爸起来逮你啊？",
+          "next": "ch1_d2_cup_yes"
         },
         {
-          "text": "别乱想",
-          "next": "n_0897",
-          "legacyBranch": 658
+          "text": "这回倒挺自觉的嘛",
+          "next": "ch1_d2_cup_yes"
         }
       ],
       "sourceLine": 894
+    },
+    "ch1_d2_cup_yes": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "是啊",
+      "next": "ch1_d2_cup_quiet"
+    },
+    "ch1_d2_cup_quiet": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "……",
+      "next": "ch1_d2_cup_night_pause"
+    },
+    "ch1_d2_cup_night_pause": {
+      "type": "wait",
+      "durationSec": 3,
+      "label": "预计3秒",
+      "next": "ch1_d2_cup_miss"
+    },
+    "ch1_d2_cup_miss": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我倒挺想让他出来骂我两句的",
+      "next": "n_0897"
     },
     "n_0897": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "不知道，我突然就觉得很孤独，好像这世界就只有我一个人了",
-      "next": "n_0898",
+      "text": "不知道怎么回事，突然觉得特别孤独",
+      "next": "ch1_d2_alone",
       "sourceLine": 897,
       "legacyBranch": 658
+    },
+    "ch1_d2_alone": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "好像这世界就剩我一个人了",
+      "next": "n_0898"
     },
     "n_0898": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我以前很烦我爸的",
+      "text": "我平时可烦我爸了",
       "next": "n_0899",
       "sourceLine": 898
     },
@@ -7474,7 +8068,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "他从来不跟我说什么话，跟我说的话永远都是东西收整齐之类的",
+      "text": "一天到晚不是嫌我东西乱放，就是嫌我这儿没收拾那儿没收拾",
       "next": "n_0900",
       "sourceLine": 899
     },
@@ -7483,16 +8077,24 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "很严格，严格地让人窒息",
-      "next": "n_0901",
+      "text": "有时候他一开口我就知道他要说什么了",
+      "next": "ch1_d2_dad_smile",
       "sourceLine": 900
+    },
+    "ch1_d2_dad_smile": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "以前他还挺爱笑的",
+      "next": "n_0901"
     },
     "n_0901": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "而且妈妈去世之后，他就再也没有笑过了",
+      "text": "妈妈去世以后就很少见他笑了",
       "next": "n_0903",
       "sourceLine": 901
     },
@@ -7506,7 +8108,7 @@
         },
         {
           "text": "别伤心",
-          "next": "n_0906",
+          "next": "ch1_d2_0903_b1",
           "legacyBranch": 664
         }
       ],
@@ -7517,7 +8119,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "没事，我很坚强（或者说我觉得我很坚强）",
+      "text": "干嘛道歉啊",
       "next": "n_0907",
       "sourceLine": 906,
       "legacyBranch": 664
@@ -7527,16 +8129,32 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我不会哭的",
+      "text": "又不是你的错",
       "next": "n_0908",
       "sourceLine": 907
+    },
+    "ch1_d2_0903_b1": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我没哭啊",
+      "next": "ch1_d2_0903_b2"
+    },
+    "ch1_d2_0903_b2": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "真的",
+      "next": "n_0908"
     },
     "n_0908": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我只是突然觉得我很想他",
+      "text": "我就是突然有点想我爸了",
       "next": "n_0909",
       "sourceLine": 908
     },
@@ -7558,29 +8176,68 @@
           "legacyBranch": 669
         },
         {
-          "text": "他平时会去哪里呢？",
-          "next": "n_0914",
-          "legacyBranch": 669
+          "text": "他平时这么晚不回来，一般是去哪儿了？",
+          "next": "ch1_d2_lab_where"
         }
       ],
       "sourceLine": 911
+    },
+    "ch1_d2_lab_where": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "多半还在单位吧",
+      "next": "n_0914"
     },
     "n_0914": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "他是做科研的，研究什么我也不知道",
-      "next": "n_0915",
+      "text": "他在研究所搞科研的",
+      "next": "ch1_d2_field",
       "sourceLine": 914,
       "legacyBranch": 669
+    },
+    "ch1_d2_field": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "电磁啊，力场啊什么的",
+      "next": "ch1_d2_dinner"
+    },
+    "ch1_d2_dinner": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "以前有一回吃饭，他还为了这个跟人家吵起来了",
+      "next": "ch1_d2_dinner_2"
+    },
+    "ch1_d2_dinner_2": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "害得我们一桌子人都没吃好饭",
+      "next": "ch1_d2_project"
+    },
+    "ch1_d2_project": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "不过他最近在弄什么我就不知道了",
+      "next": "n_0915"
     },
     "n_0915": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "他很忙，天天都在公司实验室，回家来也是立刻进工作室里工作",
+      "text": "天天泡在实验室里，回了家就往工作室里钻",
       "next": "n_0916",
       "sourceLine": 915
     },
@@ -7589,16 +8246,24 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "好像有一个多月了吧，他一直都很不开心，经常在电话里跟人吵",
-      "next": "n_0917",
+      "text": "好像有一个多月了吧",
+      "next": "ch1_d2_lab_calls",
       "sourceLine": 916
+    },
+    "ch1_d2_lab_calls": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "老听见他在电话里跟人吵架",
+      "next": "n_0917"
     },
     "n_0917": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "后来又莫名其妙跟我发火，我就生气跑出去了",
+      "text": "后来又莫名其妙冲我发火，我一生气就跑出来了",
       "next": "n_0918",
       "sourceLine": 917
     },
@@ -7607,7 +8272,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "他会不会出什么事啊？！",
+      "text": "他会不会真的出什么事了啊？",
       "next": "n_0920",
       "sourceLine": 918
     },
@@ -7615,24 +8280,39 @@
       "type": "choice",
       "options": [
         {
-          "text": "不会的，他没事的",
+          "text": "你听见他们在吵什么了吗？",
           "next": "n_0923",
           "legacyBranch": 675
         },
         {
-          "text": "别乱想，没事的",
-          "next": "n_0923",
-          "legacyBranch": 675
+          "text": "你爸以前也经常这样吗？",
+          "next": "ch1_d2_lab_before"
         }
       ],
       "sourceLine": 920
+    },
+    "ch1_d2_lab_before": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "以前也吵啊",
+      "next": "ch1_d2_lab_rare"
+    },
+    "ch1_d2_lab_rare": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "不过很少见他冲我发那么大的火",
+      "next": "n_0925"
     },
     "n_0923": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "难道是公司出事了？",
+      "text": "没听清",
       "next": "n_0924",
       "sourceLine": 923,
       "legacyBranch": 675
@@ -7642,7 +8322,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "公司里的事情我不清楚，不过他也并不是公司的大老板",
+      "text": "我一过去他就把门关上了",
       "next": "n_0925",
       "sourceLine": 924
     },
@@ -7651,7 +8331,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "谁知道呢，他也不跟我说这些",
+      "text": "我要是知道他在忙什么就好了",
       "next": "n_0927",
       "sourceLine": 925
     },
@@ -7767,7 +8447,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我在想，我离家出走是不是对的",
+      "text": "我要是那天没跟他吵架就好了",
       "next": "n_0941",
       "sourceLine": 940
     },
@@ -7776,29 +8456,20 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我还是应该听他的话，好好呆在家里",
-      "next": "n_0942",
-      "sourceLine": 941
-    },
-    "n_0942": {
-      "type": "message",
-      "side": "left",
-      "speaker": "miko",
-      "speakerDisplay": "Miko",
-      "text": "也许这一切都不会发生了",
+      "text": "我要是一直在家，说不定就不会这样了",
       "next": "n_0944",
-      "sourceLine": 942
+      "sourceLine": 941
     },
     "n_0944": {
       "type": "choice",
       "options": [
         {
-          "text": "你父亲也想你能够做你自己",
+          "text": "你俩吵归吵，他还给你做了肋排呢",
           "next": "n_0985",
           "legacyBranch": 716
         },
         {
-          "text": "你的确不应该逃家",
+          "text": "不过你这一跑就快一个星期了，也够你爸着急的",
           "next": "n_0947",
           "legacyBranch": 688
         }
@@ -7810,7 +8481,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "是么，你也这样想么？",
+      "text": "我知道啊",
       "next": "n_0948",
       "sourceLine": 947,
       "legacyBranch": 688
@@ -7820,7 +8491,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我后悔死了，我就不应该跟他对着吵架",
+      "text": "我现在后悔死了",
       "next": "n_0949",
       "sourceLine": 948
     },
@@ -7829,7 +8500,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "都怪我，我脑子笨死了，我永远都达不到他的要求",
+      "text": "早知道就早点回来了",
       "next": "n_0950",
       "sourceLine": 949
     },
@@ -7838,7 +8509,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我又笨，又不听话，总是惹麻烦...",
+      "text": "我还是报警吧",
       "next": "n_0951",
       "sourceLine": 950
     },
@@ -7847,7 +8518,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我还是去报警吧，我是不可能想出什么办法的",
+      "text": "我自己脑子都乱成一团了",
       "next": "n_0953",
       "sourceLine": 951
     },
@@ -7855,12 +8526,12 @@
       "type": "choice",
       "options": [
         {
-          "text": "你要振作起来！",
-          "next": "n_0985",
-          "legacyBranch": 716
+          "text": "嗯，把这两天的事都告诉警察",
+          "next": "n_0956",
+          "legacyBranch": 694
         },
         {
-          "text": "我也觉得报警比较稳妥",
+          "text": "那张纸条也留着，别弄丢了",
           "next": "n_0956",
           "legacyBranch": 694
         }
@@ -7872,7 +8543,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "好吧，我只能这么办了",
+      "text": "嗯，纸条我拿着呢",
       "next": "n_0957",
       "sourceLine": 956,
       "legacyBranch": 694
@@ -7882,7 +8553,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "脑子很乱，想不出办法了",
+      "text": "还有那本书……",
       "next": "n_0958",
       "sourceLine": 957
     },
@@ -7891,32 +8562,55 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "也许报警就是最好的办法",
-      "next": "n_0960",
+      "text": "哎，这个我要怎么跟人家说啊",
+      "next": "ch1_d2_report_book",
       "sourceLine": 958
+    },
+    "ch1_d2_report_book": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我爸床上多了本书，书还少了一页？",
+      "next": "n_0960"
     },
     "n_0960": {
       "type": "choice",
       "options": [
         {
-          "text": "不要匆忙做决定！",
-          "next": "n_0985",
-          "legacyBranch": 716
+          "text": "等等，我们再看看那本书",
+          "next": "ch1_d2_report_again"
         },
         {
-          "text": "报警吧，我也帮不了你什么了",
+          "text": "你跟警察说吧，我就陪你到这儿了",
           "next": "n_0963",
           "legacyBranch": 698
         }
       ],
       "sourceLine": 960
     },
+    "ch1_d2_report_again": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "好，我再翻翻",
+      "next": "ch1_d2_report_desk"
+    },
+    "ch1_d2_report_desk": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我都快把书给他翻烂了，回头他又得说我毛手毛脚的",
+      "next": "n_0987"
+    },
     "n_0963": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "那我去打电话了",
+      "text": "哦……",
       "next": "n_0964",
       "sourceLine": 963,
       "legacyBranch": 698
@@ -7926,7 +8620,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我头疼，等会我休息一下，晚点再聊吧",
+      "text": "也是，我都缠着你两天了",
       "next": "n_0965",
       "sourceLine": 964
     },
@@ -7935,7 +8629,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "不管怎样，谢谢你",
+      "text": "那我去打电话啦",
       "next": "n_0966",
       "sourceLine": 965
     },
@@ -7969,7 +8663,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "你还在么？",
+      "text": "我跟警察说了",
       "next": "n_0970",
       "sourceLine": 969
     },
@@ -7978,7 +8672,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我已经报警了，警察说他们会立案，我什么也不用做，我也做不了什么",
+      "text": "他们一会儿过来",
       "next": "n_0971",
       "sourceLine": 970
     },
@@ -7987,7 +8681,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "这次的事情我想了很多，我觉得我也应该要改变，不能再像以前那样任性了",
+      "text": "本来还想再问你点事的",
       "next": "n_0972",
       "sourceLine": 971
     },
@@ -7996,7 +8690,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "以后也许就是我一个人了，我得继续过下去",
+      "text": "算了",
       "next": "n_0973",
       "sourceLine": 972
     },
@@ -8005,7 +8699,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我也不知道该说什么",
+      "text": "这两天谢谢你啊",
       "next": "n_0974",
       "sourceLine": 973
     },
@@ -8014,18 +8708,9 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "总之谢谢你，我想我也该告别这种网络联系了",
-      "next": "n_0975",
-      "sourceLine": 974
-    },
-    "n_0975": {
-      "type": "message",
-      "side": "left",
-      "speaker": "miko",
-      "speakerDisplay": "Miko",
-      "text": "谢谢，有机会再见",
+      "text": "拜拜",
       "next": "n_0976",
-      "sourceLine": 975
+      "sourceLine": 974
     },
     "n_0976": {
       "type": "message",
@@ -8083,7 +8768,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "是吗？我还有救？",
+      "text": "……",
       "next": "n_0986",
       "sourceLine": 985,
       "legacyBranch": 716
@@ -8093,16 +8778,32 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "好像也是，虽然他很凶，我老是跟他吵，但他也培养了我的独立",
-      "next": "n_0987",
+      "text": "嗯",
+      "next": "ch1_d2_ribs",
       "sourceLine": 986
+    },
+    "ch1_d2_ribs": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "还是我最喜欢吃的那种",
+      "next": "ch1_d2_ribs_tidy"
+    },
+    "ch1_d2_ribs_tidy": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "他老说我吃完了连盘子都不知道收",
+      "next": "n_0987"
     },
     "n_0987": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "嗯，不管怎样吧，我还是这样的我",
+      "text": "算了，我估计这辈子也改不了了",
       "next": "n_0988",
       "sourceLine": 987
     },
@@ -8145,17 +8846,55 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "等等！我想到一个问题！",
-      "next": "n_0994",
+      "text": "我先把他的书放回去",
+      "next": "ch1_d2_book_tidy",
       "sourceLine": 993,
       "legacyBranch": 721
+    },
+    "ch1_d2_book_tidy": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "免得他回来又说我乱动他东西",
+      "next": "ch1_d2_book_pause"
+    },
+    "ch1_d2_book_pause": {
+      "type": "wait",
+      "durationSec": 4,
+      "label": "预计4秒",
+      "next": "ch1_d2_book_oh"
+    },
+    "ch1_d2_book_oh": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "哎？",
+      "next": "ch1_d2_book_hold"
+    },
+    "ch1_d2_book_hold": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "等等",
+      "next": "ch1_d2_book_open"
+    },
+    "ch1_d2_book_open": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我刚把书合上，又翻了一下",
+      "next": "n_0994"
     },
     "n_0994": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "89页被撕了，现在剩下的是88页和91页...",
+      "text": "这边是88页，翻过去就是91页了",
       "next": "n_0996",
       "sourceLine": 994
     },
@@ -8163,24 +8902,39 @@
       "type": "choice",
       "options": [
         {
-          "text": "什么意思？",
-          "next": "n_0999",
-          "legacyBranch": 724
+          "text": "等等，那90页呢？",
+          "next": "ch1_d2_page_yes"
         },
         {
-          "text": "没听懂",
+          "text": "对啊，89页被撕了嘛",
           "next": "n_0999",
           "legacyBranch": 724
         }
       ],
       "sourceLine": 996
     },
+    "ch1_d2_page_yes": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "对啊！！！",
+      "next": "ch1_d2_page_both"
+    },
+    "ch1_d2_page_both": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我们怎么光顾着找89页了？！",
+      "next": "n_1010"
+    },
     "n_0999": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "89页被撕了的话，90页也被撕了啊！",
+      "text": "89页背面呢！",
       "next": "n_1000",
       "sourceLine": 999,
       "legacyBranch": 724
@@ -8190,32 +8944,16 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "89页和90页是一页纸的正反面！",
-      "next": "n_1002",
+      "text": "90页啊！",
+      "next": "n_1005",
       "sourceLine": 1000
-    },
-    "n_1002": {
-      "type": "choice",
-      "options": [
-        {
-          "text": "所以90页呢？",
-          "next": "n_1010",
-          "legacyBranch": 729
-        },
-        {
-          "text": "还是没听懂",
-          "next": "n_1005",
-          "legacyBranch": 727
-        }
-      ],
-      "sourceLine": 1002
     },
     "n_1005": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我光是想撕掉的89页上有什么，为什么不想想撕掉的90页有什么？！",
+      "text": "撕一张纸又不能只撕一面！",
       "next": "n_1007",
       "sourceLine": 1005,
       "legacyBranch": 727
@@ -8313,12 +9051,19 @@
           "legacyBranch": 736
         },
         {
-          "text": "适合其目的，最佳秩序...什么意思？",
-          "next": "n_1020",
-          "legacyBranch": 736
+          "text": "适合其目的，最佳秩序……什么意思？",
+          "next": "ch1_d2_order"
         }
       ],
       "sourceLine": 1017
+    },
+    "ch1_d2_order": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我哪知道啊，我看得头都大了",
+      "next": "n_1021"
     },
     "n_1020": {
       "type": "message",
@@ -8335,7 +9080,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "你找到书了么？",
+      "text": "后面还写什么了？",
       "next": "n_1023",
       "sourceLine": 1021
     },
@@ -8343,7 +9088,7 @@
       "type": "choice",
       "options": [
         {
-          "text": "嗯，比例的历史演变，看看中世纪艺术的许多表现...",
+          "text": "比例的历史演变，看看中世纪艺术的许多表现……",
           "next": "n_1026",
           "legacyBranch": 739
         },
@@ -8542,34 +9287,92 @@
       "speaker": "miko",
       "speakerDisplay": "Miko",
       "text": "我爸的失踪肯定跟那帮人有关！",
-      "next": "n_1050",
+      "next": "ch1_d2_call_pause",
       "sourceLine": 1049,
       "legacyBranch": 752
+    },
+    "ch1_d2_call_pause": {
+      "type": "wait",
+      "durationSec": 3,
+      "label": "预计3秒",
+      "next": "ch1_d2_call_quiet"
+    },
+    "ch1_d2_call_quiet": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "……",
+      "next": "ch1_d2_call_recall"
+    },
+    "ch1_d2_call_recall": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我想起来了",
+      "next": "n_1050"
     },
     "n_1050": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "前天下午我接过一个家里的电话，我一看是家里的电话，就没接...",
-      "next": "n_1051",
+      "text": "前天下午家里给我打过一个电话",
+      "next": "ch1_d2_call_missed",
       "sourceLine": 1050
+    },
+    "ch1_d2_call_missed": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我看了一眼，没接",
+      "next": "ch1_d2_call_angry"
+    },
+    "ch1_d2_call_angry": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "那会儿还在生他的气呢",
+      "next": "n_1051"
     },
     "n_1051": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "肯定是他打算做肋排，打电话给我",
-      "next": "n_1052",
+      "text": "想着他再打一次我就接",
+      "next": "ch1_d2_call_night_wait",
       "sourceLine": 1051
+    },
+    "ch1_d2_call_night_wait": {
+      "type": "wait",
+      "durationSec": 5,
+      "label": "预计5秒",
+      "next": "ch1_d2_call_hold"
+    },
+    "ch1_d2_call_hold": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我还拿着手机等了一会儿",
+      "next": "ch1_d2_call_rest"
+    },
+    "ch1_d2_call_rest": {
+      "type": "wait",
+      "durationSec": 3,
+      "label": "预计3秒",
+      "next": "n_1052"
     },
     "n_1052": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "然后他们到家里来把他带走了，连烤箱都来不及关掉，就一直摆在里面了",
+      "text": "你说他是不是想叫我回家吃饭啊",
       "next": "n_1053",
       "sourceLine": 1052
     },
@@ -8578,32 +9381,22 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "他知道我就喜欢吃这个...",
-      "next": "n_1055",
+      "text": "他知道我最喜欢吃那个肋排了",
+      "next": "ch1_d2_call_resolve",
       "sourceLine": 1053
     },
-    "n_1055": {
-      "type": "choice",
-      "options": [
-        {
-          "text": "你打算怎么办？",
-          "next": "n_1058",
-          "legacyBranch": 758
-        },
-        {
-          "text": "我明白了",
-          "next": "n_1058",
-          "legacyBranch": 758
-        }
-      ],
-      "sourceLine": 1055
+    "ch1_d2_call_resolve": {
+      "type": "wait",
+      "durationSec": 4,
+      "label": "预计4秒",
+      "next": "n_1058"
     },
     "n_1058": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我要去救他！",
+      "text": "不行",
       "next": "n_1059",
       "sourceLine": 1058,
       "legacyBranch": 758
@@ -8613,7 +9406,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我决定了！",
+      "text": "我得去找他",
       "next": "n_1061",
       "sourceLine": 1059
     },
@@ -8621,12 +9414,12 @@
       "type": "choice",
       "options": [
         {
-          "text": "你怎么救啊？",
+          "text": "你知道去哪儿找他？",
           "next": "n_1064",
           "legacyBranch": 761
         },
         {
-          "text": "你想清楚啊！",
+          "text": "你先别急啊",
           "next": "n_1064",
           "legacyBranch": 761
         }
@@ -8638,34 +9431,59 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我知道哪里有蒙德里安！我爸以前带我去过",
-      "next": "ch1_d2_1064_check_ticket",
+      "text": "我知道哪儿有这幅画！",
+      "next": "ch1_d2_museum",
       "sourceLine": 1064,
       "legacyBranch": 761
     },
+    "ch1_d2_museum": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "美术馆，我爸以前带我去看过",
+      "next": "ch1_d2_1064_check_ticket"
+    },
     "ch1_d2_1064_check_ticket": {
       "type": "condition",
-      "comment": "检查 Day 2 老宅调查是否去父亲工作室翻出了背面圈着「4」的美术馆旧门票，若是则把两条线索串起来",
+      "comment": "是否在工作室找到旧门票",
       "varName": "global.ch1_study_ticket",
       "varOp": "==",
       "varValue": true,
-      "trueNext": "ch1_d2_1064_ticket1",
-      "falseNext": "n_1065"
+      "trueNext": "ch1_d2_1064_link",
+      "falseNext": "ch1_d2_1064_memory"
+    },
+    "ch1_d2_1064_link": {
+      "type": "condition",
+      "varName": "ch1_hall_linked",
+      "varOp": "==",
+      "varValue": true,
+      "trueNext": "ch1_d2_1064_ticket2",
+      "falseNext": "ch1_d2_1064_ticket1",
+      "comment": "前面已把四号厅和旧门票联系起来时确认猜测，否则此处才把两条线索接上。"
+    },
+    "ch1_d2_1064_memory": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我记得就在四号展厅后面",
+      "next": "n_1065"
     },
     "ch1_d2_1064_ticket1": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "加上刚从书架里翻出来的那张旧门票",
-      "next": "ch1_d2_1064_ticket2"
+      "text": "我擦！怪不得那张门票背面特意用铅笔圈了个4！",
+      "next": "n_1065"
     },
     "ch1_d2_1064_ticket2": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "背面圈着个 4，说的肯定是美术馆 4 号展厅",
+      "text": "那我们刚才说的四号厅，可能还真猜对了！",
       "next": "n_1065"
     },
     "n_1065": {
@@ -8673,7 +9491,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我总要做点什么！",
+      "text": "我爸从来不在卧室里看书",
       "next": "n_1066",
       "sourceLine": 1065
     },
@@ -8682,7 +9500,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "那个纸条虽然是我爸写的，但肯定是他们胁迫他写的，想等我自投罗网",
+      "text": "偏偏放了本书在床上，还撕掉这么一页",
       "next": "n_1067",
       "sourceLine": 1066
     },
@@ -8691,7 +9509,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "那帮人抓走了我爸，又到处抓我，我不能呆在这儿等死",
+      "text": "他肯定是想让我发现的",
       "next": "n_1068",
       "sourceLine": 1067
     },
@@ -8700,16 +9518,24 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "这本书才是我爸留给我的信息，他知道我能明白",
-      "next": "n_1069",
+      "text": "倒是那张纸条……",
+      "next": "ch1_d2_note_phone",
       "sourceLine": 1068
+    },
+    "ch1_d2_note_phone": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我现在越想越不敢打那个电话了",
+      "next": "n_1069"
     },
     "n_1069": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我要去救他！",
+      "text": "万一是那帮人让他写的呢",
       "next": "n_1071",
       "sourceLine": 1069
     },
@@ -8717,12 +9543,12 @@
       "type": "choice",
       "options": [
         {
-          "text": "你不要冲动！",
+          "text": "可你去了美术馆，碰上他们怎么办？",
           "next": "n_1074",
           "legacyBranch": 768
         },
         {
-          "text": "至少等天亮看清情况再去",
+          "text": "至少等天亮了再去吧",
           "next": "ch1_d2_1071_b1",
           "legacyBranch": 768
         }
@@ -8741,7 +9567,15 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "知道，我现在去也没开门",
+      "text": "我又没说现在就去",
+      "next": "ch1_d2_museum_closed"
+    },
+    "ch1_d2_museum_closed": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "黑灯瞎火的，美术馆现在也不开门啊",
       "next": "n_1075"
     },
     "n_1074": {
@@ -8749,7 +9583,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "你不要管我，我已经决定了！",
+      "text": "我先在外面看看，瞧见他们我就跑",
       "next": "n_1075",
       "sourceLine": 1074,
       "legacyBranch": 768
@@ -8759,7 +9593,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我去收拾一下东西，天一亮我就出发",
+      "text": "我先收拾一下东西，天一亮就出发",
       "next": "n_1076",
       "sourceLine": 1075
     },
@@ -8768,25 +9602,80 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "你到时候还在吧？你还会继续帮我出主意吧？",
-      "next": "n_1078",
+      "text": "对了",
+      "next": "ch1_d2_tomorrow",
       "sourceLine": 1076
+    },
+    "ch1_d2_tomorrow": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "明天……",
+      "next": "ch1_d2_tomorrow_wait"
+    },
+    "ch1_d2_tomorrow_wait": {
+      "type": "wait",
+      "durationSec": 2,
+      "label": "预计2秒",
+      "next": "ch1_d2_tomorrow_q"
+    },
+    "ch1_d2_tomorrow_q": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "你还在吧？",
+      "next": "n_1078"
     },
     "n_1078": {
       "type": "choice",
       "options": [
         {
-          "text": "虽然我不建议你去，但我会陪着你",
-          "next": "n_1099",
-          "legacyBranch": 783
+          "text": "在啊，你起来了叫我",
+          "next": "ch1_d3_s05_wake_yes"
         },
         {
-          "text": "额...我还是不要继续了",
+          "text": "我还是不太放心你一个人去",
+          "next": "ch1_d3_s05_wake_no"
+        },
+        {
+          "text": "我想我还是别再掺和了",
           "next": "n_1081",
           "legacyBranch": 772
         }
       ],
       "sourceLine": 1078
+    },
+    "ch1_d3_s05_wake_yes": {
+      "type": "set_var",
+      "varName": "ch1_wake",
+      "varOp": "set",
+      "varValue": true,
+      "next": "ch1_d2_tomorrow_yes"
+    },
+    "ch1_d3_s05_wake_no": {
+      "type": "set_var",
+      "varName": "ch1_wake",
+      "varOp": "set",
+      "varValue": false,
+      "next": "ch1_d2_tomorrow_worry"
+    },
+    "ch1_d2_tomorrow_yes": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "那我可真叫你啦",
+      "next": "n_1099"
+    },
+    "ch1_d2_tomorrow_worry": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "那我一到就跟你说，好不好？",
+      "next": "n_1099"
     },
     "n_1081": {
       "type": "message",
@@ -8802,12 +9691,11 @@
       "type": "choice",
       "options": [
         {
-          "text": "开玩笑的啦",
-          "next": "n_1099",
-          "legacyBranch": 783
+          "text": "算了，明早你还是叫我吧",
+          "next": "ch1_d3_s05_wake_yes"
         },
         {
-          "text": "说真的，我也累了",
+          "text": "嗯，以后别再联系了",
           "next": "n_1086",
           "legacyBranch": 774
         }
@@ -8829,7 +9717,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我不知道说什么，你也陪了我两天了，好吧，我给你添了太多麻烦",
+      "text": "也是，你都陪了我两天了",
       "next": "n_1088",
       "sourceLine": 1087
     },
@@ -8838,7 +9726,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "对不起！谢谢你！",
+      "text": "这两天麻烦你了",
       "next": "n_1089",
       "sourceLine": 1088
     },
@@ -8958,7 +9846,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我没什么朋友，但是很奇怪，我觉得你是我朋友",
+      "text": "说起来还挺奇怪的",
       "next": "n_1101",
       "sourceLine": 1100
     },
@@ -8967,9 +9855,17 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "虽然我都不认识你",
-      "next": "n_1103",
+      "text": "我连你叫什么都不知道",
+      "next": "ch1_d2_1101_familiar",
       "sourceLine": 1101
+    },
+    "ch1_d2_1101_familiar": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "怎么感觉跟你认识好久了一样",
+      "next": "n_1103"
     },
     "n_1103": {
       "type": "choice",
@@ -8980,8 +9876,8 @@
           "legacyBranch": 787
         },
         {
-          "text": "我也觉得我们是朋友",
-          "next": "n_1106",
+          "text": "我早就当你是朋友了",
+          "next": "ch1_d2_1103_b1",
           "legacyBranch": 787
         }
       ],
@@ -8992,10 +9888,35 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "......",
-      "next": "n_1107",
+      "text": "好啊",
+      "next": "n_1108",
       "sourceLine": 1106,
       "legacyBranch": 787
+    },
+    "n_1108": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "那你可别嫌我烦",
+      "next": "n_1107",
+      "sourceLine": 1108
+    },
+    "ch1_d2_1103_b1": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "嘿嘿",
+      "next": "ch1_d2_1103_b2"
+    },
+    "ch1_d2_1103_b2": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "那就好",
+      "next": "n_1107"
     },
     "n_1107": {
       "type": "moment",
@@ -9003,17 +9924,8 @@
       "text": "爸爸给我拍的照片，给我买的公仔，现在他在哪里？",
       "imageId": "S1-04",
       "asset": "assets/photo/S1-04.webp",
-      "next": "n_1108",
-      "sourceLine": 1107
-    },
-    "n_1108": {
-      "type": "message",
-      "side": "left",
-      "speaker": "miko",
-      "speakerDisplay": "Miko",
-      "text": "好啊，希望我们一直是朋友",
       "next": "n_1109",
-      "sourceLine": 1108
+      "sourceLine": 1107
     },
     "n_1109": {
       "type": "message",
@@ -9033,7 +9945,7 @@
           "legacyBranch": 791
         },
         {
-          "text": "就只是朋友吗...",
+          "text": "明早见",
           "next": "n_1114",
           "legacyBranch": 791
         }
@@ -9078,7 +9990,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我起来了！",
+      "text": "起床啦！！！",
       "next": "n_1119",
       "sourceLine": 1118
     },
@@ -9087,7 +9999,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "吃过早饭，收拾好东西，家里看了一遍，感觉没什么了",
+      "text": "喂？",
       "next": "n_1120",
       "sourceLine": 1119
     },
@@ -9096,9 +10008,76 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我要出发了。你赶紧打起精神来！我还需要你的帮助呢！",
-      "next": "n_1122",
+      "text": "说好了今天要帮我的啊",
+      "next": "ch1_d3_s05_wake_check",
       "sourceLine": 1120
+    },
+    "ch1_d3_s05_wake_check": {
+      "type": "condition",
+      "varName": "ch1_wake",
+      "varOp": "==",
+      "varValue": true,
+      "trueNext": "ch1_d3_s05_wake_q",
+      "falseNext": "ch1_d3_s05_early_q",
+      "comment": "根据迷药后的醒来状态选择营救时的接话。"
+    },
+    "ch1_d3_s05_wake_q": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "在呢在呢，别催",
+          "next": "ch1_d3_s05_breakfast0"
+        },
+        {
+          "text": "你还真叫我啊",
+          "next": "ch1_d3_s05_breakfast0"
+        }
+      ]
+    },
+    "ch1_d3_s05_breakfast0": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "嘿嘿",
+      "next": "ch1_d3_s05_breakfast1"
+    },
+    "ch1_d3_s05_breakfast1": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我早饭都吃完了",
+      "next": "ch1_d3_s05_breakfast2"
+    },
+    "ch1_d3_s05_breakfast2": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "东西也收拾好了，还翻出来一点以前攒的零花钱",
+      "next": "ch1_d3_s05_breakfast3"
+    },
+    "ch1_d3_s05_breakfast3": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我要出发了！",
+      "next": "n_1122"
+    },
+    "ch1_d3_s05_early_q": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "在呢在呢，别催",
+          "next": "ch1_d3_s05_breakfast0"
+        },
+        {
+          "text": "这么早啊",
+          "next": "ch1_d3_s05_breakfast0"
+        }
+      ]
     },
     "n_1122": {
       "type": "choice",
@@ -9151,7 +10130,7 @@
         },
         {
           "text": "我就在这儿！",
-          "next": "n_1130",
+          "next": "ch1_d3_1127_b1",
           "legacyBranch": 801
         }
       ],
@@ -9162,17 +10141,25 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "啊~感觉我们两个都很中二啊...",
+      "text": "说好了啊！",
       "next": "n_1131",
       "sourceLine": 1130,
       "legacyBranch": 801
+    },
+    "ch1_d3_1127_b1": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "那我就放心啦",
+      "next": "n_1131"
     },
     "n_1131": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "不管了，我出发了，先去美术馆，我爸公司的美术馆",
+      "text": "那我先去美术馆啦",
       "next": "n_1132",
       "sourceLine": 1131
     },
@@ -9181,7 +10168,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我爸的公司是一个大财团，可是这个财团老板呢，偏偏喜欢收藏艺术品",
+      "text": "我爸以前带我去过几次",
       "next": "n_1133",
       "sourceLine": 1132
     },
@@ -9190,7 +10177,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "你知道啦，有钱人都这样...",
+      "text": "听他说，给他们研究所出钱的那个老板特别喜欢收藏画",
       "next": "n_1134",
       "sourceLine": 1133
     },
@@ -9199,7 +10186,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "如果说哪里有蒙德里安的话，那一定是那里了",
+      "text": "那家美术馆好像也是他们出钱办的",
       "next": "n_1136",
       "sourceLine": 1134
     },
@@ -9207,17 +10194,57 @@
       "type": "choice",
       "options": [
         {
-          "text": "这样啊",
-          "next": "n_1139",
+          "text": "你爸还挺喜欢看画啊",
+          "next": "ch1_d3_s05_painting0",
           "legacyBranch": 807
         },
         {
-          "text": "有道理",
-          "next": "n_1139",
+          "text": "那你对那儿应该挺熟的吧？",
+          "next": "ch1_d3_s05_familiar0",
           "legacyBranch": 807
         }
       ],
       "sourceLine": 1136
+    },
+    "ch1_d3_s05_painting0": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "他啊？",
+      "next": "ch1_d3_s05_painting1"
+    },
+    "ch1_d3_s05_painting1": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "他看画能在那儿站半天",
+      "next": "ch1_d3_s05_painting2"
+    },
+    "ch1_d3_s05_painting2": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我腿都站酸了他还没看完",
+      "next": "n_1139"
+    },
+    "ch1_d3_s05_familiar0": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "也没有啦，就去过几次",
+      "next": "ch1_d3_s05_familiar1"
+    },
+    "ch1_d3_s05_familiar1": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "不过那幅画我肯定记得",
+      "next": "n_1139"
     },
     "n_1139": {
       "type": "message",
@@ -9268,7 +10295,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "虽然我没来过几次，但我还是改头换面，戴了帽子，工作人员应该认不出我来",
+      "text": "我戴了顶帽子，特意把头发也塞进去了，嘿嘿",
       "next": "n_1146",
       "sourceLine": 1144
     },
@@ -9328,7 +10355,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "奇怪啊，我记得原来这里有一幅蒙德里安的画的，就在4号展厅的后面",
+      "text": "奇怪了，我记得就在这儿的啊",
       "next": "n_1154",
       "sourceLine": 1153
     },
@@ -9337,7 +10364,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "那后面原来是一个小展室，就挂了那一幅画",
+      "text": "四号展厅后面有个小展室，里面就挂了那么一幅画",
       "next": "n_1155",
       "sourceLine": 1154
     },
@@ -9346,7 +10373,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "现在怎么没有了？",
+      "text": "现在怎么没了？",
       "next": "ch1_d3_1155_check_hall4",
       "sourceLine": 1155
     },
@@ -9356,8 +10383,25 @@
       "varName": "global.ch1_hall4_overheard",
       "varOp": "==",
       "varValue": true,
-      "trueNext": "ch1_d3_hall4_echo1",
+      "trueNext": "ch1_d3_link_check",
       "falseNext": "n_1157"
+    },
+    "ch1_d3_link_check": {
+      "type": "condition",
+      "varName": "ch1_hall_linked",
+      "varOp": "==",
+      "varValue": true,
+      "trueNext": "ch1_d3_link_yes",
+      "falseNext": "ch1_d3_hall4_echo1",
+      "comment": "仅在已取得相关线索时引用相应的美术馆记忆。"
+    },
+    "ch1_d3_link_yes": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "果然是这儿！",
+      "next": "ch1_d3_hall4_echo3"
     },
     "ch1_d3_hall4_echo1": {
       "type": "message",
@@ -9380,7 +10424,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "他们一早就在搬这幅画！",
+      "text": "他们前天说的该不会就是这幅画吧？",
       "next": "ch1_d3_hall4_trace_echo"
     },
     "ch1_d3_hall4_trace_echo": {
@@ -9389,7 +10433,7 @@
       "traceTitle": "巷子里的半句通话",
       "traceCategory": "clue",
       "traceMode": "echo",
-      "text": "4 号展厅后面的蒙德里安果然被搬空了，前天巷子里那通电话说的就是这儿。",
+      "text": "四号展厅后面只剩下挂画的印子。前天那句“四号厅还没核对完”，说的是这幅画吗？",
       "next": "n_1157"
     },
     "n_1157": {
@@ -9875,7 +10919,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "急什么，我凑近看呢",
+      "text": "急什么，我正凑近看呢",
       "next": "n_1225"
     },
     "n_1225": {
@@ -9987,7 +11031,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "很粗的铅笔印，工业用铅笔，笔迹很新，是在画取下来之后",
+      "text": "像是铅笔写的，好粗",
       "next": "n_1237",
       "sourceLine": 1236
     },
@@ -9996,7 +11040,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "这个位置，个子比我高",
+      "text": "就在原来挂画的印子里面",
       "next": "n_1238",
       "sourceLine": 1237
     },
@@ -10005,16 +11049,24 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我觉得是有人顺手在墙上记一下，然后就擦掉",
-      "next": "n_1239",
+      "text": "画没拿下来之前肯定写不了啊",
+      "next": "ch1_d3_s05_high0",
       "sourceLine": 1238
+    },
+    "ch1_d3_s05_high0": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "写得还挺高，我都得踮脚看",
+      "next": "n_1239"
     },
     "n_1239": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "是撤画的工人吧",
+      "text": "该不会是搬画的人随手记在这儿的吧？",
       "next": "n_1240",
       "sourceLine": 1239
     },
@@ -10083,12 +11135,12 @@
       "type": "choice",
       "options": [
         {
-          "text": "803",
+          "text": "31803",
           "next": "n_1266",
           "legacyBranch": 890
         },
         {
-          "text": "303吧？",
+          "text": "我觉得是31303",
           "next": "n_1251",
           "legacyBranch": 842
         }
@@ -10242,7 +11294,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我都不敢相信...这个密码居然是对的",
+      "text": "居然真是这个！",
       "next": "n_1273",
       "sourceLine": 1272
     },
@@ -10251,7 +11303,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "肯定是撤画的时候，他们重设了密码，告诉撤画的人，工人就随手记了一下",
+      "text": "估计搬画的人怕自己记不住，就顺手写墙上了",
       "next": "n_1274",
       "sourceLine": 1273
     },
@@ -10260,7 +11312,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "幸亏他擦得不干净......哼哼",
+      "text": "幸亏他没擦干净……哼哼",
       "next": "ch1_d3_1274_check",
       "sourceLine": 1274
     },
@@ -10709,7 +11761,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "嗯，当然要进去，看看有什么东西",
+      "text": "我去看看",
       "next": "n_1335",
       "sourceLine": 1334,
       "legacyBranch": 944
@@ -10719,7 +11771,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "门虽然锁着，可是窗户没有关，他们也真是傻啊，这点小事难得了我吗",
+      "text": "门锁着呢，不过窗户没关",
       "next": "n_1336",
       "sourceLine": 1335
     },
@@ -10728,16 +11780,51 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我的翻窗户技能从小就是点亮了的",
-      "next": "n_1337",
+      "text": "嘿嘿",
+      "next": "ch1_d3_s05_window_q",
       "sourceLine": 1336
+    },
+    "ch1_d3_s05_window_q": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "你又要翻窗户？",
+          "next": "ch1_d3_s05_window0"
+        },
+        {
+          "text": "小心点，别摔了",
+          "next": "ch1_d3_s05_window0"
+        }
+      ]
+    },
+    "ch1_d3_s05_window0": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "放心啦",
+      "next": "ch1_d3_s05_window1"
+    },
+    "ch1_d3_s05_window1": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "这事儿我可有经验了",
+      "next": "ch1_d3_s05_window2"
+    },
+    "ch1_d3_s05_window2": {
+      "type": "wait",
+      "durationSec": 3,
+      "label": "预计3秒",
+      "next": "n_1337"
     },
     "n_1337": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "......",
+      "text": "进来啦！",
       "next": "n_1338",
       "sourceLine": 1337
     },
@@ -10771,7 +11858,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "搬着几个大木箱，好像是搬运工",
+      "text": "搬着几个大木箱，看着像搬运工",
       "next": "n_1344"
     },
     "n_1343": {
@@ -10790,8 +11877,32 @@
       "speaker": "miko",
       "speakerDisplay": "Miko",
       "text": "看样子他们是要搬走",
-      "next": "n_1345",
+      "next": "ch1_d3_s05_label0",
       "sourceLine": 1344
+    },
+    "ch1_d3_s05_label0": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "这些屏幕底下都贴着小纸条",
+      "next": "ch1_d3_s05_label1"
+    },
+    "ch1_d3_s05_label1": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "2011、2012……",
+      "next": "ch1_d3_s05_label2"
+    },
+    "ch1_d3_s05_label2": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "估计是房间号吧",
+      "next": "n_1345"
     },
     "n_1345": {
       "type": "message",
@@ -10927,25 +12038,71 @@
       "speaker": "miko",
       "speakerDisplay": "Miko",
       "text": "也是，反正我看着监控的，看他往哪边走再决定怎么跑",
-      "next": "n_1365",
+      "next": "ch1_d3_s05_look0",
       "sourceLine": 1364,
       "legacyBranch": 980
+    },
+    "ch1_d3_s05_look0": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我再切一个看看",
+      "next": "ch1_d3_s05_look1"
+    },
+    "ch1_d3_s05_look1": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "……",
+      "next": "ch1_d3_s05_look2"
+    },
+    "ch1_d3_s05_look2": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "等等",
+      "next": "ch1_d3_s05_look3"
+    },
+    "ch1_d3_s05_look3": {
+      "type": "wait",
+      "durationSec": 2,
+      "label": "预计2秒",
+      "next": "n_1365"
     },
     "n_1365": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "那是我爸！",
-      "next": "n_1366",
+      "text": "爸？",
+      "next": "ch1_d3_s05_dad0",
       "sourceLine": 1365
+    },
+    "ch1_d3_s05_dad0": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "是我爸！",
+      "next": "ch1_d3_s05_dad1"
+    },
+    "ch1_d3_s05_dad1": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我看见我爸了！！！",
+      "next": "n_1366"
     },
     "n_1366": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "他被关在房间里",
+      "text": "他被关在一个房间里",
       "next": "n_1367",
       "sourceLine": 1366
     },
@@ -11091,7 +12248,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "摩斯密码啊，笨",
+      "text": "摩斯密码啊，笨蛋！",
       "next": "ch1_d3_1384_a2"
     },
     "ch1_d3_1384_a2": {
@@ -11155,7 +12312,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "别吐槽了，看屏幕",
+      "text": "别在这儿吐槽了，快帮我看屏幕！",
       "next": "n_1394"
     },
     "n_1394": {
@@ -11631,9 +12788,25 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "不过我爸拼着挨打也要比这个号，总不能是让我去吹空调吧",
-      "next": "n_1463",
+      "text": "他刚才一直在重复这几个数字",
+      "next": "ch1_d3_s05_repeat0",
       "sourceLine": 1462
+    },
+    "ch1_d3_s05_repeat0": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我都给他回了两遍知道了，他还在比",
+      "next": "ch1_d3_s05_repeat1"
+    },
+    "ch1_d3_s05_repeat1": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我先过去看看",
+      "next": "n_1463"
     },
     "n_1463": {
       "type": "message",
@@ -11827,8 +13000,15 @@
       "speaker": "miko",
       "speakerDisplay": "Miko",
       "text": "完蛋了！不知道他们还有多久到这儿！",
-      "next": "n_1486",
+      "next": "ch1_d3_s05_reset",
       "sourceLine": 1484
+    },
+    "ch1_d3_s05_reset": {
+      "type": "set_var",
+      "varName": "ch1_hit_shoulder",
+      "varOp": "set",
+      "varValue": false,
+      "next": "n_1486"
     },
     "n_1486": {
       "type": "choice",
@@ -11837,7 +13017,7 @@
       "options": [
         {
           "text": "把门撞开！",
-          "next": "n_1489",
+          "next": "ch1_d3_s05_hurt",
           "legacyBranch": 1088
         },
         {
@@ -11847,6 +13027,13 @@
         }
       ],
       "sourceLine": 1486
+    },
+    "ch1_d3_s05_hurt": {
+      "type": "set_var",
+      "varName": "ch1_hit_shoulder",
+      "varOp": "set",
+      "varValue": true,
+      "next": "n_1489"
     },
     "ch1_d3_1486_kick_trust": {
       "type": "set_var",
@@ -11896,18 +13083,46 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我要不要先逃跑啊？",
+      "text": "我要不要先跑啊？",
       "next": "n_1493",
       "sourceLine": 1492
     },
     "n_1493": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "别撞了，你不是会跆拳道吗？",
+          "next": "ch1_d3_s05_kick0"
+        },
+        {
+          "text": "实在打不开就先跑吧！",
+          "next": "ch1_d3_s05_run0"
+        }
+      ]
+    },
+    "ch1_d3_s05_kick0": {
       "type": "message",
-      "side": "right",
-      "speaker": "player",
-      "speakerDisplay": "",
-      "text": "继续撞门！",
-      "next": "n_1494",
-      "sourceLine": 1493
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "你怎么不早说！",
+      "next": "n_1494"
+    },
+    "ch1_d3_s05_run0": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "都跑到这儿了！",
+      "next": "ch1_d3_s05_run1"
+    },
+    "ch1_d3_s05_run1": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我再试一下",
+      "next": "n_1495"
     },
     "n_1494": {
       "type": "message",
@@ -11923,7 +13138,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "算了，我用踢的吧，我可是蓝带",
+      "text": "我用踢的试试，我好歹也是个蓝带",
       "next": "n_1497",
       "sourceLine": 1495
     },
@@ -12013,8 +13228,16 @@
       "speaker": "miko",
       "speakerDisplay": "Miko",
       "text": "电话！",
-      "next": "n_1510",
+      "next": "ch1_d3_s05_phone0",
       "sourceLine": 1509
+    },
+    "ch1_d3_s05_phone0": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "你等等！",
+      "next": "n_1510"
     },
     "n_1510": {
       "type": "message",
@@ -12046,24 +13269,64 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我报警了，说美术馆绑架、火灾，我把所有的紧急情况都报了一遍，他们最后好像是相信了",
-      "next": "n_1514",
+      "text": "我报警了！",
+      "next": "ch1_d3_s05_police0",
       "sourceLine": 1513
+    },
+    "ch1_d3_s05_police0": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我跟他们说我爸被人关在美术馆地下室",
+      "next": "ch1_d3_s05_police1"
+    },
+    "ch1_d3_s05_police1": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "还把美术馆的地址报了两遍",
+      "next": "ch1_d3_s05_police2"
+    },
+    "ch1_d3_s05_police2": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "警察让我找个安全的地方等他们",
+      "next": "ch1_d3_s05_police3"
+    },
+    "ch1_d3_s05_police3": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我倒是想啊！",
+      "next": "n_1514"
     },
     "n_1514": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "现在我要来制造点真实的状况",
-      "next": "n_1516",
+      "text": "外面全是他们的人！",
+      "next": "ch1_d3_s05_idea0",
       "sourceLine": 1514
+    },
+    "ch1_d3_s05_idea0": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "哎，我有个办法让他们都跑出去！",
+      "next": "n_1516"
     },
     "n_1516": {
       "type": "choice",
       "options": [
         {
-          "text": "把总闸拉了再拍火警？",
+          "text": "你想让火警响起来？",
           "next": "ch1_d3_1516_breaker_var",
           "legacyBranch": 1125
         },
@@ -12080,6 +13343,13 @@
       "varName": "ch1_d3_escape",
       "varOp": "set",
       "varValue": "breaker",
+      "next": "ch1_d3_s05_remember_breaker"
+    },
+    "ch1_d3_s05_remember_breaker": {
+      "type": "set_var",
+      "varName": "global.ch1_d3_escape",
+      "varOp": "set",
+      "varValue": "breaker",
       "next": "ch1_d3_1516_breaker_trust"
     },
     "ch1_d3_1516_breaker_trust": {
@@ -12094,7 +13364,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "聪明！这招比我想的稳妥",
+      "text": "对啊，门口就有火警按钮！",
       "next": "ch1_d3_1516_b2"
     },
     "ch1_d3_1516_b2": {
@@ -12116,6 +13386,13 @@
     "ch1_d3_1516_short_var": {
       "type": "set_var",
       "varName": "ch1_d3_escape",
+      "varOp": "set",
+      "varValue": "short",
+      "next": "ch1_d3_s05_remember_short"
+    },
+    "ch1_d3_s05_remember_short": {
+      "type": "set_var",
+      "varName": "global.ch1_d3_escape",
       "varOp": "set",
       "varValue": "short",
       "next": "n_1519"
@@ -12249,15 +13526,23 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "感觉很像世界末日啊",
-      "next": "n_1541",
+      "text": "外面好乱啊，好多人在喊",
+      "next": "ch1_d3_s05_laugh0",
       "sourceLine": 1539
+    },
+    "ch1_d3_s05_laugh0": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "哈哈哈哈哈",
+      "next": "n_1541"
     },
     "n_1541": {
       "type": "choice",
       "options": [
         {
-          "text": "你怎么很开心的样子？",
+          "text": "你怎么还笑得出来啊？",
           "next": "n_1544",
           "legacyBranch": 1138
         },
@@ -12274,7 +13559,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "对啊，不知道为什么我现在心情好像好了很多啊",
+      "text": "不知道啊",
       "next": "n_1545",
       "sourceLine": 1544,
       "legacyBranch": 1138
@@ -12284,7 +13569,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "哈哈哈哈哈哈",
+      "text": "刚才踹门的时候我腿都在抖",
       "next": "n_1546",
       "sourceLine": 1545
     },
@@ -12293,7 +13578,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "可能是搞破坏我就很开心吧",
+      "text": "现在倒不怕了",
       "next": "n_1547",
       "sourceLine": 1546
     },
@@ -12302,7 +13587,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "不过他们把我爸抓起来，我就应该给他们搞点破坏",
+      "text": "让他们抓我爸！",
       "next": "n_1548",
       "sourceLine": 1547
     },
@@ -12311,7 +13596,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "早知道我在展厅里就应该把那些画全部给划烂，那破坏可比搞坏几部电机可大多了",
+      "text": "哼",
       "next": "n_1549",
       "sourceLine": 1548
     },
@@ -12320,7 +13605,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "嗯，之前我是有点害怕，现在我倒镇定了",
+      "text": "……",
       "next": "n_1550",
       "sourceLine": 1549
     },
@@ -12329,7 +13614,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "反正搞成一团糟就对了！",
+      "text": "也不知道我爸那边怎么样了",
       "next": "n_1552",
       "sourceLine": 1550
     },
@@ -12337,7 +13622,7 @@
       "type": "choice",
       "options": [
         {
-          "text": "谁摊上你真是倒霉了",
+          "text": "希望他们现在顾不上你爸了",
           "next": "n_1555",
           "legacyBranch": 1146
         },
@@ -12362,7 +13647,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "谁让他们惹我和家里人的？这是报应！",
+      "text": "嗯，希望吧",
       "next": "n_1556",
       "sourceLine": 1555,
       "legacyBranch": 1146
@@ -12372,7 +13657,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "不知道接下来会发生...",
+      "text": "我听听外面的动静……",
       "next": "n_1557",
       "sourceLine": 1556
     },
@@ -12563,7 +13848,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我安全了，我们都安全了",
+      "text": "我没事啦，我爸也没事！",
       "next": "n_1584",
       "sourceLine": 1583
     },
@@ -12572,7 +13857,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我是已经在家了，刚回来",
+      "text": "我刚到家",
       "next": "n_1585",
       "sourceLine": 1584
     },
@@ -12581,7 +13866,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我爸还在警察那边，还有些事要说",
+      "text": "他还在警察那儿",
       "next": "n_1586",
       "sourceLine": 1585
     },
@@ -12590,7 +13875,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "谢谢你",
+      "text": "刚才一直没空看手机",
       "next": "n_1587",
       "sourceLine": 1586
     },
@@ -12599,7 +13884,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "真不好意思，刚才很乱，我没空回信息，让你担心了",
+      "text": "吓到你了吧",
       "next": "n_1589",
       "sourceLine": 1587
     },
@@ -12607,32 +13892,40 @@
       "type": "choice",
       "options": [
         {
-          "text": "啊，吓死我了",
-          "next": "n_1592",
+          "text": "废话！你都消失多久了！",
+          "next": "ch1_d3_s05_sorry0",
           "legacyBranch": 1197
         },
         {
-          "text": "没事就好",
+          "text": "没事就好，你爸怎么样？",
           "next": "ch1_d3_1589_b1",
           "legacyBranch": 1197
         }
       ],
       "sourceLine": 1589
     },
+    "ch1_d3_s05_sorry0": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "对不起嘛，让你担心了",
+      "next": "n_1592"
+    },
     "ch1_d3_1589_b1": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "嗯，总算有惊无险",
-      "next": "n_1593"
+      "text": "他没受伤，放心啦",
+      "next": "n_1592"
     },
     "n_1592": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "之前他们砸门要冲进来的时候，我也是吓坏了",
+      "text": "刚才他们砸门的时候，我都在找东西准备跟他们拼了",
       "next": "n_1593",
       "sourceLine": 1592,
       "legacyBranch": 1197
@@ -12642,20 +13935,117 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "好在后来警察也刚刚到",
-      "next": "n_1595",
+      "text": "结果外面突然有人喊警察来了，那几个人一下子全跑了",
+      "next": "ch1_d3_s05_found0",
       "sourceLine": 1593
+    },
+    "ch1_d3_s05_found0": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "后来警察带我去找我爸",
+      "next": "ch1_d3_s05_reunion"
+    },
+    "ch1_d3_s05_reunion": {
+      "type": "condition",
+      "varName": "ch1_hit_shoulder",
+      "varOp": "==",
+      "varValue": true,
+      "trueNext": "ch1_d3_s05_shoulder0",
+      "falseNext": "ch1_d3_s05_safe0",
+      "comment": "营救时伤及肩膀就让父亲问起伤处，否则接父亲查看她有没有受伤。"
+    },
+    "ch1_d3_s05_shoulder0": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "他问我肩膀怎么了",
+      "next": "ch1_d3_s05_shoulder1"
+    },
+    "ch1_d3_s05_shoulder1": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我说撞门撞的",
+      "next": "ch1_d3_s05_shoulder2"
+    },
+    "ch1_d3_s05_shoulder2": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "他就摸了摸我的脑袋，什么都没说",
+      "next": "ch1_d3_s05_shoulder3"
+    },
+    "ch1_d3_s05_shoulder3": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "……",
+      "next": "ch1_d3_s05_shoulder4"
+    },
+    "ch1_d3_s05_shoulder4": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我还不如让他骂我两句呢",
+      "next": "n_1595"
+    },
+    "ch1_d3_s05_safe0": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "他把我转过去又转过来",
+      "next": "ch1_d3_s05_safe1"
+    },
+    "ch1_d3_s05_safe1": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "非要看看我有没有哪儿受伤",
+      "next": "ch1_d3_s05_safe2"
+    },
+    "ch1_d3_s05_safe2": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我都说了好几遍没有了",
+      "next": "ch1_d3_s05_safe3"
+    },
+    "ch1_d3_s05_safe3": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "……",
+      "next": "ch1_d3_s05_safe4"
+    },
+    "ch1_d3_s05_safe4": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我还以为他要骂死我了呢",
+      "next": "n_1595"
     },
     "n_1595": {
       "type": "choice",
       "options": [
         {
-          "text": "到底是发生了什么事情啊？",
+          "text": "到底是怎么回事啊？",
           "next": "n_1598",
           "legacyBranch": 1200
         },
         {
-          "text": "你爸是怎么回事啊？",
+          "text": "他们为什么要抓你爸？",
           "next": "n_1598",
           "legacyBranch": 1200
         }
@@ -12667,17 +14057,33 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "我也不太清楚，但是听我爸跟警察讲，好像是他的一个研究项目的问题",
-      "next": "n_1599",
+      "text": "我也没太听明白",
+      "next": "ch1_d3_s05_project0",
       "sourceLine": 1598,
       "legacyBranch": 1200
+    },
+    "ch1_d3_s05_project0": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "刚才我爸跟警察说的时候，我在旁边听了一点",
+      "next": "ch1_d3_s05_project1"
+    },
+    "ch1_d3_s05_project1": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "好像跟他们研究所的一个项目有关",
+      "next": "n_1599"
     },
     "n_1599": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "他前段时间的一个研究项目，公司要拿去卖给谁，是非法的",
+      "text": "有人想把研究成果卖出去，我爸说那样是违法的",
       "next": "n_1600",
       "sourceLine": 1599
     },
@@ -12686,7 +14092,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "他一直不同意，后来就想去举报，但是还没来得及就被抓住了",
+      "text": "他不肯签字，还准备去举报",
       "next": "n_1601",
       "sourceLine": 1600
     },
@@ -12695,7 +14101,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "他们是来家里抓他的，好在那时候我都已经离家出走了",
+      "text": "结果人家先找上门来了",
       "next": "n_1602",
       "sourceLine": 1601
     },
@@ -12704,7 +14110,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "后来他们就想抓我来要挟他签字同意",
+      "text": "那他们后来追我……会不会也是想逼我爸签字？",
       "next": "n_1603",
       "sourceLine": 1602
     },
@@ -12713,33 +14119,40 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "不过好在你帮我逃脱了",
-      "next": "n_1604",
+      "text": "我昨天还在想，要是没跟他吵那一架就好了",
+      "next": "ch1_d3_s05_regret0",
       "sourceLine": 1603
+    },
+    "ch1_d3_s05_regret0": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "可我要是一直在家，说不定也被他们堵住了",
+      "next": "ch1_d3_s05_regret2"
+    },
+    "ch1_d3_s05_regret2": {
+      "type": "wait",
+      "durationSec": 3,
+      "label": "预计3秒",
+      "next": "n_1604"
     },
     "n_1604": {
       "type": "message",
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "啊，你等等，好像我爸回来了...",
+      "text": "哎，门响了，我去看看",
       "next": "n_1606",
       "sourceLine": 1604
     },
     "n_1606": {
-      "type": "choice",
-      "options": [
-        {
-          "text": "喂！你看清楚人啊",
-          "next": "n_1609",
-          "legacyBranch": 1209
-        },
-        {
-          "text": "小心啊",
-          "next": "n_1609",
-          "legacyBranch": 1209
-        }
-      ],
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "是我爸。等下，他叫我呢",
+      "next": "n_1609",
       "sourceLine": 1606
     },
     "n_1609": {
@@ -12817,8 +14230,24 @@
       "speaker": "miko",
       "speakerDisplay": "Miko",
       "text": "刚才是我爸发的",
-      "next": "n_1619",
+      "next": "ch1_d3_s05_cake0",
       "sourceLine": 1618
+    },
+    "ch1_d3_s05_cake0": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "我爸回来的时候还给我带了蛋糕",
+      "next": "ch1_d3_s05_cake1"
+    },
+    "ch1_d3_s05_cake1": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "嘿嘿，给你看看",
+      "next": "n_1619"
     },
     "n_1619": {
       "type": "media",
@@ -12843,11 +14272,27 @@
     "n_1621": {
       "type": "moment",
       "speaker": "miko",
-      "text": "终于吃到好吃的蛋糕啦，如果有你一起",
+      "text": "终于吃到蛋糕啦！",
       "imageId": "S1-05",
       "asset": "assets/photo/S1-05.webp",
-      "next": "n_1622",
+      "next": "ch1_d3_s05_invite0",
       "sourceLine": 1621
+    },
+    "ch1_d3_s05_invite0": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "可惜你吃不到",
+      "next": "ch1_d3_s05_invite1"
+    },
+    "ch1_d3_s05_invite1": {
+      "type": "message",
+      "side": "left",
+      "speaker": "miko",
+      "speakerDisplay": "Miko",
+      "text": "要不……",
+      "next": "n_1622"
     },
     "n_1622": {
       "type": "message",
@@ -12863,40 +14308,16 @@
       "options": [
         {
           "text": "马上到！",
-          "next": "ch1_d3_1624_a1",
+          "next": "ch1_d3_end_global",
           "legacyBranch": 1213
         },
         {
-          "text": "我......",
-          "next": "ch1_d3_1624_b1",
+          "text": "有机会一定去",
+          "next": "ch1_d3_end_global",
           "legacyBranch": 1213
         }
       ],
       "sourceLine": 1624
-    },
-    "ch1_d3_1624_a1": {
-      "type": "message",
-      "side": "left",
-      "speaker": "miko",
-      "speakerDisplay": "Miko",
-      "text": "哈哈哈哈行啊，那你得先找着路过来",
-      "next": "ch1_d3_end_global"
-    },
-    "ch1_d3_1624_b1": {
-      "type": "message",
-      "side": "left",
-      "speaker": "miko",
-      "speakerDisplay": "Miko",
-      "text": "逗你的啦，知道你过不来",
-      "next": "ch1_d3_1624_b2"
-    },
-    "ch1_d3_1624_b2": {
-      "type": "message",
-      "side": "left",
-      "speaker": "miko",
-      "speakerDisplay": "Miko",
-      "text": "不过这三天谢了，回头有空继续聊",
-      "next": "ch1_d3_end_global"
     },
     "ch1_d3_end_global": {
       "type": "set_var",

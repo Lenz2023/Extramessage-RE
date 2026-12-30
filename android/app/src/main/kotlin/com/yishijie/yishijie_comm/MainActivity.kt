@@ -1,21 +1,27 @@
 package com.yishijie.yishijie_comm
 
+import android.app.Activity
 import android.app.ActivityManager
 import android.app.AlarmManager
 import android.app.ApplicationExitInfo
 import android.app.NotificationManager
 import android.content.ComponentName
+import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Environment
 import android.os.PowerManager
 import android.os.Process
+import android.provider.MediaStore
+import android.provider.OpenableColumns
 import android.provider.Settings
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.PrintWriter
 import java.io.StringWriter
@@ -25,18 +31,26 @@ import java.util.Locale
 
 class MainActivity : FlutterActivity() {
     private var websiteChannel: MethodChannel? = null
-    private var pendingWebsiteLink: String? = null
+    private val pendingWebsiteLinks = java.util.ArrayDeque<String>()
+    private var pendingSaveResult: MethodChannel.Result? = null
+    private var pendingSaveBytes: ByteArray? = null
+    private var pendingSaveFilename: String? = null
+    private var pendingPickResult: MethodChannel.Result? = null
 
     private fun captureWebsiteLink(intent: Intent?) {
         val data = intent?.data ?: return
         if (intent?.action != Intent.ACTION_VIEW ||
             data.scheme != "yishijie" || data.host != "library") return
-        pendingWebsiteLink = data.toString()
+        if (!pendingWebsiteLinks.contains(data.toString())) pendingWebsiteLinks.addLast(data.toString())
         websiteChannel?.invokeMethod("linkReady", null)
     }
     companion object {
         private const val DIAG_CHANNEL = "yishijie/diag"
         private const val KEEPALIVE_CHANNEL = "yishijie/keepalive"
+        private const val FILES_CHANNEL = "yishijie/files"
+        private const val REQ_SAVE_FILE = 4101
+        private const val REQ_PICK_FILE = 4102
+        private const val MAX_PICK_BYTES = 20 * 1024 * 1024
         @Volatile
         private var handlerInstalled = false
     }
@@ -117,11 +131,17 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "yishijie/profile")
+            .setMethodCallHandler { call, result ->
+                if (call.method == "userName") {
+                    result.success(runCatching { getSystemService(android.os.UserManager::class.java)?.userName }.getOrNull())
+                } else result.notImplemented()
+            }
         websiteChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "yishijie/website")
         websiteChannel?.setMethodCallHandler { call, result ->
             if (call.method == "takeLink") {
-                val link = pendingWebsiteLink
-                pendingWebsiteLink = null
+                val link = pendingWebsiteLinks.pollFirst()
+                if (pendingWebsiteLinks.isEmpty() && intent?.data?.scheme == "yishijie") intent.data = null
                 result.success(link)
             } else if (call.method == "openWebsite") {
                 val raw = call.arguments as? String
@@ -174,6 +194,228 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, FILES_CHANNEL)
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "saveToDownloads" -> {
+                        val filename = call.argument<String>("filename") ?: "yishijie_save.zip"
+                        val bytes = call.argument<ByteArray>("bytes")
+                        val mimeType = call.argument<String>("mimeType") ?: "application/zip"
+                        if (bytes == null) {
+                            result.success(mapOf("saved" to false, "error" to "存档数据为空"))
+                        } else {
+                            handleSaveToDownloads(filename, bytes, mimeType, result)
+                        }
+                    }
+                    "saveWithPicker" -> {
+                        val filename = call.argument<String>("filename") ?: "yishijie_save.zip"
+                        val bytes = call.argument<ByteArray>("bytes")
+                        val mimeType = call.argument<String>("mimeType") ?: "application/zip"
+                        if (bytes == null) {
+                            result.success(mapOf("saved" to false, "error" to "存档数据为空"))
+                        } else {
+                            launchSavePicker(filename, bytes, mimeType, result)
+                        }
+                    }
+                    "shareContentUri" -> {
+                        val uriStr = call.argument<String>("uri")
+                        val mimeType = call.argument<String>("mimeType") ?: "application/zip"
+                        val subject = call.argument<String>("subject") ?: "异次元通讯存档备份"
+                        result.success(shareContentUri(uriStr, mimeType, subject))
+                    }
+                    "pickFile" -> {
+                        launchPickFile(result)
+                    }
+                    else -> result.notImplemented()
+                }
+            }
+    }
+
+    private fun handleSaveToDownloads(
+        filename: String,
+        bytes: ByteArray,
+        mimeType: String,
+        result: MethodChannel.Result,
+    ) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            var insertedUri: Uri? = null
+            try {
+                val values = ContentValues().apply {
+                    put(MediaStore.Downloads.DISPLAY_NAME, filename)
+                    put(MediaStore.Downloads.MIME_TYPE, mimeType)
+                    put(
+                        MediaStore.Downloads.RELATIVE_PATH,
+                        "${Environment.DIRECTORY_DOWNLOADS}/异次元通讯",
+                    )
+                    put(MediaStore.Downloads.IS_PENDING, 1)
+                }
+                val uri = contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
+                if (uri != null) {
+                    insertedUri = uri
+                    contentResolver.openOutputStream(uri)?.use { out ->
+                        out.write(bytes)
+                        out.flush()
+                    } ?: error("无法打开下载目录输出流")
+                    val done = ContentValues().apply {
+                        put(MediaStore.Downloads.IS_PENDING, 0)
+                    }
+                    contentResolver.update(uri, done, null, null)
+                    val displayName = queryDisplayName(uri) ?: filename
+                    result.success(
+                        mapOf(
+                            "saved" to true,
+                            "location" to "Download/异次元通讯/$displayName",
+                            "uri" to uri.toString(),
+                        ),
+                    )
+                    return
+                }
+            } catch (_: Throwable) {
+                insertedUri?.let { runCatching { contentResolver.delete(it, null, null) } }
+            }
+        }
+        // Fallback for Android < 10 or OEM MediaStore restrictions: SAF "Save As"
+        launchSavePicker(filename, bytes, mimeType, result)
+    }
+
+    private fun launchSavePicker(
+        filename: String,
+        bytes: ByteArray,
+        mimeType: String,
+        result: MethodChannel.Result,
+    ) {
+        pendingSaveResult?.success(mapOf("saved" to false, "cancelled" to true))
+        pendingSaveResult = result
+        pendingSaveBytes = bytes
+        pendingSaveFilename = filename
+        try {
+            val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+                addCategory(Intent.CATEGORY_OPENABLE)
+                type = mimeType
+                putExtra(Intent.EXTRA_TITLE, filename)
+            }
+            @Suppress("DEPRECATION")
+            startActivityForResult(intent, REQ_SAVE_FILE)
+        } catch (e: Throwable) {
+            pendingSaveResult = null
+            pendingSaveBytes = null
+            pendingSaveFilename = null
+            result.success(mapOf("saved" to false, "error" to "无法打开系统文件保存器：${e.message}"))
+        }
+    }
+
+    private fun launchPickFile(result: MethodChannel.Result) {
+        pendingPickResult?.success(mapOf("cancelled" to true))
+        pendingPickResult = result
+        try {
+            val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                addCategory(Intent.CATEGORY_OPENABLE)
+                type = "*/*"
+            }
+            @Suppress("DEPRECATION")
+            startActivityForResult(intent, REQ_PICK_FILE)
+        } catch (e: Throwable) {
+            pendingPickResult = null
+            result.error("PICK_ERROR", "无法打开系统文件选择器：${e.message}", null)
+        }
+    }
+
+    private fun shareContentUri(uriStr: String?, mimeType: String, subject: String): Boolean {
+        if (uriStr.isNullOrBlank()) return false
+        return try {
+            val uri = Uri.parse(uriStr)
+            val send = Intent(Intent.ACTION_SEND).apply {
+                type = mimeType
+                putExtra(Intent.EXTRA_STREAM, uri)
+                putExtra(Intent.EXTRA_SUBJECT, subject)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            val chooser = Intent.createChooser(send, "分享存档文件")
+            startActivity(chooser)
+            true
+        } catch (_: Throwable) {
+            false
+        }
+    }
+
+    private fun queryDisplayName(uri: Uri): String? {
+        return runCatching {
+            contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
+                ?.use { cursor ->
+                    if (cursor.moveToFirst()) cursor.getString(0) else null
+                }
+        }.getOrNull()
+    }
+
+    @Suppress("DEPRECATION")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        when (requestCode) {
+            REQ_SAVE_FILE -> {
+                val res = pendingSaveResult
+                val bytes = pendingSaveBytes
+                val fallbackName = pendingSaveFilename ?: "backup"
+                pendingSaveResult = null
+                pendingSaveBytes = null
+                pendingSaveFilename = null
+                if (res == null) return
+                val uri = data?.data
+                if (resultCode != Activity.RESULT_OK || uri == null || bytes == null) {
+                    res.success(mapOf("saved" to false, "cancelled" to true))
+                    return
+                }
+                try {
+                    contentResolver.openOutputStream(uri, "wt")?.use { out ->
+                        out.write(bytes)
+                        out.flush()
+                    } ?: contentResolver.openOutputStream(uri)?.use { out ->
+                        out.write(bytes)
+                        out.flush()
+                    } ?: error("无法写入所选路径")
+                    val name = queryDisplayName(uri) ?: fallbackName
+                    res.success(
+                        mapOf(
+                            "saved" to true,
+                            "location" to name,
+                            "uri" to uri.toString(),
+                        ),
+                    )
+                } catch (e: Throwable) {
+                    res.success(mapOf("saved" to false, "error" to "写入文件失败：${e.message}"))
+                }
+            }
+            REQ_PICK_FILE -> {
+                val res = pendingPickResult
+                pendingPickResult = null
+                if (res == null) return
+                val uri = data?.data
+                if (resultCode != Activity.RESULT_OK || uri == null) {
+                    res.success(mapOf("cancelled" to true))
+                    return
+                }
+                try {
+                    val bytes = contentResolver.openInputStream(uri)?.use { input ->
+                        val out = ByteArrayOutputStream()
+                        val buf = ByteArray(16384)
+                        var total = 0
+                        while (true) {
+                            val n = input.read(buf)
+                            if (n <= 0) break
+                            total += n
+                            if (total > MAX_PICK_BYTES) {
+                                error("文件超过 20MB，请确认选择的是存档文件")
+                            }
+                            out.write(buf, 0, n)
+                        }
+                        out.toByteArray()
+                    } ?: error("无法读取所选文件")
+                    val name = queryDisplayName(uri) ?: "backup"
+                    res.success(mapOf("name" to name, "bytes" to bytes))
+                } catch (e: Throwable) {
+                    res.error("READ_ERROR", e.message ?: "读取文件失败", null)
+                }
+            }
+        }
     }
 
     private fun getKeepAlivePermissionStatus(): Map<String, Any> {

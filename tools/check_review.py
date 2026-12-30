@@ -28,9 +28,9 @@ async function inspectPage() {
     check(els.navList.querySelectorAll('[data-fly-node]').length === 12, 'chapter effects');
     els.navList.querySelector('[data-fly-node="ch2_d3_imp_drop"]').click();
     check(appState.selectedNode === 'ch2_d3_imp_drop', 'graph exact row');
-    check(els.drawerBody.querySelector('.cue-danger').textContent.includes('写入存档'), 'drawer warning');
+    check(els.drawerBody.querySelector('[data-effect="signal.interference"]').textContent.includes('不扣格'), 'drawer interference');
     check(els.backToReviewLink.href.includes('node=ch2_d3_imp_drop'), 'back link');
-    check(els.nodesLayer.querySelector('.focused-node .cue-danger'), 'selected graph card');
+    check(els.nodesLayer.querySelector('.focused-node [data-effect="signal.interference"]'), 'selected graph card');
     els.searchInput.value = '震动';
     els.btnSearch.click();
     check(els.drawerBody.querySelector('[data-effect="device.pulse"]'), 'effect search');
@@ -140,10 +140,10 @@ async function inspectPage() {
     els.anchorSelect.dispatchEvent(new Event('change'));
     const cues = els.rightLog.querySelectorAll('.cue');
     check(cues[0].dataset.effect === 'device.pulse', 'pulse first');
-    check(cues[1].dataset.effect === 'signal.decrement', 'drop second');
-    check(cues[1].textContent.includes('参数不显示'), 'hidden note');
+    check(cues[1].dataset.effect === 'signal.interference', 'interference second');
+    check(cues[1].textContent.includes('不扣格'), 'visual only');
     check(!els.rightLog.querySelector('.bubble')?.textContent.includes('六楼信号剧烈波动'), 'no fake message');
-    check(renderTraceStepsHtml(tracePreview('ch2_d3_imp_vib')).includes('扣除一格'), 'inspector');
+    check(renderTraceStepsHtml(tracePreview('ch2_d3_imp_vib')).includes('不扣格'), 'inspector');
     state.jumpId = null;
     els.chkEffects.click();
     check(!els.rightLog.querySelector('.cue'), 'hide cues');

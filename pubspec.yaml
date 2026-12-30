@@ -1,7 +1,7 @@
 name: yishijie_comm
 description: "《异次元通讯》跨端高兼容重置与二创引擎"
 publish_to: 'none'
-version: 0.2.0+9
+version: 0.3.0+24
 
 environment:
   sdk: ^3.10.0

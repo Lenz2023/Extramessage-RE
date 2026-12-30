@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "count": 57,
+  "count": 58,
   "entries": [
     {
       "id": "S1-01",
@@ -105,6 +105,48 @@
       "category": "story",
       "chapterId": "chapter_02",
       "asset": "assets/photo/S2-08.webp",
+      "exists": true
+    },
+    {
+      "id": "S2-NEW-01",
+      "category": "story",
+      "chapterId": "chapter_02",
+      "asset": "assets/photo/S2-NEW-01.webp",
+      "exists": true
+    },
+    {
+      "id": "S2-NEW-02",
+      "category": "story",
+      "chapterId": "chapter_02",
+      "asset": "assets/photo/S2-NEW-02.webp",
+      "exists": true
+    },
+    {
+      "id": "S2-NEW-03",
+      "category": "story",
+      "chapterId": "chapter_02",
+      "asset": "assets/photo/S2-NEW-03.webp",
+      "exists": true
+    },
+    {
+      "id": "S2-NEW-06",
+      "category": "story",
+      "chapterId": "chapter_02",
+      "asset": "assets/photo/S2-NEW-06.webp",
+      "exists": true
+    },
+    {
+      "id": "S2-A-01",
+      "category": "story",
+      "chapterId": "chapter_02",
+      "asset": "assets/photo/S2-A-01.webp",
+      "exists": true
+    },
+    {
+      "id": "S2-B-07",
+      "category": "story",
+      "chapterId": "chapter_02",
+      "asset": "assets/photo/S2-B-07.webp",
       "exists": true
     },
     {

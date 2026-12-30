@@ -10,6 +10,8 @@ class WebAudioBackend {
     String? loopChannel,
   }) async {}
 
+  void setLoopVolume(String key, double volume) {}
+
   void stopLoop(String key) {}
 
   void dispose() {}

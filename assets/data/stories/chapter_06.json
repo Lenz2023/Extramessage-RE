@@ -8973,7 +8973,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "首次治疗时间是2012年，就是那场治疗事故！就是我妈妈昨天说的那件事！",
+      "text": "首次治疗就是在出事那年，就是那场治疗事故！就是我妈妈昨天说的那件事！",
       "next": "n_1232",
       "sourceLine": 1231
     },
@@ -9152,7 +9152,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "那次治疗事故是2012年，这个文件的标注时间也是2012年，应该就是它了！",
+      "text": "这个文件上的年份跟那次治疗事故对上了，应该就是它了！",
       "next": "n_1254",
       "sourceLine": 1253
     },
@@ -9542,7 +9542,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "治疗时间就是2012年，项目负责人是Eric的父亲",
+      "text": "治疗时间就是事故那年，项目负责人是Eric的父亲",
       "next": "n_1306",
       "sourceLine": 1305
     },

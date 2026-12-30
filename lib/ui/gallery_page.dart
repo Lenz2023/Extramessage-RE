@@ -8,22 +8,153 @@ import 'widgets/smart_asset_image.dart';
 void openPhotoViewer(BuildContext context, String asset, String title) {
   Navigator.of(context).push(
     MaterialPageRoute<void>(
-      builder: (_) => Scaffold(
-        backgroundColor: Colors.black,
-        appBar: AppBar(
-          backgroundColor: Colors.black,
-          title: Text(title.isEmpty ? '查看图片' : title),
-        ),
-        body: Center(
-          child: InteractiveViewer(
-            minScale: 0.8,
-            maxScale: 4.0,
-            child: SmartAssetImage(asset, fit: BoxFit.contain),
-          ),
-        ),
-      ),
+      builder: (_) => PhotoViewerPage(asset: asset, title: title),
     ),
   );
+}
+
+class PhotoViewerPage extends StatefulWidget {
+  final String asset;
+  final String title;
+
+  const PhotoViewerPage({
+    super.key,
+    required this.asset,
+    required this.title,
+  });
+
+  @override
+  State<PhotoViewerPage> createState() => _PhotoViewerPageState();
+}
+
+class _PhotoViewerPageState extends State<PhotoViewerPage> {
+  Size? _naturalSize;
+  int? _manualQuarterTurns;
+  bool _showChrome = true;
+  ImageStream? _stream;
+  ImageStreamListener? _listener;
+
+  @override
+  void initState() {
+    super.initState();
+    _naturalSize = SmartAssetImage.cachedSizeFor(widget.asset);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _resolveSize();
+  }
+
+  @override
+  void didUpdateWidget(covariant PhotoViewerPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.asset != widget.asset) {
+      _naturalSize = SmartAssetImage.cachedSizeFor(widget.asset);
+      _manualQuarterTurns = null;
+      _resolveSize();
+    }
+  }
+
+  void _clearStream() {
+    if (_stream != null && _listener != null) {
+      _stream!.removeListener(_listener!);
+    }
+    _stream = null;
+    _listener = null;
+  }
+
+  void _resolveSize() {
+    _clearStream();
+    final cached = SmartAssetImage.cachedSizeFor(widget.asset);
+    if (cached != null) {
+      _naturalSize = cached;
+      return;
+    }
+    final provider = SmartAssetImage.providerFor(widget.asset);
+    if (provider == null) return;
+    final stream = provider.resolve(createLocalImageConfiguration(context));
+    final listener = ImageStreamListener(
+      (ImageInfo info, bool _) {
+        final size = Size(
+          info.image.width.toDouble(),
+          info.image.height.toDouble(),
+        );
+        SmartAssetImage.rememberSize(widget.asset, size);
+        if (mounted && _naturalSize != size) {
+          setState(() => _naturalSize = size);
+        }
+      },
+      onError: (_, _) {},
+    );
+    stream.addListener(listener);
+    _stream = stream;
+    _listener = listener;
+  }
+
+  @override
+  void dispose() {
+    _clearStream();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final screen = MediaQuery.sizeOf(context);
+    final isLandscapeImage =
+        _naturalSize != null && _naturalSize!.width > _naturalSize!.height;
+    final isPortraitScreen = screen.height > screen.width;
+    final quarterTurns =
+        _manualQuarterTurns ?? ((isLandscapeImage && isPortraitScreen) ? 1 : 0);
+
+    return Scaffold(
+      backgroundColor: Colors.black,
+      extendBodyBehindAppBar: true,
+      appBar: _showChrome
+          ? AppBar(
+              backgroundColor: Colors.black.withValues(alpha: 0.45),
+              elevation: 0,
+              title: Text(widget.title.isEmpty ? '查看图片' : widget.title),
+              actions: [
+                IconButton(
+                  tooltip: '旋转90°',
+                  icon: const Icon(Icons.rotate_right_rounded),
+                  onPressed: () {
+                    setState(() {
+                      _manualQuarterTurns = (quarterTurns + 1) % 4;
+                    });
+                  },
+                ),
+              ],
+            )
+          : null,
+      body: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => setState(() => _showChrome = !_showChrome),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            return InteractiveViewer(
+              minScale: 1.0,
+              maxScale: 4.5,
+              child: SizedBox(
+                width: constraints.maxWidth,
+                height: constraints.maxHeight,
+                child: RotatedBox(
+                  quarterTurns: quarterTurns,
+                  child: SmartAssetImage(
+                    widget.asset,
+                    width: double.infinity,
+                    height: double.infinity,
+                    fit: BoxFit.contain,
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
 }
 
 class GalleryPage extends StatelessWidget {

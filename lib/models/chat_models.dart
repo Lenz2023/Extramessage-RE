@@ -290,11 +290,12 @@ class ChapterSaveState {
 class AppSettings {
   final bool fastMode;
   final bool typingDelay;
-  final bool bgmEnabled;
+  final double bgmVolume;
   final bool oldBgm;
-  final bool sfxEnabled;
+  final double notifyVolume;
+  final double sfxVolume;
   final bool storyHaptics;
-  final bool voiceEnabled;
+  final double voiceVolume;
   final bool autoUnlockOnClear;
   final int mikoAvatarIndex;
   final bool developerMode;
@@ -303,14 +304,23 @@ class AppSettings {
   final bool showWaitEta;
   final bool showSkipWaitButton;
 
+  bool get bgmEnabled => bgmVolume > 0.001;
+  bool get notifyEnabled => notifyVolume > 0.001;
+  bool get sfxEnabled => sfxVolume > 0.001;
+  bool get voiceEnabled => voiceVolume > 0.001;
+
   const AppSettings({
     this.fastMode = false,
     this.typingDelay = true,
-    this.bgmEnabled = true,
+    double? bgmVolume,
+    bool bgmEnabled = true,
     this.oldBgm = false,
-    this.sfxEnabled = true,
+    double? notifyVolume,
+    double? sfxVolume,
+    bool sfxEnabled = true,
     this.storyHaptics = true,
-    this.voiceEnabled = true,
+    double? voiceVolume,
+    bool voiceEnabled = true,
     this.autoUnlockOnClear = true,
     this.mikoAvatarIndex = 0,
     this.developerMode = false,
@@ -318,15 +328,24 @@ class AppSettings {
     this.showDevToolbarButtons = false,
     this.showWaitEta = false,
     this.showSkipWaitButton = false,
-  });
+  }) : bgmVolume = bgmVolume ?? (bgmEnabled ? 1.0 : 0.0),
+       notifyVolume = notifyVolume ?? (sfxEnabled ? 1.0 : 0.0),
+       sfxVolume = sfxVolume ?? (sfxEnabled ? 1.0 : 0.0),
+       voiceVolume = voiceVolume ?? (voiceEnabled ? 1.0 : 0.0);
+
+  static double _clampVol(double v) => v.clamp(0.0, 1.0).toDouble();
 
   AppSettings copyWith({
     bool? fastMode,
     bool? typingDelay,
+    double? bgmVolume,
     bool? bgmEnabled,
     bool? oldBgm,
+    double? notifyVolume,
+    double? sfxVolume,
     bool? sfxEnabled,
     bool? storyHaptics,
+    double? voiceVolume,
     bool? voiceEnabled,
     bool? autoUnlockOnClear,
     int? mikoAvatarIndex,
@@ -338,11 +357,28 @@ class AppSettings {
   }) => AppSettings(
     fastMode: fastMode ?? this.fastMode,
     typingDelay: typingDelay ?? this.typingDelay,
-    bgmEnabled: bgmEnabled ?? this.bgmEnabled,
+    bgmVolume: bgmVolume != null
+        ? _clampVol(bgmVolume)
+        : (bgmEnabled != null
+              ? (bgmEnabled ? (this.bgmVolume > 0.001 ? this.bgmVolume : 1.0) : 0.0)
+              : this.bgmVolume),
     oldBgm: oldBgm ?? this.oldBgm,
-    sfxEnabled: sfxEnabled ?? this.sfxEnabled,
+    notifyVolume: notifyVolume != null
+        ? _clampVol(notifyVolume)
+        : (sfxEnabled != null
+              ? (sfxEnabled ? (this.notifyVolume > 0.001 ? this.notifyVolume : 1.0) : 0.0)
+              : this.notifyVolume),
+    sfxVolume: sfxVolume != null
+        ? _clampVol(sfxVolume)
+        : (sfxEnabled != null
+              ? (sfxEnabled ? (this.sfxVolume > 0.001 ? this.sfxVolume : 1.0) : 0.0)
+              : this.sfxVolume),
     storyHaptics: storyHaptics ?? this.storyHaptics,
-    voiceEnabled: voiceEnabled ?? this.voiceEnabled,
+    voiceVolume: voiceVolume != null
+        ? _clampVol(voiceVolume)
+        : (voiceEnabled != null
+              ? (voiceEnabled ? (this.voiceVolume > 0.001 ? this.voiceVolume : 1.0) : 0.0)
+              : this.voiceVolume),
     autoUnlockOnClear: autoUnlockOnClear ?? this.autoUnlockOnClear,
     mikoAvatarIndex: mikoAvatarIndex ?? this.mikoAvatarIndex,
     developerMode: developerMode ?? this.developerMode,
@@ -355,10 +391,14 @@ class AppSettings {
   Map<String, dynamic> toJson() => {
     'fastMode': fastMode,
     'typingDelay': typingDelay,
+    'bgmVolume': bgmVolume,
     'bgmEnabled': bgmEnabled,
     'oldBgm': oldBgm,
+    'notifyVolume': notifyVolume,
+    'sfxVolume': sfxVolume,
     'sfxEnabled': sfxEnabled,
     'storyHaptics': storyHaptics,
+    'voiceVolume': voiceVolume,
     'voiceEnabled': voiceEnabled,
     'autoUnlockOnClear': autoUnlockOnClear,
     'mikoAvatarIndex': mikoAvatarIndex,
@@ -369,14 +409,27 @@ class AppSettings {
     'showSkipWaitButton': showSkipWaitButton,
   };
 
+  static double _readVol(
+    Map<String, dynamic> json,
+    String volKey,
+    String legacyBoolKey,
+  ) {
+    final raw = json[volKey];
+    if (raw is num) return raw.toDouble().clamp(0.0, 1.0).toDouble();
+    final legacy = json[legacyBoolKey];
+    if (legacy is bool) return legacy ? 1.0 : 0.0;
+    return 1.0;
+  }
+
   factory AppSettings.fromJson(Map<String, dynamic> json) => AppSettings(
     fastMode: (json['fastMode'] as bool?) ?? false,
     typingDelay: (json['typingDelay'] as bool?) ?? true,
-    bgmEnabled: (json['bgmEnabled'] as bool?) ?? true,
+    bgmVolume: _readVol(json, 'bgmVolume', 'bgmEnabled'),
     oldBgm: (json['oldBgm'] as bool?) ?? false,
-    sfxEnabled: (json['sfxEnabled'] as bool?) ?? true,
+    notifyVolume: _readVol(json, 'notifyVolume', 'sfxEnabled'),
+    sfxVolume: _readVol(json, 'sfxVolume', 'sfxEnabled'),
     storyHaptics: (json['storyHaptics'] as bool?) ?? true,
-    voiceEnabled: (json['voiceEnabled'] as bool?) ?? true,
+    voiceVolume: _readVol(json, 'voiceVolume', 'voiceEnabled'),
     autoUnlockOnClear: (json['autoUnlockOnClear'] as bool?) ?? true,
     mikoAvatarIndex: (json['mikoAvatarIndex'] as int?) ?? 0,
     developerMode: (json['developerMode'] as bool?) ?? false,

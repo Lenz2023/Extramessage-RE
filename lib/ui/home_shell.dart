@@ -14,6 +14,8 @@ import 'moments_page.dart';
 import 'profile_page.dart';
 import 'widgets/changelog_dialog.dart';
 import 'widgets/keep_alive_sheet.dart';
+import 'widgets/signal_launch.dart';
+import 'widgets/signal_widgets.dart';
 
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
@@ -24,11 +26,15 @@ class HomeShell extends StatefulWidget {
 
 class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
   int _tabIndex = 0;
+  bool _draggingTabs = false;
   int _lastShownBannerSeq = 0;
   bool _checkedStartupDialogs = false;
+  bool _launchDone = false;
+  int _lastDrop = 0;
   static const _websiteChannel = MethodChannel('yishijie/website');
   bool _checkedInitialWebsiteLink = false;
   bool _drainingWebsiteLink = false;
+  bool _linkRequested = false;
 
   bool get _supportsWebsiteLinks =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
@@ -70,7 +76,11 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
   }
 
   Future<void> _drainWebsiteLink() async {
-    if (!mounted || !_supportsWebsiteLinks || _drainingWebsiteLink) return;
+    if (!mounted || !_supportsWebsiteLinks) return;
+    if (_drainingWebsiteLink) {
+      _linkRequested = true;
+      return;
+    }
     final game = context.read<GameController>();
     if (!game.initialized) return;
     _drainingWebsiteLink = true;
@@ -79,22 +89,42 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
       while (mounted) {
         final link = await _websiteChannel.invokeMethod<String>('takeLink');
         if (link == null || !mounted) break;
-        final accepted = await game.applyWebsiteLink(link);
-        if (!accepted || !mounted || game.isChatPageOpen) continue;
+        final accepted = await game.receiveBook(link);
+        if (!mounted) return;
+        if (!accepted) {
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(const SnackBar(content: Text('当前无法分享这条馆藏记录')));
+          continue;
+        }
+        if (!_launchDone) {
+          setState(() => _launchDone = true);
+          game.finishLaunchAudio();
+        }
+        _checkedStartupDialogs = true;
+        if (game.isChatPageOpen) continue;
         final navigator = Navigator.of(context);
         navigator.popUntil((route) => route.isFirst);
         _switchTab(0, game);
-        navigator.push(MaterialPageRoute<void>(
-          builder: (ctx) => ChatPage(onOpenMoments: () {
-            Navigator.of(ctx).pop();
-            _switchTab(1, game);
-          }),
-        ));
+        navigator.push(
+          MaterialPageRoute<void>(
+            builder: (ctx) => ChatPage(
+              onOpenMoments: () {
+                Navigator.of(ctx).pop();
+                _switchTab(1, game);
+              },
+            ),
+          ),
+        );
       }
     } catch (e) {
       debugPrint('Website link: $e');
     } finally {
       _drainingWebsiteLink = false;
+      if (_linkRequested && mounted) {
+        _linkRequested = false;
+        _drainWebsiteLink();
+      }
     }
   }
 
@@ -136,7 +166,8 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
       report = 'Channel error: $e';
     }
     if (diagDartErrors.isNotEmpty) {
-      report = '$report\n=== DART ERRORS ===\n${diagDartErrors.join('\n---\n')}';
+      report =
+          '$report\n=== DART ERRORS ===\n${diagDartErrors.join('\n---\n')}';
     } else {
       report = '$report\n=== DART ERRORS ===\n(none)';
     }
@@ -165,9 +196,9 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
             onPressed: () async {
               await Clipboard.setData(ClipboardData(text: report));
               if (mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('诊断日志已复制到剪贴板')),
-                );
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(const SnackBar(content: Text('诊断日志已复制到剪贴板')));
               }
             },
             child: const Text('一键复制日志'),
@@ -180,15 +211,74 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     final game = context.watch<GameController>();
+    if (game.isDraftPlaytest) _launchDone = true;
+    // A fatal drop can also arrive while the player is on another route.
+    if (_lastDrop != game.signalDropSeq) {
+      _lastDrop = game.signalDropSeq;
+      if (_launchDone &&
+          game.initialized &&
+          game.isSignalLocked &&
+          game.signalDropFrom > 0 &&
+          game.signalDropTo == 0) {
+        final seq = _lastDrop;
+        final from = game.signalDropFrom;
+        final pulse = game.signalFeedbackForCurrentRun();
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted || game.signalDropSeq != seq || !game.isSignalLocked) {
+            return;
+          }
+          showSignalDropOverlay(
+            context,
+            onPulse: pulse,
+            fromBars: from,
+            toBars: 0,
+          );
+        });
+      }
+    }
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        if (game.initialized)
+          _home(game)
+        else
+          const ColoredBox(color: Colors.black),
+        if (!_launchDone)
+          SignalLaunch(
+            ready: game.initialized,
+            returning: game.hasSeenLaunch,
+            locked: game.isSignalLocked,
+            onScan: game.startLaunchScan,
+            onDone: () async {
+              if (!mounted) return;
+              setState(() => _launchDone = true);
+              game.finishLaunchAudio();
+              if (!game.hasSeenLaunch) {
+                try {
+                  await game.markLaunchSeen();
+                } catch (error) {
+                  debugPrint('Saving launch preference: $error');
+                }
+              }
+            },
+          ),
+      ],
+    );
+  }
 
+  Widget _home(GameController game) {
     // If user is already viewing Moments tab when a new moment arrives, mark read
-    if (_tabIndex == 1 && game.unreadMomentsCount > 0) {
+    if (!_draggingTabs && _tabIndex == 1 && game.unreadMomentsCount > 0) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) game.markMomentsAsRead();
+        if (mounted && !_draggingTabs && _tabIndex == 1) {
+          game.markMomentsAsRead();
+        }
       });
     }
 
-    if (game.bannerSeq != _lastShownBannerSeq && game.lastBannerText != null) {
+    if (_launchDone &&
+        game.bannerSeq != _lastShownBannerSeq &&
+        game.lastBannerText != null) {
       _lastShownBannerSeq = game.bannerSeq;
       final text = game.lastBannerText!;
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -196,47 +286,12 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
         ScaffoldMessenger.of(context)
           ..hideCurrentSnackBar()
           ..showSnackBar(
-            SnackBar(
-              content: Text(text),
-              duration: const Duration(seconds: 2),
-            ),
+            SnackBar(content: Text(text), duration: const Duration(seconds: 2)),
           );
       });
     }
 
-    if (!game.initialized) {
-      return Scaffold(
-        backgroundColor: AppTheme.bgDark,
-        body: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(18),
-                child: Image.asset('assets/icon/icon.webp', width: 72),
-              ),
-              const SizedBox(height: 16),
-              const Text(
-                '异次元通讯',
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 2.5,
-                ),
-              ),
-              const SizedBox(height: 14),
-              const SizedBox(
-                width: 20,
-                height: 20,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
-
-    if (!_checkedStartupDialogs) {
+    if (_launchDone && !_checkedStartupDialogs) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted && !game.isChatPageOpen) _maybeShowStartupDialogs(game);
       });
@@ -252,84 +307,103 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
     final pages = [
       MessagesListPage(onOpenMoments: () => _switchTab(1, game)),
       const MomentsPage(),
-      ProfilePage(onReturnToChat: () => _switchTab(0, game)),
+      ProfilePage(
+        onDiagnostics: kEnableDiagnostics ? _openDiagDialog : null,
+        onReturnToChat: () => _switchTab(0, game),
+      ),
     ];
 
     final unreadCount = game.unreadMomentsCount;
     final unreadChat = game.unreadChatCount;
 
     final content = Scaffold(
-      body: IndexedStack(index: _tabIndex, children: pages),
-      floatingActionButton: kEnableDiagnostics
-          ? FloatingActionButton.extended(
-              heroTag: 'diag_fab',
-              backgroundColor: const Color(0xFFD97706),
-              foregroundColor: Colors.white,
-              onPressed: _openDiagDialog,
-              icon: const Icon(Icons.bug_report_rounded, size: 18),
-              label: const Text('诊断日志', style: TextStyle(fontSize: 12)),
-            )
-          : null,
+      body: ContactTabPages(index: _tabIndex, pages: pages),
       bottomNavigationBar: Container(
         decoration: const BoxDecoration(
-          color: AppTheme.chromeDark,
-          border: Border(top: BorderSide(color: AppTheme.hairline, width: 0.7)),
+          color: Color(0xFF0A0A0C),
+          border: Border(
+            top: BorderSide(color: Color(0x16FFFFFF), width: 0.5),
+          ),
         ),
-        child: BottomNavigationBar(
-          currentIndex: _tabIndex,
-          onTap: (i) => _switchTab(i, game),
-          type: BottomNavigationBarType.fixed,
-          backgroundColor: AppTheme.chromeDark,
-          selectedItemColor: AppTheme.bubbleRight,
-          unselectedItemColor: AppTheme.textSecondary,
-          selectedFontSize: 11,
-          unselectedFontSize: 11,
-          elevation: 0,
-          items: [
-            BottomNavigationBarItem(
-              icon: Badge(
-                isLabelVisible: unreadChat > 0,
-                backgroundColor: AppTheme.dangerRed,
-                label: Text('$unreadChat',
-                    style: const TextStyle(fontSize: 10)),
-                child: const Icon(Icons.chat_bubble_outline_rounded, size: 22),
+        child: SlidingTabBar(
+          onPreview: (index) {
+            if (!_draggingTabs || index != _tabIndex) {
+              setState(() {
+                _draggingTabs = true;
+                _tabIndex = index;
+              });
+            }
+          },
+          onFinish: () {
+            _draggingTabs = false;
+            _switchTab(_tabIndex, game);
+          },
+          child: BottomNavigationBar(
+            currentIndex: _tabIndex,
+            onTap: (i) => _switchTab(i, game),
+            type: BottomNavigationBarType.fixed,
+            backgroundColor: const Color(0xFF0A0A0C),
+            selectedItemColor: AppTheme.bubbleRight,
+            unselectedItemColor: const Color(0xFF7D8088),
+            selectedFontSize: 11,
+            unselectedFontSize: 11,
+            selectedLabelStyle: const TextStyle(fontWeight: FontWeight.w600),
+            elevation: 0,
+            items: [
+              BottomNavigationBarItem(
+                icon: Badge(
+                  isLabelVisible: unreadChat > 0,
+                  backgroundColor: AppTheme.dangerRed,
+                  label: Text(
+                    '$unreadChat',
+                    style: const TextStyle(fontSize: 10),
+                  ),
+                  child: const Icon(
+                    Icons.chat_bubble_outline_rounded,
+                    size: 22,
+                  ),
+                ),
+                activeIcon: Badge(
+                  isLabelVisible: unreadChat > 0,
+                  backgroundColor: AppTheme.dangerRed,
+                  label: Text(
+                    '$unreadChat',
+                    style: const TextStyle(fontSize: 10),
+                  ),
+                  child: const Icon(Icons.chat_bubble_rounded, size: 22),
+                ),
+                label: '消息',
               ),
-              activeIcon: Badge(
-                isLabelVisible: unreadChat > 0,
-                backgroundColor: AppTheme.dangerRed,
-                label: Text('$unreadChat',
-                    style: const TextStyle(fontSize: 10)),
-                child: const Icon(Icons.chat_bubble_rounded, size: 22),
+              BottomNavigationBarItem(
+                icon: Badge(
+                  isLabelVisible: unreadCount > 0,
+                  backgroundColor: AppTheme.dangerRed,
+                  label: Text(
+                    '$unreadCount',
+                    style: const TextStyle(fontSize: 10),
+                  ),
+                  child: const Icon(Icons.star_outline_rounded, size: 23),
+                ),
+                activeIcon: const Icon(Icons.star_rounded, size: 23),
+                label: '动态',
               ),
-              label: '消息',
-            ),
-            BottomNavigationBarItem(
-              icon: Badge(
-                isLabelVisible: unreadCount > 0,
-                backgroundColor: AppTheme.dangerRed,
-                label: Text('$unreadCount',
-                    style: const TextStyle(fontSize: 10)),
-                child: const Icon(Icons.star_outline_rounded, size: 23),
+              BottomNavigationBarItem(
+                icon: Badge(
+                  isLabelVisible: game.hasUnreadSignalTraces,
+                  backgroundColor: AppTheme.accentCyan,
+                  smallSize: 7,
+                  child: const Icon(Icons.person_outline_rounded, size: 23),
+                ),
+                activeIcon: Badge(
+                  isLabelVisible: game.hasUnreadSignalTraces,
+                  backgroundColor: AppTheme.accentCyan,
+                  smallSize: 7,
+                  child: const Icon(Icons.person_rounded, size: 23),
+                ),
+                label: '我的',
               ),
-              activeIcon: const Icon(Icons.star_rounded, size: 23),
-              label: '动态',
-            ),
-            BottomNavigationBarItem(
-              icon: Badge(
-                isLabelVisible: game.hasUnreadSignalTraces,
-                backgroundColor: AppTheme.accentCyan,
-                smallSize: 7,
-                child: const Icon(Icons.person_outline_rounded, size: 23),
-              ),
-              activeIcon: Badge(
-                isLabelVisible: game.hasUnreadSignalTraces,
-                backgroundColor: AppTheme.accentCyan,
-                smallSize: 7,
-                child: const Icon(Icons.person_rounded, size: 23),
-              ),
-              label: '我的',
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -356,9 +430,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
               clipBehavior: Clip.antiAlias,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(26),
-                border: Border.all(
-                  color: Colors.white.withValues(alpha: 0.1),
-                ),
+                border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withValues(alpha: 0.6),
@@ -372,6 +444,80 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
           ),
         );
       },
+    );
+  }
+}
+
+class SlidingTabBar extends StatelessWidget {
+  const SlidingTabBar({
+    super.key,
+    required this.child,
+    required this.onPreview,
+    required this.onFinish,
+  });
+  final BottomNavigationBar child;
+  final ValueChanged<int> onPreview;
+  final VoidCallback onFinish;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      void preview(Offset point) {
+        final count = child.items.length;
+        final i = (point.dx / box.maxWidth * count).floor().clamp(0, count - 1);
+        onPreview(
+          Directionality.of(context) == TextDirection.rtl ? count - 1 - i : i,
+        );
+      }
+
+      return GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onHorizontalDragStart: (e) => preview(e.localPosition),
+        onHorizontalDragUpdate: (e) => preview(e.localPosition),
+        onHorizontalDragEnd: (_) => onFinish(),
+        onHorizontalDragCancel: onFinish,
+        child: child,
+      );
+    },
+  );
+}
+
+class ContactTabPages extends StatelessWidget {
+  const ContactTabPages({super.key, required this.index, required this.pages});
+  final int index;
+  final List<Widget> pages;
+  @override
+  Widget build(BuildContext context) {
+    final duration = MediaQuery.disableAnimationsOf(context)
+        ? Duration.zero
+        : const Duration(milliseconds: 180);
+    return ClipRect(
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          for (int i = 0; i < pages.length; i++)
+            IgnorePointer(
+              ignoring: i != index,
+              child: ExcludeSemantics(
+                excluding: i != index,
+                child: ExcludeFocus(
+                  excluding: i != index,
+                  child: AnimatedSlide(
+                    offset: Offset((i - index).sign * .055, 0),
+                    duration: duration,
+                    curve: Curves.easeOutCubic,
+                    child: AnimatedOpacity(
+                      opacity: i == index ? 1 : 0,
+                      duration: duration,
+                      curve: Curves.easeOutCubic,
+                      child: TickerMode(enabled: i == index, child: pages[i]),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

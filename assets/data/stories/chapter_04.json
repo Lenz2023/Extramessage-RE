@@ -1278,7 +1278,7 @@
       "side": "right",
       "speaker": "player",
       "speakerDisplay": "",
-      "text": "我问你，现在是哪一年？",
+      "text": "我刚发给你的日期，跟你手机上显示的一样吗？",
       "next": "n_0184",
       "sourceLine": 183
     },
@@ -1287,7 +1287,7 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "什么现在哪一年?",
+      "text": "你手机坏啦？",
       "next": "n_0185",
       "sourceLine": 184
     },
@@ -1296,13 +1296,13 @@
       "side": "left",
       "speaker": "miko",
       "speakerDisplay": "Miko",
-      "text": "2014年啊",
+      "text": "你发的那个年份，还得再过两年啊",
       "next": "n_0186",
       "sourceLine": 185
     },
     "n_0186": {
       "type": "dictionary",
-      "term": "2014",
+      "term": "再过两年",
       "next": "n_0187",
       "sourceLine": 186
     },

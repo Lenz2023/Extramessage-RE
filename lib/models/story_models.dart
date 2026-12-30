@@ -134,6 +134,7 @@ class StoryNode {
   final String mediaType; // 'image' | 'sticker'
   final String effect; // e.g. 'glitch_vanish'
   final String fallbackText; // e.g. '消息未送达'
+  final String comment;
 
   const StoryNode({
     required this.id,
@@ -170,6 +171,7 @@ class StoryNode {
     this.mediaType = '',
     this.effect = '',
     this.fallbackText = '',
+    this.comment = '',
   });
 
   factory StoryNode.fromJson(String id, Map<String, dynamic> json) {
@@ -211,6 +213,7 @@ class StoryNode {
       mediaType: (json['mediaType'] as String?) ?? '',
       effect: (json['effect'] as String?) ?? '',
       fallbackText: (json['fallbackText'] as String?) ?? '',
+      comment: (json['comment'] as String?) ?? '',
     );
   }
 }

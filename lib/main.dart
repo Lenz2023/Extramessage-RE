@@ -63,7 +63,8 @@ class YishijieApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
       create: (_) =>
-          GameController(repo: repository, initialChapterId: chapter)..init(),
+          GameController(repo: repository, initialChapterId: chapter)
+            ..init(withLaunch: true),
       child: MaterialApp(
         title: '异次元通讯 · 重置版',
         debugShowCheckedModeBanner: false,

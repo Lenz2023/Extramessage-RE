@@ -10,6 +10,7 @@ class WebAudioBackend {
   web.AudioContext? _ctx;
   final Map<String, web.AudioBuffer> _decodedCache = {};
   final Map<String, web.AudioBufferSourceNode> _loopNodes = {};
+  final Map<String, web.GainNode> _loopGains = {};
 
   web.AudioContext _ensureContext() {
     final ctx = _ctx ??= web.AudioContext();
@@ -58,10 +59,19 @@ class WebAudioBackend {
 
     if (loop) {
       _loopNodes[channel] = source;
+      _loopGains[channel] = gain;
+    }
+  }
+
+  void setLoopVolume(String key, double volume) {
+    final gain = _loopGains[key];
+    if (gain != null) {
+      gain.gain.value = volume.clamp(0.0, 1.0);
     }
   }
 
   void stopLoop(String key) {
+    _loopGains.remove(key);
     final existing = _loopNodes.remove(key);
     if (existing != null) {
       try {
@@ -77,6 +87,7 @@ class WebAudioBackend {
       } catch (_) {}
     }
     _loopNodes.clear();
+    _loopGains.clear();
     _ctx?.close();
     _ctx = null;
   }
